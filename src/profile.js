@@ -8,7 +8,14 @@ import {
   isAvatarUnlocked,
   validateProfileData,
 } from './lib/user-profile.js';
-import { getFrameKey, getTitleLabel } from './lib/cafe-meta.js';
+import {
+  AVATAR_FRAMES,
+  CAFE_TITLES,
+  getFrameKey,
+  getThemeKey,
+  getTitleLabel,
+  isItemOwned,
+} from './lib/cafe-meta.js';
 import { calculateStudentOverview } from './lib/student-analytics.js';
 import { evaluateBadges } from './lib/badges.js';
 import { readCache, writeCache, isSameData } from './lib/local-cache.js';
@@ -32,6 +39,7 @@ attachUiSounds();
 let currentUid = null;
 let selectedAvatarId = DEFAULT_AVATAR;
 let currentCafeOwned = [];
+let currentCafeEquipped = { theme: 'cozy', frame: 'none', title: 'none' };
 
 // Elements
 const heroAvatarImg = document.getElementById('hero-avatar-img');
@@ -47,6 +55,12 @@ const avatarDialogCloseX = document.getElementById('avatar-dialog-close-x');
 const avatarDialogCancel = document.getElementById('avatar-dialog-cancel');
 const avatarDialogConfirm = document.getElementById('avatar-dialog-confirm');
 const avatarPickerModal = document.getElementById('avatar-picker-modal');
+const dressupTabs = document.querySelectorAll('[data-dressup-tab]');
+const dressupPreviewFrame = document.getElementById('dressup-preview-frame');
+const dressupPreviewImg = document.getElementById('dressup-preview-img');
+const dressupPreviewTitle = document.getElementById('dressup-preview-title');
+const dressupPreviewName = document.getElementById('dressup-preview-name');
+const dressupShopLink = document.getElementById('dressup-shop-link');
 
 const profileForm = document.getElementById('profile-form');
 const inputNickname = document.getElementById('input-nickname');
@@ -74,7 +88,27 @@ const badgeDialogCloseX = document.getElementById('badge-dialog-close-x');
 if (badgeDialogClose) badgeDialogClose.addEventListener('click', () => badgeDialog?.close());
 if (badgeDialogCloseX) badgeDialogCloseX.addEventListener('click', () => badgeDialog?.close());
 
+function attachLightDismissFallback(dialog) {
+  if (!dialog || 'closedBy' in HTMLDialogElement.prototype) return;
+  dialog.addEventListener('click', (event) => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    const isContent =
+      rect.top <= event.clientY &&
+      event.clientY <= rect.top + rect.height &&
+      rect.left <= event.clientX &&
+      event.clientX <= rect.left + rect.width;
+    if (!isContent) dialog.close();
+  });
+}
+
+attachLightDismissFallback(avatarDialog);
+attachLightDismissFallback(badgeDialog);
+
 let modalSelectedAvatarId = DEFAULT_AVATAR;
+let modalSelectedFrameKey = 'none';
+let modalSelectedTitleKey = 'none';
+let activeDressupTab = 'avatar';
 
 function showToast(message) {
   if (!toastEl) return;
@@ -94,52 +128,176 @@ function updateHeroAvatar(avatarId) {
   }
 }
 
-function renderAvatarPickerModal(activeId) {
+function updateHeroCosmetics() {
+  if (openAvatarPickerBtn) {
+    openAvatarPickerBtn.className = `profile-avatar-trigger avatar-frame-wrap avatar-frame-${currentCafeEquipped.frame}`;
+  }
+  const heroTitleBadge = document.getElementById('hero-title-badge');
+  if (heroTitleBadge) {
+    const titleLabel = getTitleLabel(currentCafeEquipped.title);
+    if (titleLabel) {
+      heroTitleBadge.textContent = titleLabel;
+      heroTitleBadge.hidden = false;
+    } else {
+      heroTitleBadge.hidden = true;
+    }
+  }
+}
+
+function updateDressupPreview() {
+  if (dressupPreviewFrame) {
+    dressupPreviewFrame.className = `avatar-frame-wrap avatar-frame-${modalSelectedFrameKey}`;
+  }
+  if (dressupPreviewImg) {
+    dressupPreviewImg.onerror = () => {
+      dressupPreviewImg.onerror = null;
+      dressupPreviewImg.src = getAvatarSrc(modalSelectedAvatarId, base, 'png');
+    };
+    dressupPreviewImg.src = getAvatarSrc(modalSelectedAvatarId, base, 'webp');
+  }
+  if (dressupPreviewTitle) {
+    const label = getTitleLabel(modalSelectedTitleKey);
+    if (label) {
+      dressupPreviewTitle.textContent = label;
+      dressupPreviewTitle.hidden = false;
+    } else {
+      dressupPreviewTitle.hidden = true;
+    }
+  }
+  if (dressupPreviewName) {
+    const av = AVATAR_LIST.find((a) => a.id === modalSelectedAvatarId);
+    dressupPreviewName.textContent = av?.title || 'น้องหยกสดใส';
+  }
+  if (dressupShopLink) {
+    dressupShopLink.href = `${base}vocab/cafe.html?open=shop&tab=${activeDressupTab}`;
+  }
+}
+
+function renderDressupModal() {
   if (!avatarPickerModal) return;
+  updateDressupPreview();
   avatarPickerModal.replaceChildren();
 
-  for (const av of AVATAR_LIST) {
-    const unlocked = isAvatarUnlocked(av.id, currentCafeOwned);
-    const isSelected = av.id === activeId;
+  if (activeDressupTab === 'avatar') {
+    for (const av of AVATAR_LIST) {
+      const unlocked = isAvatarUnlocked(av.id, currentCafeOwned);
+      const isSelected = av.id === modalSelectedAvatarId;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'avatar-option-btn';
+      btn.setAttribute('role', 'radio');
+      btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+      btn.setAttribute('data-id', av.id);
+      btn.disabled = !unlocked;
+      btn.style.opacity = unlocked ? '' : '0.55';
+      btn.title = unlocked
+        ? `${av.title} (${av.en})`
+        : `${av.title} — ปลดล็อกที่ร้าน Animal Cafe (${av.unlockCost} 🪙)`;
+
+      const img = document.createElement('img');
+      img.className = 'avatar-thumb';
+      img.src = `${base}avatars/${av.id}.webp`;
+      img.alt = av.title;
+      img.width = 56;
+      img.height = 56;
+      img.loading = 'lazy';
+      img.onerror = () => {
+        img.onerror = null;
+        img.src = `${base}avatars/${av.id}.png`;
+      };
+
+      const nameSpan = document.createElement('span');
+      nameSpan.className = 'avatar-name';
+      nameSpan.textContent = unlocked ? av.title : `🔒 ${av.title} (${av.unlockCost} 🪙)`;
+
+      btn.append(img, nameSpan);
+
+      if (unlocked) {
+        btn.addEventListener('click', () => {
+          modalSelectedAvatarId = av.id;
+          renderDressupModal();
+        });
+      }
+      avatarPickerModal.appendChild(btn);
+    }
+    return;
+  }
+
+  if (activeDressupTab === 'frame') {
+    for (const frame of AVATAR_FRAMES) {
+      const unlocked = isItemOwned(currentCafeOwned, frame.id);
+      const isSelected = frame.key === modalSelectedFrameKey;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'avatar-option-btn';
+      btn.setAttribute('role', 'radio');
+      btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+      btn.disabled = !unlocked;
+      btn.style.opacity = unlocked ? '' : '0.55';
+      btn.title = unlocked ? frame.desc : `ปลดล็อกที่ร้าน Animal Cafe (${frame.cost} 🪙)`;
+
+      const wrap = document.createElement('span');
+      wrap.className = `avatar-frame-wrap avatar-frame-${frame.key}`;
+      const img = document.createElement('img');
+      img.className = 'avatar-thumb';
+      img.style.width = '48px';
+      img.style.height = '48px';
+      img.style.borderRadius = '50%';
+      img.style.background = '#fff';
+      img.src = `${base}avatars/${modalSelectedAvatarId}.webp`;
+      img.alt = frame.name;
+      img.onerror = () => {
+        img.onerror = null;
+        img.src = `${base}avatars/${modalSelectedAvatarId}.png`;
+      };
+      wrap.appendChild(img);
+
+      const nameSpan = document.createElement('span');
+      nameSpan.className = 'avatar-name';
+      nameSpan.textContent = unlocked ? frame.name : `🔒 ${frame.name} (${frame.cost} 🪙)`;
+
+      btn.append(wrap, nameSpan);
+
+      if (unlocked) {
+        btn.addEventListener('click', () => {
+          modalSelectedFrameKey = frame.key;
+          renderDressupModal();
+        });
+      }
+      avatarPickerModal.appendChild(btn);
+    }
+    return;
+  }
+
+  // Title tab
+  for (const title of CAFE_TITLES) {
+    const unlocked = isItemOwned(currentCafeOwned, title.id);
+    const isSelected = title.key === modalSelectedTitleKey;
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'avatar-option-btn';
     btn.setAttribute('role', 'radio');
     btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
-    btn.setAttribute('data-id', av.id);
     btn.disabled = !unlocked;
     btn.style.opacity = unlocked ? '' : '0.55';
-    btn.title = unlocked
-      ? `${av.title} (${av.en})`
-      : `${av.title} — ปลดล็อกที่ร้าน Animal Cafe (${av.unlockCost} 🪙)`;
+    btn.title = unlocked ? title.name : `ปลดล็อกที่ร้าน Animal Cafe (${title.cost} 🪙)`;
 
-    const img = document.createElement('img');
-    img.className = 'avatar-thumb';
-    img.src = `${base}avatars/${av.id}.webp`;
-    img.alt = av.title;
-    img.width = 56;
-    img.height = 56;
-    img.loading = 'lazy';
-    img.onerror = () => {
-      img.onerror = null;
-      img.src = `${base}avatars/${av.id}.png`;
-    };
+    const icon = document.createElement('span');
+    icon.className = 'title-option-icon';
+    icon.textContent = title.icon;
 
     const nameSpan = document.createElement('span');
     nameSpan.className = 'avatar-name';
-    nameSpan.textContent = unlocked ? av.title : `🔒 ${av.title} (${av.unlockCost} 🪙)`;
+    nameSpan.textContent = unlocked ? title.name : `🔒 ${title.name} (${title.cost} 🪙)`;
 
-    btn.append(img, nameSpan);
+    btn.append(icon, nameSpan);
 
     if (unlocked) {
       btn.addEventListener('click', () => {
-        modalSelectedAvatarId = av.id;
-        avatarPickerModal.querySelectorAll('.avatar-option-btn').forEach((b) => {
-          b.setAttribute('aria-checked', b.getAttribute('data-id') === av.id ? 'true' : 'false');
-        });
+        modalSelectedTitleKey = title.key;
+        renderDressupModal();
       });
     }
-
     avatarPickerModal.appendChild(btn);
   }
 }
@@ -147,9 +305,23 @@ function renderAvatarPickerModal(activeId) {
 function openAvatarPicker() {
   if (!avatarDialog) return;
   modalSelectedAvatarId = selectedAvatarId;
-  renderAvatarPickerModal(modalSelectedAvatarId);
+  modalSelectedFrameKey = currentCafeEquipped.frame;
+  modalSelectedTitleKey = currentCafeEquipped.title;
+  renderDressupModal();
   avatarDialog.showModal();
 }
+
+dressupTabs.forEach((tab) => {
+  tab.addEventListener('click', () => {
+    activeDressupTab = tab.dataset.dressupTab || 'avatar';
+    dressupTabs.forEach((t) => {
+      const isActive = t === tab;
+      t.classList.toggle('active', isActive);
+      t.setAttribute('aria-selected', String(isActive));
+    });
+    renderDressupModal();
+  });
+});
 
 if (openAvatarPickerBtn) openAvatarPickerBtn.addEventListener('click', openAvatarPicker);
 if (btnChangeAvatarText) btnChangeAvatarText.addEventListener('click', openAvatarPicker);
@@ -159,24 +331,34 @@ if (avatarDialogCancel) avatarDialogCancel.addEventListener('click', () => avata
 if (avatarDialogConfirm) {
   avatarDialogConfirm.addEventListener('click', async () => {
     selectedAvatarId = modalSelectedAvatarId;
+    currentCafeEquipped = {
+      ...currentCafeEquipped,
+      frame: modalSelectedFrameKey,
+      title: modalSelectedTitleKey,
+    };
     updateHeroAvatar(selectedAvatarId);
+    updateHeroCosmetics();
     avatarDialog?.close();
 
-    // Auto-save avatar choice if user is logged in
+    // Auto-save avatar + frame + title choice if user is logged in
     if (currentUid) {
       try {
-        await setDoc(
-          doc(db, 'users', currentUid),
-          { avatarId: selectedAvatarId, updatedAt: new Date().toISOString() },
-          { merge: true }
-        );
-        patchSessionUserDoc(currentUid, { avatarId: selectedAvatarId });
-        showToast('เปลี่ยนอวตารเรียบร้อยแล้ว ✨');
+        const patch = {
+          avatarId: selectedAvatarId,
+          cafeEquipped: currentCafeEquipped,
+          updatedAt: new Date().toISOString(),
+        };
+        await setDoc(doc(db, 'users', currentUid), patch, { merge: true });
+        patchSessionUserDoc(currentUid, {
+          avatarId: selectedAvatarId,
+          cafeEquipped: currentCafeEquipped,
+        });
+        showToast('บันทึกการแต่งตัวเรียบร้อยแล้ว ✨');
       } catch (err) {
         // ยังไม่ได้บันทึก — กันข้อมูลจาก server มาทับอวตารที่เพิ่งเลือก
         formDirty = true;
         console.error('Failed to auto-save avatar:', err);
-        showToast('เลือกอวตารแล้ว (อย่าลืมกดบันทึกข้อมูล)');
+        showToast('เลือกการแต่งตัวแล้ว (อย่าลืมกดบันทึกข้อมูล)');
       }
     }
   });
@@ -330,21 +512,14 @@ let shownStats = null;
 function renderIdentity(user, userDoc) {
   currentUid = user.uid;
   currentCafeOwned = Array.isArray(userDoc?.cafeOwned) ? userDoc.cafeOwned : [];
-
-  if (openAvatarPickerBtn) {
-    openAvatarPickerBtn.className = `profile-avatar-trigger avatar-frame-wrap avatar-frame-${getFrameKey(userDoc?.cafeEquipped)}`;
-  }
-
-  const heroTitleBadge = document.getElementById('hero-title-badge');
-  if (heroTitleBadge) {
-    const titleLabel = getTitleLabel(userDoc?.cafeEquipped?.title);
-    if (titleLabel) {
-      heroTitleBadge.textContent = titleLabel;
-      heroTitleBadge.hidden = false;
-    } else {
-      heroTitleBadge.hidden = true;
-    }
-  }
+  currentCafeEquipped = {
+    theme: getThemeKey(userDoc?.cafeEquipped),
+    frame: getFrameKey(userDoc?.cafeEquipped),
+    title: CAFE_TITLES.some((t) => t.key === userDoc?.cafeEquipped?.title)
+      ? userDoc.cafeEquipped.title
+      : 'none',
+  };
+  updateHeroCosmetics();
 
   const heroCoins = document.getElementById('hero-coins');
   if (heroCoins) {

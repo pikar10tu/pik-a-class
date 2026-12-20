@@ -26,8 +26,8 @@ export function isoDate({ required = true } = {}) {
   return { kind: 'isoDate', required };
 }
 
-export function obj(shape, { required = true } = {}) {
-  return { kind: 'obj', required, shape };
+export function obj(shape, { required = true, allowExtra = false } = {}) {
+  return { kind: 'obj', required, shape, allowExtra };
 }
 
 const ISO_PATTERN = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{3})?Z$/;
@@ -76,8 +76,10 @@ export function checkValue(spec, value) {
         const childError = checkValue(childSpec, value[key]);
         if (childError) return `${key}: ${childError}`;
       }
-      for (const key of Object.keys(value)) {
-        if (!spec.shape[key]) return `${key}: ฟิลด์นี้ไม่มีใน schema`;
+      if (!spec.allowExtra) {
+        for (const key of Object.keys(value)) {
+          if (!spec.shape[key]) return `${key}: ฟิลด์นี้ไม่มีใน schema`;
+        }
       }
       return null;
     }

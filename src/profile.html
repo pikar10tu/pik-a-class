@@ -40,7 +40,7 @@
       <div class="profile-hero-info">
         <div class="profile-hero-name-row">
           <h1 id="hero-display-name" class="profile-hero-name"><span class="skeleton skeleton-text" style="width: 160px;" aria-hidden="true"></span></h1>
-          <button type="button" id="btn-change-avatar-text" class="btn-change-avatar-text">เปลี่ยนอวตาร 🎨</button>
+          <button type="button" id="btn-change-avatar-text" class="btn-change-avatar-text">แต่งตัวโปรไฟล์ 🎨</button>
         </div>
         <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px;">
           <span id="hero-title-badge" class="cafe-title-chip" hidden></span>
@@ -93,16 +93,14 @@
             <label for="input-grade" class="form-label">ระดับชั้นปัจจุบัน</label>
             <select id="input-grade" class="form-select">
               <option value="">-- เลือกระดับชั้น --</option>
-              <option value="ป.4">ประถมศึกษาปีที่ 4 (ป.4)</option>
-              <option value="ป.5">ประถมศึกษาปีที่ 5 (ป.5)</option>
-              <option value="ป.6">ประถมศึกษาปีที่ 6 (ป.6)</option>
+              <option value="ประถมปลาย (ป.4–ป.6)">ประถมปลาย (ป.4–ป.6)</option>
               <option value="ม.1">มัธยมศึกษาปีที่ 1 (ม.1)</option>
               <option value="ม.2">มัธยมศึกษาปีที่ 2 (ม.2)</option>
               <option value="ม.3">มัธยมศึกษาปีที่ 3 (ม.3)</option>
               <option value="ม.4">มัธยมศึกษาปีที่ 4 (ม.4)</option>
               <option value="ม.5">มัธยมศึกษาปีที่ 5 (ม.5)</option>
               <option value="ม.6">มัธยมศึกษาปีที่ 6 (ม.6)</option>
-              <option value="มหาวิทยาลัย / บุคคลทั่วไป">มหาวิทยาลัย / บุคคลทั่วไป</option>
+              <option value="วัยทำงาน/บุคคลทั่วไป">วัยทำงาน/บุคคลทั่วไป</option>
             </select>
           </div>
 
@@ -208,30 +206,47 @@
     </section>
   </main>
 
-  <!-- Modal สำหรับเลือกอวตารน้องหยก (12 แบบ) -->
-  <dialog id="avatar-dialog" class="modal-dialog avatar-dialog">
+  <!-- Modal สำหรับแต่งตัวโปรไฟล์ (อวตาร + กรอบอวตาร + ฉายา) -->
+  <dialog id="avatar-dialog" class="modal-dialog avatar-dialog" closedby="any" aria-labelledby="avatar-dialog-title">
     <div class="avatar-dialog-card">
       <div class="avatar-dialog-header">
         <div>
-          <h2 class="avatar-dialog-title">🐰 เลือกอวตารน้องหยก</h2>
-          <p class="avatar-dialog-desc">เลือกสไตล์ที่คุณชื่นชอบเพื่อแสดงผลบนโปรไฟล์และมุมจอ</p>
+          <h2 id="avatar-dialog-title" class="avatar-dialog-title">🎨 แต่งตัวโปรไฟล์</h2>
+          <p class="avatar-dialog-desc">เลือกอวตาร กรอบ และฉายาที่ปลดล็อกไว้เพื่อโชว์บนหน้าหลักและโปรไฟล์</p>
         </div>
         <button id="avatar-dialog-close-x" type="button" class="btn-close-circle" aria-label="ปิดหน้าต่าง">✕</button>
       </div>
 
-      <div id="avatar-picker-modal" class="avatar-grid avatar-dialog-grid" role="radiogroup" aria-label="เลือกอวตารน้องหยก">
+      <div class="dressup-preview-strip">
+        <div id="dressup-preview-frame" class="avatar-frame-wrap avatar-frame-none">
+          <img id="dressup-preview-img" class="dressup-preview-img" src="./avatars/avatar-1.webp" alt="ตัวอย่างอวตาร" width="64" height="64" onerror="this.onerror=null; this.src='./avatars/avatar-1.png';" />
+        </div>
+        <div class="dressup-preview-meta">
+          <span id="dressup-preview-title" class="cafe-title-chip" hidden></span>
+          <span id="dressup-preview-name" class="dressup-preview-name">น้องหยกสดใส</span>
+        </div>
+        <a id="dressup-shop-link" href="./vocab/cafe.html?open=shop" class="dressup-shop-link">🛍️ ร้านค้าคาเฟ่</a>
+      </div>
+
+      <div class="dressup-tabs" role="tablist" aria-label="หมวดหมู่การแต่งตัว">
+        <button type="button" class="dressup-tab active" data-dressup-tab="avatar" role="tab" aria-selected="true">🐰 อวตาร</button>
+        <button type="button" class="dressup-tab" data-dressup-tab="frame" role="tab" aria-selected="false">✨ กรอบอวตาร</button>
+        <button type="button" class="dressup-tab" data-dressup-tab="title" role="tab" aria-selected="false">🏷️ ฉายา</button>
+      </div>
+
+      <div id="avatar-picker-modal" class="avatar-grid avatar-dialog-grid" role="radiogroup" aria-label="ตัวเลือกแต่งตัวโปรไฟล์">
         <!-- Rendered by profile.js -->
       </div>
 
       <div class="avatar-dialog-actions">
         <button id="avatar-dialog-cancel" type="button" class="btn-ghost avatar-dialog-cancel-btn">ยกเลิก</button>
-        <button id="avatar-dialog-confirm" type="button" class="btn-chunky avatar-dialog-save-btn">เลือกอวตารนี้ ✨</button>
+        <button id="avatar-dialog-confirm" type="button" class="btn-chunky avatar-dialog-save-btn">บันทึกการแต่งตัว ✨</button>
       </div>
     </div>
   </dialog>
 
   <!-- Modal สำหรับดูรายละเอียดเหรียญรางวัล -->
-  <dialog id="badge-dialog" class="modal-dialog">
+  <dialog id="badge-dialog" class="modal-dialog" closedby="any" aria-labelledby="badge-dialog-title">
     <div class="badge-dialog-card">
       <div class="badge-dialog-header">
         <span id="badge-dialog-rarity" class="badge-dialog-rarity">COMMON</span>

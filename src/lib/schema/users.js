@@ -57,6 +57,27 @@ export const usersSchema = {
       },
       { required: false },
     ),
+    cafeCoins: int({ required: false, min: 0, max: 1000000 }),
+    cafeOwned: arrayOfStr({ required: false, maxItems: 100 }),
+    cafeEquipped: obj(
+      {
+        theme: str({ required: false }),
+        frame: str({ required: false }),
+        title: str({ required: false }),
+      },
+      { required: false },
+    ),
+    cafeAlbum: obj({}, { required: false, allowExtra: true }),
+    cafeDaily: obj(
+      {
+        date: str({ required: false }),
+        served: int({ required: false, min: 0 }),
+        maxCombo: int({ required: false, min: 0 }),
+        games: int({ required: false, min: 0 }),
+        claimed: arrayOfStr({ required: false, maxItems: 10 }),
+      },
+      { required: false },
+    ),
     favoriteVocab: arrayOfStr({ required: false, maxItems: 2000 }),
     favoriteVocabUpdatedAt: isoDate({ required: false }),
     hasReviewed: bool({ required: false }),

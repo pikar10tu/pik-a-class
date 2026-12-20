@@ -123,6 +123,7 @@ let favoriteIds = [];
 let unlockedLevels = ['A1'];
 let clearedLevels = [];
 let eventsBound = false;
+let deepLinkHandled = false;
 
 function speak(text) {
   if (!('speechSynthesis' in window)) return;
@@ -430,6 +431,25 @@ function applyUser(user, userDoc, clears) {
   if (!eventsBound) {
     setupEvents();
     eventsBound = true;
+  }
+  if (!deepLinkHandled) {
+    deepLinkHandled = true;
+    const params = new URLSearchParams(window.location.search);
+    const open = params.get('open');
+    const tab = params.get('tab');
+    if (open === 'shop') {
+      if (tab && ['theme', 'avatar', 'frame', 'title'].includes(tab)) {
+        activeShopTab = tab;
+        shopTabs.forEach((t) => {
+          const isActive = t.dataset.tab === activeShopTab;
+          t.classList.toggle('active', isActive);
+          t.setAttribute('aria-selected', String(isActive));
+        });
+      }
+      openShopModal();
+    } else if (open === 'album') {
+      openAlbumModal();
+    }
   }
 }
 
