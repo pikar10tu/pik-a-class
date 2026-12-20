@@ -2276,3 +2276,39 @@ body.dash-playing .dash-page {
     animation: none !important;
   }
 }
+
+/* ==========================================================================
+   Flying Dish Arc, Flying Coins to HUD & Counter Bump
+   ========================================================================== */
+
+.flying-dish-particle,
+.flying-coin-particle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 1250;
+  will-change: transform, opacity;
+  user-select: none;
+}
+
+.flying-dish-particle {
+  font-size: 2rem;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.22));
+}
+
+.flying-coin-particle {
+  font-size: 1.35rem;
+  filter: drop-shadow(0 3px 6px rgba(245, 158, 11, 0.45));
+}
+
+.hud-coin-bump {
+  display: inline-block;
+  animation: hudCoinBump 0.28s ease;
+}
+
+@keyframes hudCoinBump {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.28); color: #d97706; }
+  100% { transform: scale(1); }
+}

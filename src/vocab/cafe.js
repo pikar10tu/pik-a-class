@@ -38,6 +38,12 @@ import {
   toFirestoreCafePatch,
 } from '../lib/cafe-meta.js';
 import { playAnswerSound, playStarSound, playStageClearSound, playStageFailedSound } from '../lib/answer-audio.js';
+import {
+  createCafeBgmPlayer,
+  playDoorBellSound,
+  playCashRegisterSound,
+  playVipArrivalSound,
+} from '../lib/cafe-audio.js';
 import { loadMuted, saveMuted } from '../lib/sound-prefs.js';
 import { attachUiSounds } from '../lib/ui-sound.js';
 import { recordStreakActivity, addCoinsCapped } from '../lib/streak.js';
@@ -183,6 +189,7 @@ let hasLocalMetaMutation = false;
 let metaActionBusy = false;
 
 let session = null;
+const bgmPlayer = createCafeBgmPlayer();
 let tableViews = [];
 let dishButtons = [];
 let tickInterval = null;
@@ -1168,11 +1175,97 @@ function handleTableInteract(tableIndex) {
   }
 }
 
+function prefersReducedMotion() {
+  return typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+}
+
+function spawnFlyingDish(menuIcon, fromEl, toEl) {
+  if (prefersReducedMotion() || !fromEl || !toEl || typeof fromEl.getBoundingClientRect !== 'function') return;
+  const from = fromEl.getBoundingClientRect();
+  const to = toEl.getBoundingClientRect();
+  if (!from.width || !to.width) return;
+
+  const startX = from.left + from.width / 2;
+  const startY = from.top + from.height / 2;
+  const endX = to.left + to.width / 2;
+  const endY = to.top + to.height / 2;
+  const midX = (startX + endX) / 2;
+  const midY = Math.min(startY, endY) - 65;
+
+  const el = document.createElement('span');
+  el.className = 'flying-dish-particle';
+  el.textContent = menuIcon || '☕';
+  document.body.appendChild(el);
+
+  if (typeof el.animate === 'function') {
+    const anim = el.animate(
+      [
+        { transform: `translate(${startX - 16}px, ${startY - 16}px) scale(0.75) rotate(-12deg)`, opacity: 0.95 },
+        { transform: `translate(${midX - 16}px, ${midY - 16}px) scale(1.22) rotate(8deg)`, opacity: 1, offset: 0.55 },
+        { transform: `translate(${endX - 16}px, ${endY - 16}px) scale(0.95) rotate(0deg)`, opacity: 0 },
+      ],
+      { duration: 380, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' },
+    );
+    anim.onfinish = () => el.remove();
+  } else {
+    el.remove();
+  }
+}
+
+function bumpHudCoins() {
+  if (!hudCoinsCollected) return;
+  hudCoinsCollected.classList.remove('hud-coin-bump');
+  void hudCoinsCollected.offsetWidth;
+  hudCoinsCollected.classList.add('hud-coin-bump');
+}
+
+function spawnFlyingCoins(count, fromEl, toEl) {
+  if (prefersReducedMotion() || !fromEl || !toEl || typeof fromEl.getBoundingClientRect !== 'function') return;
+  const from = fromEl.getBoundingClientRect();
+  const to = toEl.getBoundingClientRect();
+  if (!from.width || !to.width) return;
+
+  const startX = from.left + from.width / 2;
+  const startY = from.top + from.height / 2;
+  const endX = to.left + to.width / 2;
+  const endY = to.top + to.height / 2;
+
+  for (let i = 0; i < count; i++) {
+    const coin = document.createElement('span');
+    coin.className = 'flying-coin-particle';
+    coin.textContent = '🪙';
+    document.body.appendChild(coin);
+
+    const spreadX = (i - (count - 1) / 2) * 18;
+    const delay = 90 + i * 55;
+    if (typeof coin.animate === 'function') {
+      const anim = coin.animate(
+        [
+          { transform: `translate(${startX + spreadX - 10}px, ${startY - 10}px) scale(0.7)`, opacity: 0 },
+          { transform: `translate(${startX + spreadX - 10}px, ${startY - 34}px) scale(1.15)`, opacity: 1, offset: 0.25 },
+          { transform: `translate(${endX - 10}px, ${endY - 10}px) scale(0.85)`, opacity: 0.2 },
+        ],
+        { duration: 480, delay, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' },
+      );
+      anim.onfinish = () => {
+        coin.remove();
+        if (i === count - 1) bumpHudCoins();
+      };
+    } else {
+      coin.remove();
+    }
+  }
+}
+
 function handleDishInteract(btn) {
   if (!session || session.state !== 'playing' || session.paused) return;
   if (!btn || btn.disabled || btn.hidden) return;
   const choice = btn.dataset.choice;
   if (!choice) return;
+
+  const activeTable = session.tables[session.selectedTable];
+  const servedMenuIcon = activeTable?.menuIcon || '☕';
+  const servedTableCard = tableViews[session.selectedTable]?.card;
 
   const res = serveSelectedTable(session, choice);
   if (!res.ok) return;
@@ -1181,8 +1274,10 @@ function handleDishInteract(btn) {
     if (currentStudent?.uid) {
       recordDailyGoalActivity(currentStudent.uid, 1);
     }
-    playSoundIfUnmuted(playAnswerSound, 'correct');
+    playSoundIfUnmuted(playCashRegisterSound);
     bounceBarista();
+    spawnFlyingDish(servedMenuIcon, dashBaristaImg, servedTableCard);
+    spawnFlyingCoins(res.isVip ? 5 : 3, servedTableCard, hudCoinsCollected);
     const comboText = res.comboBonus > 0 ? ` (+${res.comboBonus} คอมโบ)` : '';
     triggerCoinPop(
       res.isVip
@@ -1206,6 +1301,7 @@ function handleDishInteract(btn) {
 function cleanupShift() {
   clearInterval(tickInterval);
   tickInterval = null;
+  bgmPlayer.stop();
   clearTimeout(coinPopTimer);
   clearTimeout(wrongHintTimer);
   clearTimeout(baristaTimer);
@@ -1221,6 +1317,7 @@ function pauseShift(mode = 'pause') {
   if (!session || session.state !== 'playing') return;
   if (!session.paused) {
     setPaused(session, true);
+    bgmPlayer.stop();
     cancelSpeech();
   }
 
@@ -1252,6 +1349,7 @@ function resumeShift() {
   if (!session || session.state !== 'playing' || !session.paused) return;
   setPaused(session, false);
   if (dashPauseOverlay) dashPauseOverlay.hidden = true;
+  if (!soundMuted) bgmPlayer.start(isRushHour(session));
 }
 
 function quitShiftToLobby() {
@@ -1360,7 +1458,12 @@ function setupEvents() {
   btnShiftMute?.addEventListener('click', () => {
     soundMuted = !soundMuted;
     saveMuted(safeLocalStorage(), soundMuted);
-    if (soundMuted) cancelSpeech();
+    if (soundMuted) {
+      bgmPlayer.stop();
+      cancelSpeech();
+    } else if (session?.state === 'playing' && !session.paused) {
+      bgmPlayer.start(isRushHour(session));
+    }
     renderShiftMuteButton();
   });
 
@@ -1575,6 +1678,10 @@ function startDayShift(dayNumber) {
   renderDashHUD();
   patchDashTables();
   renderServingDock(true);
+  if (!soundMuted) {
+    playDoorBellSound();
+    bgmPlayer.start(false);
+  }
 
   const STEP_MS = 100;
   tickInterval = setInterval(() => {
@@ -1588,11 +1695,13 @@ function startDayShift(dayNumber) {
     const prevWord = session.tables[prevSelected]?.word?.id || '';
 
     const tick = tickDashSession(session, STEP_MS);
+    bgmPlayer.setRush(isRushHour(session));
     if (tick.leftTables.length > 0) {
       playSoundIfUnmuted(playAnswerSound, 'wrong');
     }
-    if (tick.spawnedTables.some((idx) => session.tables[idx]?.customer?.isVip)) {
-      playSoundIfUnmuted(playStarSound);
+    if (tick.spawnedTables.length > 0) {
+      const hasVip = tick.spawnedTables.some((idx) => session.tables[idx]?.customer?.isVip);
+      playSoundIfUnmuted(hasVip ? playVipArrivalSound : playDoorBellSound);
     }
 
     if (tick.finished) {
