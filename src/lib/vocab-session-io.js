@@ -1,4 +1,4 @@
-import { collection, doc, documentId, getDocs, query, where, writeBatch } from 'firebase/firestore';
+import { collection, doc, getDocs, query, where, writeBatch } from 'firebase/firestore';
 import { submissionId } from './schema/doc-ids.js';
 
 // Firestore รับค่าในเงื่อนไข 'in' ได้ไม่เกิน 30 ตัว และ batch หนึ่งเขียนได้ไม่เกิน 500 รายการ
@@ -27,11 +27,15 @@ export async function saveVocabSessionResults(db, { uid, history = [], now = new
     byId.set(id, entry);
   }
   const ids = [...byId.keys()];
+  const wordIds = ids.map((id) => byId.get(id).word.id);
 
   // 2. อ่านข้อมูล submissions เดิมของผู้เรียน (แบ่งทีละ 30)
+  // ต้องกรองด้วย uid เสมอ (ห้ามใช้ documentId() 'in' เปล่าๆ) — ไม่งั้น Firestore rules จะปฏิเสธทั้ง query ของนักเรียน
   const existingMap = {};
-  for (const part of chunk(ids, IN_QUERY_LIMIT)) {
-    const snapshot = await getDocs(query(collection(db, 'submissions'), where(documentId(), 'in', part)));
+  for (const part of chunk(wordIds, IN_QUERY_LIMIT)) {
+    const snapshot = await getDocs(
+      query(collection(db, 'submissions'), where('uid', '==', uid), where('exerciseId', 'in', part)),
+    );
     for (const snap of snapshot.docs) existingMap[snap.id] = snap.data();
   }
 
