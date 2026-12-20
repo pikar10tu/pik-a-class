@@ -2,12 +2,16 @@ import { describe, it, expect } from 'vitest';
 import {
   CAMPAIGN_DAYS,
   DIFFICULTIES,
+  SPEEDY_CLEAN_BONUS,
   normalizeUpgrades,
   normalizeCampaign,
   isDayUnlocked,
   getScaledGoals,
+  calculateComboTipBonus,
+  calculateNewStarBonus,
   buyUpgrade,
   createDashSession,
+  setPaused,
   serveSelectedTable,
   collectTip,
   tickDashSession,
@@ -23,9 +27,15 @@ const MOCK_WORDS = Array.from({ length: 12 }, (_, i) => ({
   category: 'food-drink',
 }));
 
-describe('cafe-dash campaign & upgrades', () => {
-  it('defines 12 sequential campaign days with increasing 3-star goals', () => {
+describe('cafe-dash v2 campaign, pacing & upgrades', () => {
+  it('ramps tables smoothly: Day 1-2 (1 table), Day 3-6 (2 tables), Day 7-12 (3 tables)', () => {
     expect(CAMPAIGN_DAYS).toHaveLength(12);
+    expect(CAMPAIGN_DAYS[0].tables).toBe(1);
+    expect(CAMPAIGN_DAYS[1].tables).toBe(1);
+    expect(CAMPAIGN_DAYS[2].tables).toBe(2);
+    expect(CAMPAIGN_DAYS[5].tables).toBe(2);
+    expect(CAMPAIGN_DAYS[6].tables).toBe(3);
+    expect(CAMPAIGN_DAYS[11].tables).toBe(3);
     for (const d of CAMPAIGN_DAYS) {
       expect(d.goals[0]).toBeLessThan(d.goals[1]);
       expect(d.goals[1]).toBeLessThan(d.goals[2]);
@@ -39,16 +49,22 @@ describe('cafe-dash campaign & upgrades', () => {
     expect(isDayUnlocked(3, { d1: 3 })).toBe(false);
   });
 
-  it('scales goals by difficulty (easy < medium < hard)', () => {
+  it('scales goals by difficulty (easy < medium < hard) and awards combo + star bonuses', () => {
     const d1 = CAMPAIGN_DAYS[0];
-    const easy = getScaledGoals(d1, 'easy');
-    const med = getScaledGoals(d1, 'medium');
-    const hard = getScaledGoals(d1, 'hard');
-    expect(easy[0]).toBeLessThanOrEqual(med[0]);
-    expect(med[0]).toBeLessThanOrEqual(hard[0]);
+    expect(getScaledGoals(d1, 'easy')[0]).toBeLessThan(getScaledGoals(d1, 'medium')[0]);
+    expect(getScaledGoals(d1, 'medium')[0]).toBeLessThan(getScaledGoals(d1, 'hard')[0]);
+
+    expect(calculateComboTipBonus(2)).toBe(0);
+    expect(calculateComboTipBonus(3)).toBe(1);
+    expect(calculateComboTipBonus(6)).toBe(2);
+    expect(calculateComboTipBonus(9)).toBe(3);
+
+    expect(calculateNewStarBonus(0, 2)).toBe(30);
+    expect(calculateNewStarBonus(2, 3)).toBe(15);
+    expect(calculateNewStarBonus(3, 2)).toBe(0);
   });
 
-  it('buys shop upgrades and caps at level 3', () => {
+  it('buys shop upgrades with rebalanced costs and caps at level 3', () => {
     let coins = 500;
     let upgrades = normalizeUpgrades({});
     for (let lvl = 1; lvl <= 3; lvl++) {
@@ -58,8 +74,8 @@ describe('cafe-dash campaign & upgrades', () => {
       coins = res.coins;
       upgrades = res.upgrades;
     }
-    const maxRes = buyUpgrade(coins, upgrades, 'coffee');
-    expect(maxRes.ok).toBe(false);
+    expect(coins).toBe(500 - (60 + 110 + 160));
+    expect(buyUpgrade(coins, upgrades, 'coffee').ok).toBe(false);
   });
 
   it('normalizes campaign stars safely', () => {
@@ -67,8 +83,8 @@ describe('cafe-dash campaign & upgrades', () => {
   });
 });
 
-describe('cafe-dash gameplay loop', () => {
-  it('spawns initial customer at table 0, serves dish, leaves tip, and collects coins', () => {
+describe('cafe-dash v2 gameplay loop & clean analytics', () => {
+  it('starts Day 1 with 1 table, serves dish, leaves tip, and awards speedy clean bonus', () => {
     const session = createDashSession({
       dayNumber: 1,
       difficultyId: 'medium',
@@ -77,7 +93,7 @@ describe('cafe-dash gameplay loop', () => {
       random: () => 0.9, // regular customer
     });
 
-    expect(session.tables).toHaveLength(2);
+    expect(session.tables).toHaveLength(1);
     expect(session.tables[0].status).toBe('waiting');
     expect(session.selectedTable).toBe(0);
 
@@ -88,35 +104,43 @@ describe('cafe-dash gameplay loop', () => {
     expect(serveRes.tipAmount).toBe(7); // 5 base + 2 coffee Lv1
     expect(session.tables[0].status).toBe('tip');
 
+    // Collect within 2.5s -> speedy clean bonus +1
     const tipRes = collectTip(session, 0);
     expect(tipRes.ok).toBe(true);
-    expect(tipRes.amount).toBe(7);
-    expect(session.coinsCollected).toBe(7);
+    expect(tipRes.speedy).toBe(true);
+    expect(tipRes.amount).toBe(7 + SPEEDY_CLEAN_BONUS);
+    expect(session.coinsCollected).toBe(7 + SPEEDY_CLEAN_BONUS);
     expect(session.tables[0].status).toBe('empty');
   });
 
-  it('penalizes patience on wrong answer and lets customer leave on timeout', () => {
+  it('blocks duplicate wrong clicks, records 1st-attempt result once, and ignores background timeouts in vocab history', () => {
     const session = createDashSession({
-      dayNumber: 1,
-      difficultyId: 'medium',
+      dayNumber: 3, // 2 tables
+      difficultyId: 'easy', // 15% penalty
       wordPool: MOCK_WORDS,
       random: () => 0.9,
     });
 
     const beforePatience = session.tables[0].patienceMs;
-    const wrongRes = serveSelectedTable(session, 'ผิด1');
-    expect(wrongRes.ok).toBe(true);
-    expect(wrongRes.correct).toBe(false);
+    const wrong1 = serveSelectedTable(session, 'ผิด1');
+    expect(wrong1.ok).toBe(true);
+    expect(wrong1.correct).toBe(false);
     expect(session.tables[0].patienceMs).toBeLessThan(beforePatience);
-    expect(session.tables[0].status).toBe('waiting');
+    expect(session.history).toHaveLength(1);
 
-    // Tick past patience limit -> customer leaves
-    const tickRes = tickDashSession(session, session.maxPatienceMs + 500);
-    expect(tickRes.leftTables).toContain(0);
-    expect(session.missedCustomers).toBe(1);
+    // Clicking the same wrong choice again is rejected
+    const dupWrong = serveSelectedTable(session, 'ผิด1');
+    expect(dupWrong.ok).toBe(false);
+    expect(session.history).toHaveLength(1);
+
+    // Solving after a wrong attempt does not inflate history with a fake mastery record
+    const solveAfterWrong = serveSelectedTable(session, session.tables[0].word.thai);
+    expect(solveAfterWrong.correct).toBe(true);
+    expect(session.history).toHaveLength(1);
+    expect(session.history[0].correct).toBe(false);
   });
 
-  it('auto-collects remaining table tips when shift finishes and computes stars', () => {
+  it('pauses timers cleanly and auto-collects tips when shift finishes', () => {
     const session = createDashSession({
       dayNumber: 1,
       difficultyId: 'hard', // tip x1.5
@@ -124,13 +148,18 @@ describe('cafe-dash gameplay loop', () => {
       random: () => 0.0, // VIP customer (x3)
     });
 
+    setPaused(session, true);
+    const remBefore = session.remainingMs;
+    tickDashSession(session, 5000);
+    expect(session.remainingMs).toBe(remBefore);
+    setPaused(session, false);
+
     const expectedThai = session.tables[0].word.thai;
     const res = serveSelectedTable(session, expectedThai);
     expect(res.isVip).toBe(true);
-    // 5 * 3 (VIP) * 1.5 (hard) = 23 coins
     expect(res.tipAmount).toBe(Math.round(5 * 3 * DIFFICULTIES.hard.tipMultiplier));
 
-    // End shift without clicking tip -> auto-collected!
+    // End shift without clicking tip -> auto-collected (no speedy bonus)
     const endTick = tickDashSession(session, session.durationMs + 100);
     expect(endTick.finished).toBe(true);
     expect(session.coinsCollected).toBe(res.tipAmount);

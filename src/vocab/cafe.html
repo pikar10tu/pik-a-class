@@ -108,42 +108,59 @@
     <section id="cafe-game-stage" class="dash-stage-screen" hidden>
       <!-- Top Shift HUD -->
       <div class="dash-hud">
-        <button type="button" id="btn-quit-shift" class="dash-quit-btn" title="ออกจากรอบนี้">✕ ออก</button>
+        <div class="dash-hud-left">
+          <button type="button" id="btn-quit-shift" class="dash-quit-btn" title="ออกจากรอบนี้">✕ ออก</button>
+          <button type="button" id="btn-pause-shift" class="dash-pause-btn" title="พักเกมชั่วคราว">⏸️ พัก</button>
+        </div>
         <div id="hud-day-pill" class="dash-day-pill">Day 1</div>
-        <div id="hud-clock" class="dash-clock">⏱️ 0:55</div>
+        <div id="hud-clock" class="dash-clock">⏱️ 0:50</div>
         <div id="hud-streak" class="cafe-streak-badge">⚡ 0x</div>
       </div>
 
       <!-- 3-Star Revenue Goal Progress Bar -->
-      <div class="dash-goal-bar-card">
+      <div id="dash-goal-card" class="dash-goal-bar-card">
         <div class="dash-goal-header">
-          <span>ยอดขายวันนี้: <strong id="hud-coins-collected">0</strong> 🪙</span>
+          <span>ยอดขาย: <strong id="hud-coins-collected">0</strong> 🪙</span>
+          <span id="hud-rush-hour" class="dash-rush-pill" hidden>🔥 RUSH ×2!</span>
           <span id="hud-goal-stars" class="dash-goal-stars">☆☆☆</span>
         </div>
         <div class="dash-goal-track">
           <div id="hud-goal-fill" class="dash-goal-fill" style="width: 0%;"></div>
-          <span id="goal-mark-1" class="goal-mark" style="left: 44%;">⭐</span>
+          <span id="goal-mark-1" class="goal-mark" style="left: 38%;">⭐</span>
           <span id="goal-mark-2" class="goal-mark" style="left: 69%;">⭐</span>
           <span id="goal-mark-3" class="goal-mark" style="left: 98%;">⭐</span>
         </div>
       </div>
 
-      <!-- Rush Hour Fever Banner -->
-      <div id="hud-rush-hour" class="cafe-rush-banner" hidden>
-        🔥 RUSH HOUR! 15 วินาทีสุดท้าย — ทิปคูณสอง ×2! 🔥
-      </div>
-
-      <!-- Cafe Floor (2 or 3 Tables) -->
+      <!-- Cafe Floor (1, 2 or 3 Tables) -->
       <div id="cafe-stage-box" class="cafe-stage dash-floor">
         <div id="coin-pop" class="coin-pop" aria-live="polite" hidden>+5 🪙</div>
-        <div id="dash-tables-grid" class="dash-tables-grid">
-          <!-- Interactive table cards rendered here -->
+
+        <!-- Pause Overlay (hides words while paused) -->
+        <div id="dash-pause-overlay" class="dash-pause-overlay" hidden>
+          <div class="dash-pause-card">
+            <div style="font-size: 2.5rem;">⏸️</div>
+            <h3 style="margin: 4px 0 6px; font-size: 1.25rem; color: #0f172a;">พักร้านชั่วคราว</h3>
+            <p style="margin: 0 0 14px; font-size: 0.875rem; color: #64748b;">เวลานับถอยหลังและอารมณ์ลูกค้าหยุดไว้ให้แล้วครับ</p>
+            <button type="button" id="btn-resume-shift" class="btn-cafe-hero" style="width: 100%; justify-content: center; margin-bottom: 8px;">
+              ▶️ เปิดร้านเล่นต่อ
+            </button>
+            <button type="button" id="btn-pause-quit" class="chip-btn" style="width: 100%; justify-content: center; min-height: 44px;">
+              ✕ ออกจากรอบนี้
+            </button>
+          </div>
+        </div>
+
+        <div id="dash-tables-grid" class="dash-tables-grid" data-tables="1">
+          <!-- Persistent table cards created once per shift -->
         </div>
 
         <!-- Barista Serving Dock -->
         <div class="dash-serving-dock">
+          <div id="dash-wrong-hint" class="dash-wrong-toast" role="status" aria-live="polite" hidden></div>
+
           <div class="dash-barista-row">
-            <img id="dash-barista-img" class="dash-barista-img" src="../avatars/avatar-8.webp" width="48" height="48" alt="บาริสต้าน้องหยก" onerror="this.onerror=null; this.src='../avatars/avatar-8.png';" />
+            <img id="dash-barista-img" class="dash-barista-img" src="../avatars/avatar-8.webp" width="44" height="44" alt="บาริสต้าน้องหยก" onerror="this.onerror=null; this.src='../avatars/avatar-8.png';" />
             <div class="dash-active-order-info">
               <div class="dash-active-meta">
                 <span id="dash-active-table-label" class="customer-name-tag">โต๊ะ 1</span>
@@ -151,17 +168,15 @@
               </div>
               <div class="dash-active-word-row">
                 <h2 id="order-word" class="dash-active-word">แตะโต๊ะลูกค้าเพื่อรับออเดอร์</h2>
-                <button type="button" id="btn-order-audio" class="btn-tts" title="ฟังเสียงอ่าน" style="padding: 4px 10px;">
+                <button type="button" id="btn-order-audio" class="btn-tts dash-audio-btn" title="ฟังเสียงอ่าน">
                   🔊 ฟัง
                 </button>
               </div>
             </div>
           </div>
 
-          <div id="dash-wrong-hint" class="dash-wrong-hint" hidden></div>
-
-          <!-- 4 Dish Choices -->
-          <div id="dishes-container" class="dishes-grid"></div>
+          <!-- 4 Dish Choices (2x2 on mobile) -->
+          <div id="dishes-container" class="dishes-grid dash-dishes-grid"></div>
         </div>
       </div>
     </section>
@@ -177,6 +192,7 @@
       <!-- Coins Earned Highlight -->
       <div id="summary-coins-banner" class="summary-coins-banner">
         🪙 ยอดขายรอบนี้ <strong id="sum-coins-gained">+0</strong> เหรียญ! (กระเป๋ารวม <strong id="sum-coins-total">0</strong> 🪙)
+        <div id="sum-star-bonus" class="sum-star-bonus" hidden></div>
       </div>
 
       <!-- Newly Unlocked Customers Banner -->

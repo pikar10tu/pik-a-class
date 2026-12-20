@@ -12,8 +12,10 @@ import {
   isDayUnlocked,
   getDayConfig,
   getScaledGoals,
+  calculateNewStarBonus,
   buyUpgrade,
   createDashSession,
+  setPaused,
   isRushHour,
   selectTable,
   serveSelectedTable,
@@ -25,6 +27,7 @@ import {
   ALL_CUSTOMERS,
   ALL_SHOP_ITEMS,
   CAFE_THEMES,
+  MAX_CAFE_COINS,
   normalizeCafeState,
   isItemOwned,
   getTitleLabel,
@@ -40,6 +43,7 @@ import { attachUiSounds } from '../lib/ui-sound.js';
 import { saveVocabSessionResults } from '../lib/vocab-session-io.js';
 import {
   getFavoriteIds,
+  getFavoriteVocabItems,
   isFavorite,
   toggleFavorite,
   getVocabIdByWord,
@@ -52,6 +56,7 @@ import { patchSessionUserDoc, invalidateOverview } from '../lib/cache-writes.js'
 // DOM Elements
 const cafePage = document.getElementById('cafe-page');
 attachUiSounds();
+
 const userPill = document.getElementById('user-pill');
 const headerCoins = document.getElementById('header-coins');
 const lobbyCoins = document.getElementById('lobby-coins');
@@ -90,9 +95,14 @@ const btnStartDay = document.getElementById('btn-start-day');
 
 // Dash Game HUD & Floor
 const btnQuitShift = document.getElementById('btn-quit-shift');
+const btnPauseShift = document.getElementById('btn-pause-shift');
+const btnResumeShift = document.getElementById('btn-resume-shift');
+const btnPauseQuit = document.getElementById('btn-pause-quit');
+const dashPauseOverlay = document.getElementById('dash-pause-overlay');
 const hudDayPill = document.getElementById('hud-day-pill');
 const hudClock = document.getElementById('hud-clock');
 const hudStreak = document.getElementById('hud-streak');
+const dashGoalCard = document.getElementById('dash-goal-card');
 const hudCoinsCollected = document.getElementById('hud-coins-collected');
 const hudGoalStars = document.getElementById('hud-goal-stars');
 const hudGoalFill = document.getElementById('hud-goal-fill');
@@ -118,6 +128,7 @@ const summaryTitle = document.getElementById('summary-title');
 const summaryStars = document.getElementById('summary-stars');
 const sumCoinsGained = document.getElementById('sum-coins-gained');
 const sumCoinsTotal = document.getElementById('sum-coins-total');
+const sumStarBonus = document.getElementById('sum-star-bonus');
 const summaryUnlockBox = document.getElementById('summary-unlock-box');
 const sumServed = document.getElementById('sum-served');
 const sumAccuracy = document.getElementById('sum-accuracy');
@@ -149,11 +160,17 @@ let selectedDifficulty = loadDifficulty();
 let pendingDayNumber = 1;
 let lastPlayedDay = 1;
 let activeShopTab = 'upgrade';
+let hasLocalMetaMutation = false;
+let metaActionBusy = false;
 
 let session = null;
+let tableViews = [];
+let dishButtons = [];
 let tickInterval = null;
 let coinPopTimer = null;
 let wrongHintTimer = null;
+let baristaTimer = null;
+let speakTimer = null;
 let lastSpokenKey = '';
 
 let favoriteIds = [];
@@ -177,13 +194,29 @@ function saveDifficulty(diffId) {
   } catch {}
 }
 
-function speak(text) {
+function cancelSpeech() {
+  clearTimeout(speakTimer);
+  if ('speechSynthesis' in window) {
+    try {
+      window.speechSynthesis.cancel();
+    } catch {}
+  }
+}
+
+function speak(text, { immediate = false } = {}) {
   if (!('speechSynthesis' in window) || !text) return;
-  window.speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = 'en-US';
-  utterance.rate = 0.92;
-  window.speechSynthesis.speak(utterance);
+  clearTimeout(speakTimer);
+  const run = () => {
+    try {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      utterance.rate = 0.92;
+      window.speechSynthesis.speak(utterance);
+    } catch {}
+  };
+  if (immediate) run();
+  else speakTimer = setTimeout(run, 140);
 }
 
 function attachLightDismissFallback(dialog) {
@@ -211,7 +244,7 @@ function setAvatarImage(imgEl, avatarId) {
 }
 
 async function persistCafePatch(extraFields = {}) {
-  if (!currentStudent?.uid) return;
+  if (!currentStudent?.uid) return true;
   const patch = {
     ...toFirestoreCafePatch(cafeState),
     cafeCampaign,
@@ -222,8 +255,11 @@ async function persistCafePatch(extraFields = {}) {
     await setDoc(doc(db, 'users', currentStudent.uid), patch, { merge: true });
     patchSessionUserDoc(currentStudent.uid, patch);
     Object.assign(currentStudent, patch);
+    hasLocalMetaMutation = true;
+    return true;
   } catch (err) {
     console.warn('Could not persist Animal Cafe progression:', err);
+    return false;
   }
 }
 
@@ -275,7 +311,6 @@ function renderCampaignMap() {
   if (!campaignMapContainer) return;
   campaignMapContainer.replaceChildren();
 
-  // หาด่านล่าสุดที่ปลดล็อกแต่ยังไม่ได้ดาว เพื่อไฮไลต์เป็นด่านปัจจุบัน
   let nextPlayableDay = 1;
   for (const d of CAMPAIGN_DAYS) {
     if (isDayUnlocked(d.day, cafeCampaign)) {
@@ -402,12 +437,21 @@ function renderDailyOrders() {
       btn.className = 'btn-claim-daily';
       btn.textContent = `รับ +${q.reward} 🪙`;
       btn.addEventListener('click', async () => {
+        if (metaActionBusy) return;
+        const prevState = cafeState;
         const res = claimDailyOrder(cafeState, q.id);
         if (!res.ok) return;
-        playStageClearSound();
+        metaActionBusy = true;
+        btn.disabled = true;
         cafeState = res.state;
+        const ok = await persistCafePatch();
+        if (ok) {
+          playStageClearSound();
+        } else {
+          cafeState = prevState;
+        }
+        metaActionBusy = false;
         renderCafeMetaUI();
-        await persistCafePatch();
       });
       row.appendChild(btn);
     } else {
@@ -465,20 +509,32 @@ function renderShopItems() {
       } else {
         btn.className = 'shop-item-btn buy';
         btn.textContent = `⬆️ อัปเกรด (${nextCost} 🪙)`;
-        btn.disabled = cafeState.coins < nextCost;
+        btn.disabled = cafeState.coins < nextCost || metaActionBusy;
         btn.addEventListener('click', async () => {
+          if (metaActionBusy) return;
+          const prevState = cafeState;
+          const prevUpgrades = cafeUpgrades;
           const res = buyUpgrade(cafeState.coins, cafeUpgrades, upg.id);
           if (!res.ok) {
             showShopFeedback(res.reason, true);
             return;
           }
-          playStageClearSound();
+          metaActionBusy = true;
+          btn.disabled = true;
           cafeState = { ...cafeState, coins: res.coins };
           cafeUpgrades = res.upgrades;
+          const ok = await persistCafePatch();
+          if (ok) {
+            playStageClearSound();
+            showShopFeedback(`🎉 อัปเกรด ${upg.name} เป็น Lv.${res.newLevel} แล้ว!`);
+          } else {
+            cafeState = prevState;
+            cafeUpgrades = prevUpgrades;
+            showShopFeedback('บันทึกไม่สำเร็จ กรุณาลองใหม่ครับ', true);
+          }
+          metaActionBusy = false;
           renderCafeMetaUI();
           renderShopItems();
-          showShopFeedback(`🎉 อัปเกรด ${upg.name} เป็น Lv.${res.newLevel} แล้ว!`);
-          await persistCafePatch();
         });
       }
 
@@ -545,41 +601,66 @@ function renderShopItems() {
     } else if (owned) {
       btn.className = 'shop-item-btn equip';
       btn.textContent = '✨ สวมใส่ / ใช้งาน';
+      btn.disabled = metaActionBusy;
       btn.addEventListener('click', async () => {
+        if (metaActionBusy) return;
+        const prevState = cafeState;
+        const prevAvatar = currentStudent?.avatarId;
         const res = equipShopItem(cafeState, item.id);
         if (!res.ok) {
           showShopFeedback(res.reason, true);
           return;
         }
-        playAnswerSound('correct');
+        metaActionBusy = true;
+        btn.disabled = true;
         cafeState = res.state;
         const extra = res.avatarId ? { avatarId: res.avatarId } : {};
         if (res.avatarId && currentStudent) currentStudent.avatarId = res.avatarId;
+        const ok = await persistCafePatch(extra);
+        if (ok) {
+          playAnswerSound('correct');
+          showShopFeedback(`ใช้งาน "${item.name}" แล้ว!`);
+        } else {
+          cafeState = prevState;
+          if (currentStudent) currentStudent.avatarId = prevAvatar;
+          showShopFeedback('บันทึกไม่สำเร็จ กรุณาลองใหม่ครับ', true);
+        }
+        metaActionBusy = false;
         renderCafeMetaUI();
         renderShopItems();
-        showShopFeedback(`ใช้งาน "${item.name}" แล้ว!`);
-        await persistCafePatch(extra);
       });
     } else {
       const canAfford = cafeState.coins >= item.cost;
       btn.className = 'shop-item-btn buy';
       btn.textContent = `🪙 ปลดล็อก (${item.cost})`;
-      btn.disabled = !canAfford;
+      btn.disabled = !canAfford || metaActionBusy;
       btn.addEventListener('click', async () => {
+        if (metaActionBusy) return;
+        const prevState = cafeState;
+        const prevAvatar = currentStudent?.avatarId;
         const bought = buyShopItem(cafeState, item.id);
         if (!bought.ok) {
           showShopFeedback(bought.reason, true);
           return;
         }
-        playStageClearSound();
+        metaActionBusy = true;
+        btn.disabled = true;
         const eq = equipShopItem(bought.state, item.id);
         cafeState = eq.ok ? eq.state : bought.state;
         const extra = eq.avatarId ? { avatarId: eq.avatarId } : {};
         if (eq.avatarId && currentStudent) currentStudent.avatarId = eq.avatarId;
+        const ok = await persistCafePatch(extra);
+        if (ok) {
+          playStageClearSound();
+          showShopFeedback(`🎉 ปลดล็อกและใช้งาน "${item.name}" เรียบร้อย!`);
+        } else {
+          cafeState = prevState;
+          if (currentStudent) currentStudent.avatarId = prevAvatar;
+          showShopFeedback('บันทึกไม่สำเร็จ กรุณาลองใหม่ครับ', true);
+        }
+        metaActionBusy = false;
         renderCafeMetaUI();
         renderShopItems();
-        showShopFeedback(`🎉 ปลดล็อกและใช้งาน "${item.name}" เรียบร้อย!`);
-        await persistCafePatch(extra);
       });
     }
 
@@ -633,9 +714,11 @@ function renderAlbum() {
 
 function applyUser(user, userDoc, clears) {
   currentStudent = { uid: user.uid, ...userDoc };
-  cafeState = normalizeCafeState(userDoc);
-  cafeCampaign = normalizeCampaign(userDoc?.cafeCampaign);
-  cafeUpgrades = normalizeUpgrades(userDoc?.cafeUpgrades);
+  if (!hasLocalMetaMutation) {
+    cafeState = normalizeCafeState(userDoc);
+    cafeCampaign = normalizeCampaign(userDoc?.cafeCampaign);
+    cafeUpgrades = normalizeUpgrades(userDoc?.cafeUpgrades);
+  }
   favoriteIds = getFavoriteIds(userDoc, user.uid);
   userPill.textContent = userDoc?.callName || userDoc?.nickname || user.email;
   clearedLevels = clears ? clearedLevelsFromClears(clears) : [];
@@ -733,6 +816,264 @@ function openAlbumModal() {
   albumDialog.showModal();
 }
 
+// =========================================================================
+// Persistent Table & Dish DOM (Create Once per Shift -> 0ms In-Place Patch)
+// =========================================================================
+
+function initDashTables(count) {
+  if (!dashTablesGrid) return;
+  dashTablesGrid.dataset.tables = String(count);
+  dashTablesGrid.replaceChildren();
+
+  tableViews = Array.from({ length: count }, (_, i) => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'dash-table-card empty';
+    card.dataset.tableIndex = String(i);
+    card.disabled = true;
+
+    const emptyView = document.createElement('div');
+    emptyView.className = 'table-view-empty';
+    const emptyIcon = document.createElement('div');
+    emptyIcon.className = 'table-empty-icon';
+    emptyIcon.textContent = '🪑';
+    const emptyLbl = document.createElement('span');
+    emptyLbl.className = 'table-empty-label';
+    emptyLbl.textContent = `โต๊ะ ${i + 1} (ว่าง)`;
+    emptyView.append(emptyIcon, emptyLbl);
+
+    const tipView = document.createElement('div');
+    tipView.className = 'table-view-tip';
+    tipView.hidden = true;
+    const tipAmt = document.createElement('div');
+    tipAmt.className = 'table-tip-amount';
+    const tipCta = document.createElement('span');
+    tipCta.className = 'table-tip-cta';
+    tipCta.textContent = 'แตะเก็บตัง!';
+    tipView.append(tipAmt, tipCta);
+
+    const waitingView = document.createElement('div');
+    waitingView.className = 'table-view-waiting';
+    waitingView.hidden = true;
+
+    const topRow = document.createElement('div');
+    topRow.className = 'table-label-row';
+    const numSpan = document.createElement('span');
+    numSpan.textContent = `โต๊ะ ${i + 1}`;
+    const vipPill = document.createElement('span');
+    vipPill.className = 'table-vip-pill';
+    vipPill.textContent = '🌟 VIP ×3';
+    vipPill.hidden = true;
+    const moodBadge = document.createElement('span');
+    moodBadge.className = 'table-mood-badge';
+    moodBadge.textContent = '😊';
+    topRow.append(numSpan, vipPill, moodBadge);
+
+    const custRow = document.createElement('div');
+    custRow.className = 'table-customer-row';
+    const emoji = document.createElement('div');
+    emoji.className = 'table-customer-emoji';
+    const menuIcon = document.createElement('span');
+    menuIcon.className = 'table-menu-icon';
+    custRow.append(emoji, menuIcon);
+
+    const wordEl = document.createElement('div');
+    wordEl.className = 'table-order-word';
+
+    const pWrap = document.createElement('div');
+    pWrap.className = 'patience-bar-wrapper';
+    pWrap.style.height = '7px';
+    const pFill = document.createElement('div');
+    pFill.className = 'patience-bar-fill';
+    pWrap.appendChild(pFill);
+
+    waitingView.append(topRow, custRow, wordEl, pWrap);
+    card.append(emptyView, tipView, waitingView);
+    dashTablesGrid.appendChild(card);
+
+    return {
+      card,
+      emptyView,
+      tipView,
+      waitingView,
+      tipAmt,
+      vipPill,
+      moodBadge,
+      emoji,
+      menuIcon,
+      wordEl,
+      pFill,
+      prevStatus: 'empty',
+      prevWordId: '',
+      prevCustomerId: '',
+      prevTip: -1,
+    };
+  });
+}
+
+function patchDashTables() {
+  if (!session) return;
+  for (let i = 0; i < session.tables.length; i++) {
+    const t = session.tables[i];
+    const v = tableViews[i];
+    if (!v) continue;
+
+    if (t.status !== v.prevStatus) {
+      v.emptyView.hidden = t.status !== 'empty';
+      v.tipView.hidden = t.status !== 'tip';
+      v.waitingView.hidden = t.status !== 'waiting';
+      v.card.disabled = t.status === 'empty';
+      v.card.classList.toggle('empty', t.status === 'empty');
+      v.card.classList.toggle('tip', t.status === 'tip');
+      v.prevStatus = t.status;
+    }
+
+    if (t.status === 'tip') {
+      if (t.tipAmount !== v.prevTip) {
+        v.tipAmt.textContent = `🪙 +${t.tipAmount}`;
+        v.prevTip = t.tipAmount;
+      }
+      v.card.classList.remove('selected', 'vip', 'urgent', 'angry');
+      continue;
+    }
+
+    if (t.status === 'empty') {
+      v.card.classList.remove('selected', 'vip', 'urgent', 'angry');
+      continue;
+    }
+
+    // status === 'waiting'
+    const ratio = Math.max(0, Math.min(1, t.patienceMs / t.maxPatienceMs));
+    const isSelected = session.selectedTable === i;
+    const isUrgent = ratio <= 0.25;
+    const isVip = Boolean(t.customer?.isVip);
+
+    if (t.customer?.id !== v.prevCustomerId) {
+      v.emoji.textContent = t.customer?.emoji || '🐱';
+      v.vipPill.hidden = !isVip;
+      v.prevCustomerId = t.customer?.id || '';
+    }
+    if (t.word?.id !== v.prevWordId) {
+      v.wordEl.textContent = t.word?.word || '';
+      v.menuIcon.textContent = t.menuIcon || '☕';
+      v.prevWordId = t.word?.id || '';
+    }
+
+    v.moodBadge.textContent = ratio > 0.5 ? '😊' : ratio > 0.25 ? '😓' : '💢';
+    v.pFill.style.transform = `scaleX(${ratio})`;
+    v.pFill.style.backgroundColor = ratio > 0.5 ? '#10b981' : ratio > 0.25 ? '#f59e0b' : '#ef4444';
+
+    v.card.classList.toggle('selected', isSelected);
+    v.card.classList.toggle('vip', isVip);
+    v.card.classList.toggle('urgent', isUrgent);
+    v.card.classList.toggle('angry', t.angryFlashMs > 0);
+  }
+}
+
+function initDishButtons() {
+  if (!dishesContainer) return;
+  dishesContainer.replaceChildren();
+  dishButtons = Array.from({ length: 4 }, (_, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'dish-btn';
+    btn.dataset.dishIndex = String(i);
+    btn.hidden = true;
+    dishesContainer.appendChild(btn);
+    return btn;
+  });
+}
+
+function handleTableInteract(tableIndex) {
+  if (!session || session.state !== 'playing' || session.paused) return;
+  const t = session.tables[tableIndex];
+  if (!t || t.status === 'empty') return;
+
+  if (t.status === 'tip') {
+    const res = collectTip(session, tableIndex);
+    if (res.ok) {
+      playAnswerSound('correct');
+      triggerCoinPop(res.speedy ? `✨ เก็บไว! +${res.amount} 🪙` : `+${res.amount} 🪙 เก็บแล้ว!`);
+      renderDashHUD();
+      patchDashTables();
+    }
+    return;
+  }
+
+  if (t.status === 'waiting' && selectTable(session, tableIndex)) {
+    patchDashTables();
+    renderServingDock(true);
+  }
+}
+
+function handleDishInteract(btn) {
+  if (!session || session.state !== 'playing' || session.paused) return;
+  if (!btn || btn.disabled || btn.hidden) return;
+  const choice = btn.dataset.choice;
+  if (!choice) return;
+
+  const res = serveSelectedTable(session, choice);
+  if (!res.ok) return;
+
+  if (res.correct) {
+    playAnswerSound('correct');
+    bounceBarista();
+    const comboText = res.comboBonus > 0 ? ` (+${res.comboBonus} คอมโบ)` : '';
+    triggerCoinPop(
+      res.isVip
+        ? `🌟 เสิร์ฟ VIP! +${res.tipAmount} 🪙`
+        : `วางทิป +${res.tipAmount} 🪙${comboText}`,
+    );
+    if (dashWrongHint) dashWrongHint.hidden = true;
+    renderDashHUD();
+    patchDashTables();
+    renderServingDock(true);
+  } else {
+    playAnswerSound('wrong');
+    btn.classList.add('wrong');
+    btn.disabled = true;
+    showWrongHint();
+    renderDashHUD();
+    patchDashTables();
+  }
+}
+
+function cleanupShift() {
+  clearInterval(tickInterval);
+  tickInterval = null;
+  clearTimeout(coinPopTimer);
+  clearTimeout(wrongHintTimer);
+  clearTimeout(baristaTimer);
+  cancelSpeech();
+  document.body.classList.remove('dash-playing');
+  if (dashPauseOverlay) dashPauseOverlay.hidden = true;
+  if (dashWrongHint) dashWrongHint.hidden = true;
+  if (coinPop) coinPop.hidden = true;
+  if (hudRushHour) hudRushHour.hidden = true;
+}
+
+function pauseShift() {
+  if (!session || session.state !== 'playing' || session.paused) return;
+  setPaused(session, true);
+  cancelSpeech();
+  if (dashPauseOverlay) dashPauseOverlay.hidden = false;
+}
+
+function resumeShift() {
+  if (!session || session.state !== 'playing' || !session.paused) return;
+  setPaused(session, false);
+  if (dashPauseOverlay) dashPauseOverlay.hidden = true;
+}
+
+function quitShiftToLobby() {
+  cleanupShift();
+  session = null;
+  gameStageScreen.hidden = true;
+  summaryScreen.hidden = true;
+  lobbyScreen.hidden = false;
+  renderCafeMetaUI();
+}
+
 function setupEvents() {
   attachLightDismissFallback(shopDialog);
   attachLightDismissFallback(albumDialog);
@@ -744,8 +1085,40 @@ function setupEvents() {
 
   btnOpenAlbum?.addEventListener('click', openAlbumModal);
   btnCloseAlbum?.addEventListener('click', () => albumDialog?.close());
-
   btnCloseStory?.addEventListener('click', () => storyDialog?.close());
+
+  // 0ms pointerdown delegation on tables (fixes tip-collect & table-switch completely!)
+  dashTablesGrid?.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    const card = e.target.closest('.dash-table-card');
+    if (!card || card.disabled) return;
+    e.preventDefault();
+    handleTableInteract(Number(card.dataset.tableIndex));
+  });
+
+  // Keyboard accessibility fallback
+  dashTablesGrid?.addEventListener('click', (e) => {
+    if (e.detail !== 0) return;
+    const card = e.target.closest('.dash-table-card');
+    if (!card || card.disabled) return;
+    handleTableInteract(Number(card.dataset.tableIndex));
+  });
+
+  // 0ms pointerdown delegation on 4 dish choices
+  dishesContainer?.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    const btn = e.target.closest('.dish-btn');
+    if (!btn || btn.disabled) return;
+    e.preventDefault();
+    handleDishInteract(btn);
+  });
+
+  dishesContainer?.addEventListener('click', (e) => {
+    if (e.detail !== 0) return;
+    const btn = e.target.closest('.dish-btn');
+    if (!btn || btn.disabled) return;
+    handleDishInteract(btn);
+  });
 
   diffButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -768,20 +1141,14 @@ function setupEvents() {
     startDayShift(pendingDayNumber);
   });
 
-  btnQuitShift?.addEventListener('click', () => {
-    if (window.confirm('ปิดร้านกลางคันตอนนี้ ยอดขายรอบนี้จะไม่ถูกบันทึก ออกเลยไหม?')) {
-      clearInterval(tickInterval);
-      session = null;
-      gameStageScreen.hidden = true;
-      summaryScreen.hidden = true;
-      lobbyScreen.hidden = false;
-      renderCafeMetaUI();
-    }
-  });
+  btnPauseShift?.addEventListener('click', pauseShift);
+  btnResumeShift?.addEventListener('click', resumeShift);
+  btnPauseQuit?.addEventListener('click', quitShiftToLobby);
+  btnQuitShift?.addEventListener('click', pauseShift);
 
   btnOrderAudio?.addEventListener('click', () => {
     const active = session?.tables?.[session.selectedTable];
-    if (active?.word?.word) speak(active.word.word);
+    if (active?.word?.word) speak(active.word.word, { immediate: true });
   });
 
   btnNextDay?.addEventListener('click', () => {
@@ -802,6 +1169,14 @@ function setupEvents() {
     lobbyScreen.hidden = false;
     renderCafeMetaUI();
   });
+
+  // Auto-pause when switching apps / tabs; cleanup on page leave
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden' && session?.state === 'playing') {
+      pauseShift();
+    }
+  });
+  window.addEventListener('pagehide', cleanupShift);
 }
 
 function triggerCoinPop(text) {
@@ -816,20 +1191,21 @@ function triggerCoinPop(text) {
   }, 750);
 }
 
-function showWrongHint(correctThai) {
+function showWrongHint() {
   if (!dashWrongHint) return;
   clearTimeout(wrongHintTimer);
-  dashWrongHint.textContent = `เกือบถูก! คำแปลคือ "${correctThai}" — ลองเสิร์ฟใหม่นะ!`;
+  dashWrongHint.textContent = 'เกือบถูกแล้ว! ลองดูตัวเลือกอื่นอีกทีนะ 💪';
   dashWrongHint.hidden = false;
   wrongHintTimer = setTimeout(() => {
     dashWrongHint.hidden = true;
-  }, 1400);
+  }, 1100);
 }
 
 function bounceBarista() {
   if (!dashBaristaImg) return;
+  clearTimeout(baristaTimer);
   dashBaristaImg.classList.add('serving');
-  setTimeout(() => dashBaristaImg.classList.remove('serving'), 220);
+  baristaTimer = setTimeout(() => dashBaristaImg.classList.remove('serving'), 220);
 }
 
 function formatClock(ms) {
@@ -839,19 +1215,38 @@ function formatClock(ms) {
   return `⏱️ ${mins}:${String(secs).padStart(2, '0')}`;
 }
 
+function buildSmartWordPool(level) {
+  const baseWords = getRandomWords(100, { level, allowedLevels: unlockedLevels });
+  if (favoriteIds.length === 0) return baseWords;
+
+  // ผสมคำโปรดของนักเรียน (~25%) เข้าคลังเพื่อช่วยทบทวนคำที่จำยาก
+  const favItems = getFavoriteVocabItems(favoriteIds).filter((w) => {
+    const lvlOk = level === 'all' ? unlockedLevels.includes(w.level) : w.level === level;
+    return lvlOk;
+  });
+  if (favItems.length === 0) return baseWords;
+
+  const seen = new Set();
+  const merged = [];
+  for (const w of [...favItems.slice(0, 25), ...baseWords]) {
+    if (!seen.has(w.id)) {
+      seen.add(w.id);
+      merged.push(w);
+    }
+  }
+  return merged;
+}
+
 function startDayShift(dayNumber) {
   const level = selectLevel?.value || 'all';
   if (level !== 'all' && !unlockedLevels.includes(level)) {
-    alert(`ระดับ ${level} ยังไม่ปลดล็อกสำหรับบัญชีของคุณครับ`);
     return;
   }
 
-  const wordPool = getRandomWords(120, { level, allowedLevels: unlockedLevels });
-  if (wordPool.length === 0) {
-    alert('ไม่พบคำศัพท์ในระดับที่เลือก กรุณาเลือกใหม่');
-    return;
-  }
+  const wordPool = buildSmartWordPool(level);
+  if (wordPool.length === 0) return;
 
+  cleanupShift();
   lastPlayedDay = dayNumber;
   session = createDashSession({
     dayNumber,
@@ -861,28 +1256,30 @@ function startDayShift(dayNumber) {
   });
   lastSpokenKey = '';
 
+  document.body.classList.add('dash-playing');
   lobbyScreen.hidden = true;
   summaryScreen.hidden = true;
   gameStageScreen.hidden = false;
-  if (dashWrongHint) dashWrongHint.hidden = true;
 
-  // วางตำแหน่งดาว 3 ดวงบนแถบเป้าหมายยอดขาย
   const [g1, g2, g3] = session.goals;
   if (goalMark1) goalMark1.style.left = `${Math.min(95, Math.round((g1 / g3) * 100))}%`;
   if (goalMark2) goalMark2.style.left = `${Math.min(96, Math.round((g2 / g3) * 100))}%`;
   if (goalMark3) goalMark3.style.left = '98%';
 
+  initDashTables(session.tables.length);
+  initDishButtons();
   renderDashHUD();
-  renderDashTables();
+  patchDashTables();
   renderServingDock(true);
 
-  clearInterval(tickInterval);
   const STEP_MS = 100;
   tickInterval = setInterval(() => {
     if (!session || session.state !== 'playing') {
       clearInterval(tickInterval);
       return;
     }
+    if (session.paused) return;
+
     const prevSelected = session.selectedTable;
     const prevWord = session.tables[prevSelected]?.word?.id || '';
 
@@ -898,7 +1295,7 @@ function startDayShift(dayNumber) {
     }
 
     renderDashHUD();
-    renderDashTables();
+    patchDashTables();
 
     const nextWord = session.tables[session.selectedTable]?.word?.id || '';
     if (session.selectedTable !== prevSelected || nextWord !== prevWord) {
@@ -917,9 +1314,10 @@ function renderDashHUD() {
     hudClock.classList.toggle('urgent', rush);
   }
   if (hudRushHour) hudRushHour.hidden = !rush;
+  if (dashGoalCard) dashGoalCard.classList.toggle('rush', rush);
 
   if (hudStreak) {
-    if (session.streak >= 5) {
+    if (session.streak >= 3) {
       hudStreak.className = 'cafe-streak-badge fire';
       hudStreak.textContent = `🔥 ${session.streak}x`;
     } else {
@@ -940,92 +1338,6 @@ function renderDashHUD() {
   if (goalMark3) goalMark3.classList.toggle('reached', coins >= g3);
 }
 
-function renderDashTables() {
-  if (!session || !dashTablesGrid) return;
-  dashTablesGrid.replaceChildren();
-
-  for (const t of session.tables) {
-    const card = document.createElement('button');
-    card.type = 'button';
-
-    if (t.status === 'empty') {
-      card.className = 'dash-table-card empty';
-      card.disabled = true;
-      const icon = document.createElement('div');
-      icon.style.fontSize = '1.75rem';
-      icon.textContent = '🪑';
-      const lbl = document.createElement('span');
-      lbl.style.fontSize = '0.8125rem';
-      lbl.textContent = `โต๊ะ ${t.index + 1} (ว่าง)`;
-      card.append(icon, lbl);
-    } else if (t.status === 'tip') {
-      card.className = 'dash-table-card tip';
-      const amt = document.createElement('div');
-      amt.className = 'table-tip-amount';
-      amt.textContent = `🪙 +${t.tipAmount}`;
-      const cta = document.createElement('span');
-      cta.className = 'table-tip-cta';
-      cta.textContent = 'แตะเก็บตัง!';
-      card.append(amt, cta);
-      card.addEventListener('click', () => {
-        const res = collectTip(session, t.index);
-        if (res.ok) {
-          playAnswerSound('correct');
-          triggerCoinPop(`+${res.amount} 🪙 เก็บแล้ว!`);
-          renderDashHUD();
-          renderDashTables();
-        }
-      });
-    } else {
-      const ratio = Math.max(0, Math.min(1, t.patienceMs / t.maxPatienceMs));
-      const isSelected = session.selectedTable === t.index;
-      const isUrgent = ratio <= 0.25;
-      const isVip = Boolean(t.customer?.isVip);
-
-      card.className = `dash-table-card${isSelected ? ' selected' : ''}${isVip ? ' vip' : ''}${isUrgent ? ' urgent' : ''}${t.angryFlashMs > 0 ? ' angry' : ''}`;
-
-      const topRow = document.createElement('div');
-      topRow.className = 'table-label-row';
-      const numSpan = document.createElement('span');
-      numSpan.textContent = `โต๊ะ ${t.index + 1}`;
-      topRow.appendChild(numSpan);
-      if (isVip) {
-        const vipPill = document.createElement('span');
-        vipPill.className = 'table-vip-pill';
-        vipPill.textContent = '🌟 VIP ×3';
-        topRow.appendChild(vipPill);
-      }
-
-      const emoji = document.createElement('div');
-      emoji.className = 'table-customer-emoji';
-      emoji.textContent = t.customer?.emoji || '🐱';
-
-      const wordBox = document.createElement('div');
-      wordBox.className = 'table-order-word';
-      wordBox.textContent = t.word?.word || '';
-
-      const pWrap = document.createElement('div');
-      pWrap.className = 'patience-bar-wrapper';
-      pWrap.style.height = '7px';
-      const pFill = document.createElement('div');
-      pFill.className = 'patience-bar-fill';
-      pFill.style.width = `${Math.round(ratio * 100)}%`;
-      pFill.style.backgroundColor = ratio > 0.5 ? '#10b981' : ratio > 0.25 ? '#f59e0b' : '#ef4444';
-      pWrap.appendChild(pFill);
-
-      card.append(topRow, emoji, wordBox, pWrap);
-      card.addEventListener('click', () => {
-        if (selectTable(session, t.index)) {
-          renderDashTables();
-          renderServingDock(true);
-        }
-      });
-    }
-
-    dashTablesGrid.appendChild(card);
-  }
-}
-
 function renderServingDock(shouldSpeak = false) {
   if (!session) return;
   const table = session.tables[session.selectedTable];
@@ -1033,15 +1345,18 @@ function renderServingDock(shouldSpeak = false) {
   if (!table || table.status !== 'waiting' || !table.word) {
     if (dashActiveTableLabel) dashActiveTableLabel.textContent = 'รอลูกค้า';
     if (orderLevelTag) orderLevelTag.textContent = '—';
-    if (orderWord) orderWord.textContent = 'แตะเก็บตังหรือรอลูกค้านั่งโต๊ะ…';
-    if (dishesContainer) dishesContainer.replaceChildren();
+    if (orderWord) orderWord.textContent = 'แตะเก็บตังหรือรอลูกค้า…';
+    for (const btn of dishButtons) {
+      btn.hidden = true;
+    }
     return;
   }
 
   if (dashActiveTableLabel) {
+    const prefix = `โต๊ะ ${table.index + 1} · ${table.menuIcon || '☕'}`;
     dashActiveTableLabel.textContent = table.customer?.isVip
-      ? `โต๊ะ ${table.index + 1} · 🌟 ${table.customer.name}`
-      : `โต๊ะ ${table.index + 1} · ${table.customer?.name || ''}`;
+      ? `${prefix} 🌟 ${table.customer.name}`
+      : `${prefix} ${table.customer?.name || ''}`;
   }
   if (orderLevelTag) orderLevelTag.textContent = table.word.level || 'A1';
   if (orderWord) orderWord.textContent = table.word.word;
@@ -1052,49 +1367,35 @@ function renderServingDock(shouldSpeak = false) {
     speak(table.word.word);
   }
 
-  dishesContainer.replaceChildren();
-  for (const choice of table.choices) {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'dish-btn';
+  for (let i = 0; i < dishButtons.length; i++) {
+    const btn = dishButtons[i];
+    const choice = table.choices[i];
+    if (!choice) {
+      btn.hidden = true;
+      continue;
+    }
+    const alreadyWrong = table.wrongChoices.includes(choice);
+    btn.hidden = false;
     btn.textContent = choice;
-    btn.addEventListener('click', () => handleServeChoice(choice, btn));
-    dishesContainer.appendChild(btn);
-  }
-}
-
-function handleServeChoice(choice, btn) {
-  if (!session || session.state !== 'playing') return;
-  const res = serveSelectedTable(session, choice);
-  if (!res.ok) return;
-
-  if (res.correct) {
-    playAnswerSound('correct');
-    bounceBarista();
-    triggerCoinPop(res.isVip ? `🌟 เสิร์ฟ VIP! วางทิป +${res.tipAmount} 🪙` : `วางทิป +${res.tipAmount} 🪙 ที่โต๊ะ!`);
-    if (dashWrongHint) dashWrongHint.hidden = true;
-    renderDashHUD();
-    renderDashTables();
-    renderServingDock(true);
-  } else {
-    playAnswerSound('wrong');
-    btn.classList.add('wrong');
-    showWrongHint(res.correctAnswer);
-    renderDashHUD();
-    renderDashTables();
+    btn.dataset.choice = choice;
+    btn.disabled = alreadyWrong;
+    btn.classList.toggle('wrong', alreadyWrong);
   }
 }
 
 async function finishDayShift() {
-  clearInterval(tickInterval);
-  if (hudRushHour) hudRushHour.hidden = true;
+  cleanupShift();
 
   const summary = getDashSummary(session);
-  const { state: nextCafeState, coinsGained, newlyUnlockedCustomers } = applyGameToCafeState(cafeState, summary);
-  cafeState = nextCafeState;
-
-  // บันทึกดาวสูงสุดของด่านนี้ในแคมเปญ
   const prevBestStars = cafeCampaign[summary.dayId] || 0;
+  const starBonus = calculateNewStarBonus(prevBestStars, summary.stars);
+
+  const { state: nextCafeState, coinsGained, newlyUnlockedCustomers } = applyGameToCafeState(cafeState, summary);
+  cafeState = {
+    ...nextCafeState,
+    coins: Math.min(nextCafeState.coins + starBonus, MAX_CAFE_COINS),
+  };
+
   if (summary.stars > prevBestStars) {
     cafeCampaign = { ...cafeCampaign, [summary.dayId]: summary.stars };
   }
@@ -1120,8 +1421,16 @@ async function finishDayShift() {
   }
 
   summaryStars.textContent = '⭐'.repeat(summary.stars) + '☆'.repeat(3 - summary.stars);
-  if (sumCoinsGained) sumCoinsGained.textContent = `+${coinsGained}`;
+  if (sumCoinsGained) sumCoinsGained.textContent = `+${coinsGained + starBonus}`;
   if (sumCoinsTotal) sumCoinsTotal.textContent = cafeState.coins.toLocaleString();
+  if (sumStarBonus) {
+    if (starBonus > 0) {
+      sumStarBonus.textContent = `✨ รวมโบนัสดาวใหม่ครั้งแรก +${starBonus} 🪙!`;
+      sumStarBonus.hidden = false;
+    } else {
+      sumStarBonus.hidden = true;
+    }
+  }
   if (sumServed) sumServed.textContent = String(summary.servedOrders);
   if (sumAccuracy) sumAccuracy.textContent = `${summary.accuracy}%`;
   if (sumCombo) sumCombo.textContent = `${summary.maxStreak}x`;
@@ -1142,7 +1451,6 @@ async function finishDayShift() {
     }
   }
 
-  // Local storage cache for badges
   try {
     const prevMax = parseInt(localStorage.getItem('pik_cafe_max_combo') || '0', 10);
     if ((summary.maxStreak || 0) > prevMax) {
@@ -1155,14 +1463,13 @@ async function finishDayShift() {
   const isNewHighScore = summary.score > prevHighScore && summary.score > 0;
   if (newHighScoreBadge) newHighScoreBadge.hidden = !isNewHighScore;
 
-  const extraFields = {};
-  if (isNewHighScore || summary.maxStreak > prevMaxCombo) {
-    extraFields.speedCafeStats = {
+  const extraFields = {
+    speedCafeStats: {
       highScore: Math.max(summary.score, prevHighScore),
       maxCombo: Math.max(summary.maxStreak, prevMaxCombo),
       lastPlayedAt: new Date().toISOString(),
-    };
-  }
+    },
+  };
   await persistCafePatch(extraFields);
   renderCafeMetaUI();
 
@@ -1183,7 +1490,7 @@ async function finishDayShift() {
       textEl.className = 'missed-word-text';
       textEl.title = 'คลิกเพื่อฟังเสียงอ่าน';
       textEl.textContent = `🔊 ${w.word} (${w.thai})`;
-      textEl.addEventListener('click', () => speak(w.word));
+      textEl.addEventListener('click', () => speak(w.word, { immediate: true }));
 
       const favBtn = document.createElement('button');
       favBtn.type = 'button';
@@ -1209,7 +1516,7 @@ async function finishDayShift() {
     missedWordsBox.hidden = true;
   }
 
-  // Save vocab submissions for Parent Report Card
+  // Save clean 1st-attempt vocab submissions for Parent Report Card
   if (currentStudent?.uid && summary.history.length > 0) {
     try {
       await saveVocabSessionResults(db, {

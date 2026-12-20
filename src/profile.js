@@ -110,11 +110,14 @@ let modalSelectedFrameKey = 'none';
 let modalSelectedTitleKey = 'none';
 let activeDressupTab = 'avatar';
 
+let toastTimer = null;
+
 function showToast(message) {
   if (!toastEl) return;
+  clearTimeout(toastTimer);
   toastEl.textContent = message;
   toastEl.classList.add('show');
-  setTimeout(() => {
+  toastTimer = setTimeout(() => {
     toastEl.classList.remove('show');
   }, 2600);
 }
@@ -122,6 +125,7 @@ function showToast(message) {
 function updateHeroAvatar(avatarId) {
   if (heroAvatarImg) {
     heroAvatarImg.onerror = () => {
+      heroAvatarImg.onerror = null;
       heroAvatarImg.src = getAvatarSrc(avatarId, base, 'png');
     };
     heroAvatarImg.src = getAvatarSrc(avatarId, base, 'webp');
@@ -215,7 +219,10 @@ function renderDressupModal() {
       if (unlocked) {
         btn.addEventListener('click', () => {
           modalSelectedAvatarId = av.id;
-          renderDressupModal();
+          avatarPickerModal.querySelectorAll('.avatar-option-btn').forEach((b) => {
+            b.setAttribute('aria-checked', b === btn ? 'true' : 'false');
+          });
+          updateDressupPreview();
         });
       }
       avatarPickerModal.appendChild(btn);
@@ -261,7 +268,10 @@ function renderDressupModal() {
       if (unlocked) {
         btn.addEventListener('click', () => {
           modalSelectedFrameKey = frame.key;
-          renderDressupModal();
+          avatarPickerModal.querySelectorAll('.avatar-option-btn').forEach((b) => {
+            b.setAttribute('aria-checked', b === btn ? 'true' : 'false');
+          });
+          updateDressupPreview();
         });
       }
       avatarPickerModal.appendChild(btn);
@@ -295,7 +305,10 @@ function renderDressupModal() {
     if (unlocked) {
       btn.addEventListener('click', () => {
         modalSelectedTitleKey = title.key;
-        renderDressupModal();
+        avatarPickerModal.querySelectorAll('.avatar-option-btn').forEach((b) => {
+          b.setAttribute('aria-checked', b === btn ? 'true' : 'false');
+        });
+        updateDressupPreview();
       });
     }
     avatarPickerModal.appendChild(btn);

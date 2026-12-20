@@ -38,6 +38,7 @@ function renderProfile(user, userDoc) {
   const mascotEl = document.getElementById('dashboard-mascot');
   if (mascotEl) {
     mascotEl.onerror = () => {
+      mascotEl.onerror = null;
       mascotEl.src = getAvatarSrc(avatarId, base, 'png');
     };
     if (mascotEl.getAttribute('src') !== avatarSrc) mascotEl.src = avatarSrc;
@@ -71,15 +72,25 @@ function renderProfile(user, userDoc) {
 
   const userPill = document.getElementById('user-pill');
   if (userPill) {
-    userPill.innerHTML = `
-      <span class="user-pill-avatar-wrap">
-        <img class="user-pill-avatar" alt="Avatar" width="22" height="22" />
-      </span>
-      <span class="user-pill-name"></span>
-    `;
+    let pillImg = userPill.querySelector('.user-pill-avatar');
+    let pillName = userPill.querySelector('.user-pill-name');
+    if (!pillImg || !pillName) {
+      userPill.innerHTML = `
+        <span class="user-pill-avatar-wrap">
+          <img class="user-pill-avatar" alt="Avatar" width="22" height="22" />
+        </span>
+        <span class="user-pill-name"></span>
+      `;
+      pillImg = userPill.querySelector('.user-pill-avatar');
+      pillName = userPill.querySelector('.user-pill-name');
+    }
+    pillImg.onerror = () => {
+      pillImg.onerror = null;
+      pillImg.src = getAvatarSrc(avatarId, base, 'png');
+    };
+    if (pillImg.getAttribute('src') !== avatarSrc) pillImg.src = avatarSrc;
     // ชื่อมาจากผู้ใช้กรอกเอง — ใส่ผ่าน textContent เสมอ ห้ามแทรกลง innerHTML
-    userPill.querySelector('.user-pill-avatar').src = avatarSrc;
-    userPill.querySelector('.user-pill-name').textContent = callName || displayName;
+    pillName.textContent = callName || displayName;
     userPill.removeAttribute('aria-busy');
   }
 
