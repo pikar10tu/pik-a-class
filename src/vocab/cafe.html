@@ -114,11 +114,11 @@
           <label class="dash-level-row" for="select-level">
             <span>📚 คลังศัพท์ที่ใช้:</span>
             <select id="select-level" class="dash-level-select">
-              <option value="all">ทุกระดับที่ปลดล็อก (A1–B2)</option>
-              <option value="A1">ระดับ A1 (เริ่มต้น)</option>
+              <option value="A1" selected>ระดับ A1 (เริ่มต้น)</option>
               <option value="A2">ระดับ A2 (ประถมปลาย–ม.ต้น)</option>
               <option value="B1">ระดับ B1 (ม.ต้น–ม.ปลาย)</option>
               <option value="B2">ระดับ B2 (เตรียมสอบ)</option>
+              <option value="all">ผสมทุกระดับที่ปลดล็อก (A1–B2)</option>
             </select>
           </label>
 
@@ -290,7 +290,18 @@
         <div class="story-goal-item"><span>⭐⭐⭐ เซียนคาเฟ่</span><strong id="story-goal-3">80 🪙</strong></div>
       </div>
 
-      <p id="story-meta-line" class="story-meta-line">🪑 2 โต๊ะ · ⏱️ 55 วินาที · โหมดกลาง</p>
+      <p id="story-meta-line" class="story-meta-line">🪑 1 โต๊ะ · ⏱️ 50 วินาที · โหมดกลาง</p>
+
+      <div class="story-level-picker">
+        <span class="story-level-label">📚 เลือกระดับคำศัพท์สำหรับรอบนี้:</span>
+        <div id="story-level-group" class="story-level-group" role="radiogroup" aria-label="เลือกระดับคำศัพท์">
+          <button type="button" class="story-lvl-btn active" data-story-level="A1" role="radio" aria-checked="true">A1</button>
+          <button type="button" class="story-lvl-btn" data-story-level="A2" role="radio" aria-checked="false">A2</button>
+          <button type="button" class="story-lvl-btn" data-story-level="B1" role="radio" aria-checked="false">B1</button>
+          <button type="button" class="story-lvl-btn" data-story-level="B2" role="radio" aria-checked="false">B2</button>
+          <button type="button" class="story-lvl-btn" data-story-level="all" role="radio" aria-checked="false">ผสมทั้งหมด</button>
+        </div>
+      </div>
 
       <button type="button" id="btn-start-day" class="btn-cafe-hero story-start-btn" autofocus>
         🚀 เปิดร้านเลย!

@@ -103,6 +103,7 @@ const storyGoal1 = document.getElementById('story-goal-1');
 const storyGoal2 = document.getElementById('story-goal-2');
 const storyGoal3 = document.getElementById('story-goal-3');
 const storyMetaLine = document.getElementById('story-meta-line');
+const storyLevelButtons = document.querySelectorAll('[data-story-level]');
 const btnStartDay = document.getElementById('btn-start-day');
 
 // Dash Game HUD & Floor
@@ -173,6 +174,7 @@ let cafeState = normalizeCafeState({});
 let cafeCampaign = normalizeCampaign({});
 let cafeUpgrades = normalizeUpgrades({});
 let selectedDifficulty = loadDifficulty();
+let selectedLevel = loadLevel();
 let pendingDayNumber = 1;
 let nextPlayableDayNumber = 1;
 let lastPlayedDay = 1;
@@ -234,6 +236,39 @@ function saveDifficulty(diffId) {
   try {
     localStorage.setItem('pik_cafe_difficulty', selectedDifficulty);
   } catch {}
+}
+
+function loadLevel() {
+  try {
+    const saved = localStorage.getItem('pik_cafe_level');
+    if (saved && ['A1', 'A2', 'B1', 'B2', 'all'].includes(saved)) return saved;
+  } catch {}
+  return 'A1';
+}
+
+function saveLevel(lvl) {
+  selectedLevel = ['A1', 'A2', 'B1', 'B2', 'all'].includes(lvl) ? lvl : 'A1';
+  if (selectLevel) selectLevel.value = selectedLevel;
+  try {
+    localStorage.setItem('pik_cafe_level', selectedLevel);
+  } catch {}
+}
+
+function renderStoryLevelButtons() {
+  if (selectedLevel !== 'all' && !unlockedLevels.includes(selectedLevel)) {
+    saveLevel('A1');
+  }
+  storyLevelButtons.forEach((btn) => {
+    const lvl = btn.dataset.storyLevel;
+    const unlocked = lvl === 'all' || unlockedLevels.includes(lvl);
+    const active = lvl === selectedLevel;
+    btn.disabled = !unlocked;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-checked', String(active));
+    if (lvl !== 'all') {
+      btn.textContent = unlocked ? lvl : `🔒 ${lvl}`;
+    }
+  });
 }
 
 function cancelSpeech() {
@@ -459,6 +494,7 @@ function openDayStory(dayNumber) {
   if (storyMetaLine) {
     storyMetaLine.textContent = `🪑 ${cfg.tables} โต๊ะ · ⏱️ ${cfg.durationSec} วินาที · ความยาก: ${diff.label}`;
   }
+  renderStoryLevelButtons();
 
   storyDialog?.showModal();
 }
@@ -875,6 +911,12 @@ function updateLevelSelectOptions() {
       opt.textContent = opt.textContent.replace(' 🔒 (ยังไม่ปลดล็อก)', '');
     }
   });
+  if (selectedLevel !== 'all' && !unlockedLevels.includes(selectedLevel)) {
+    saveLevel('A1');
+  } else {
+    selectLevel.value = selectedLevel;
+  }
+  renderStoryLevelButtons();
 }
 
 function selectShopTab(tabName) {
@@ -969,14 +1011,26 @@ function initDashTables(count) {
     pFill.className = 'patience-bar-fill';
     pWrap.appendChild(pFill);
 
+    const leavingView = document.createElement('div');
+    leavingView.className = 'table-view-leaving';
+    leavingView.hidden = true;
+    const leavingEmoji = document.createElement('div');
+    leavingEmoji.className = 'table-leaving-emoji';
+    const leavingBadge = document.createElement('span');
+    leavingBadge.className = 'table-leaving-badge';
+    leavingView.append(leavingEmoji, leavingBadge);
+
     waitingView.append(topRow, custRow, wordEl, pWrap);
-    card.append(emptyView, tipView, waitingView);
+    card.append(emptyView, tipView, leavingView, waitingView);
     dashTablesGrid.appendChild(card);
 
     return {
       card,
       emptyView,
       tipView,
+      leavingView,
+      leavingEmoji,
+      leavingBadge,
       waitingView,
       tipAmt,
       vipPill,
@@ -989,6 +1043,7 @@ function initDashTables(count) {
       prevWordId: '',
       prevCustomerId: '',
       prevTip: -1,
+      prevSpawnSeq: 0,
     };
   });
 }
@@ -1003,11 +1058,24 @@ function patchDashTables() {
     if (t.status !== v.prevStatus) {
       v.emptyView.hidden = t.status !== 'empty';
       v.tipView.hidden = t.status !== 'tip';
+      v.leavingView.hidden = t.status !== 'leaving';
       v.waitingView.hidden = t.status !== 'waiting';
-      v.card.disabled = t.status === 'empty';
+      v.card.disabled = t.status !== 'waiting' && t.status !== 'tip';
       v.card.classList.toggle('empty', t.status === 'empty');
       v.card.classList.toggle('tip', t.status === 'tip');
+      v.card.classList.toggle('leaving-happy', t.status === 'leaving' && t.leaveReason === 'happy');
+      v.card.classList.toggle('leaving-angry', t.status === 'leaving' && t.leaveReason === 'angry');
+      if (t.status === 'leaving') {
+        v.leavingEmoji.textContent = t.customer?.emoji || '🐱';
+        v.leavingBadge.textContent =
+          t.leaveReason === 'happy' ? `💖 +${t.tipAmount} 🪙` : '💢 รอนานเกินไป!';
+      }
       v.prevStatus = t.status;
+    }
+
+    if (t.status === 'leaving') {
+      v.card.classList.remove('selected', 'vip', 'urgent', 'angry');
+      continue;
     }
 
     if (t.status === 'tip') {
@@ -1030,6 +1098,13 @@ function patchDashTables() {
     const isSelected = session.selectedTable === i;
     const isUrgent = ratio <= 0.25;
     const isVip = Boolean(t.customer?.isVip);
+
+    if (t.spawnSeq && t.spawnSeq !== v.prevSpawnSeq) {
+      v.prevSpawnSeq = t.spawnSeq;
+      v.waitingView.classList.remove('anim-slide-in');
+      void v.waitingView.offsetWidth;
+      v.waitingView.classList.add('anim-slide-in');
+    }
 
     if (t.customer?.id !== v.prevCustomerId) {
       v.emoji.textContent = t.customer?.emoji || '🐱';
@@ -1111,8 +1186,8 @@ function handleDishInteract(btn) {
     const comboText = res.comboBonus > 0 ? ` (+${res.comboBonus} คอมโบ)` : '';
     triggerCoinPop(
       res.isVip
-        ? `🌟 เสิร์ฟ VIP! +${res.tipAmount} 🪙`
-        : `วางทิป +${res.tipAmount} 🪙${comboText}`,
+        ? `🌟 เสิร์ฟ VIP! รับทิป +${res.tipAmount} 🪙`
+        : `รับทิป +${res.tipAmount} 🪙${comboText}`,
     );
     if (dashWrongHint) dashWrongHint.hidden = true;
     renderDashHUD();
@@ -1256,6 +1331,20 @@ function setupEvents() {
       if (shopFeedback) shopFeedback.hidden = true;
       renderShopItems();
     });
+  });
+
+  storyLevelButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const lvl = btn.dataset.storyLevel;
+      if (!lvl || btn.disabled) return;
+      saveLevel(lvl);
+      renderStoryLevelButtons();
+    });
+  });
+
+  selectLevel?.addEventListener('change', () => {
+    saveLevel(selectLevel.value);
+    renderStoryLevelButtons();
   });
 
   btnStartDay?.addEventListener('click', () => {
@@ -1452,7 +1541,7 @@ function buildSmartWordPool(level) {
 }
 
 function startDayShift(dayNumber) {
-  const level = selectLevel?.value || 'all';
+  const level = selectedLevel || selectLevel?.value || 'A1';
   if (level !== 'all' && !unlockedLevels.includes(level)) {
     return;
   }

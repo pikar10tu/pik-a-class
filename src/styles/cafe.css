@@ -2103,3 +2103,176 @@ body.dash-playing .dash-page {
     font-size: 0.875rem;
   }
 }
+
+/* ==========================================================================
+   Pre-Shift CEFR Level Picker & Customer Slide-In / Slide-Out Animations
+   ========================================================================== */
+
+.story-level-picker {
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.story-level-label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.story-level-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.story-lvl-btn {
+  flex: 1 1 auto;
+  min-height: 40px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 2px solid #cbd5e1;
+  border-bottom-width: 3px;
+  background: #ffffff;
+  color: #334155;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.story-lvl-btn.active {
+  background: #fff7ed;
+  border-color: #f97316;
+  color: #c2410c;
+}
+
+.story-lvl-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  background: #f1f5f9;
+}
+
+/* Customer Slide-In & Slide-Out Animations */
+.dash-table-card {
+  overflow: hidden;
+}
+
+.table-view-leaving {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.table-view-leaving[hidden] {
+  display: none !important;
+}
+
+.table-leaving-emoji {
+  font-size: 2.15rem;
+  line-height: 1.1;
+}
+
+.table-leaving-badge {
+  font-size: 0.9375rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.dash-table-card.leaving-happy {
+  background: linear-gradient(160deg, #ecfdf5 0%, #fef3c7 100%);
+  border-color: #22c55e;
+}
+
+.dash-table-card.leaving-happy .table-leaving-badge {
+  background: #fef3c7;
+  color: #b45309;
+  border: 1.5px solid #f59e0b;
+  animation: coinFloatUp 0.65s ease forwards;
+}
+
+.dash-table-card.leaving-happy .table-leaving-emoji {
+  animation: customerSlideOutHappy 0.62s ease forwards;
+}
+
+.dash-table-card.leaving-angry {
+  background: #fef2f2;
+  border-color: #f87171;
+}
+
+.dash-table-card.leaving-angry .table-leaving-badge {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.dash-table-card.leaving-angry .table-leaving-emoji {
+  animation: customerSlideOutAngry 0.52s ease forwards;
+}
+
+.table-view-waiting.anim-slide-in {
+  animation: customerSlideIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes customerSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-28px) scale(0.88);
+  }
+  70% {
+    opacity: 1;
+    transform: translateX(3px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes customerSlideOutHappy {
+  0% {
+    opacity: 1;
+    transform: translateX(0) translateY(0) scale(1);
+  }
+  35% {
+    opacity: 1;
+    transform: translateX(6px) translateY(-10px) scale(1.12);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(44px) translateY(-4px) scale(0.86);
+  }
+}
+
+@keyframes customerSlideOutAngry {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-6px);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-40px) scale(0.85);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .table-view-waiting.anim-slide-in,
+  .dash-table-card.leaving-happy .table-leaving-emoji,
+  .dash-table-card.leaving-angry .table-leaving-emoji {
+    animation: none !important;
+  }
+}

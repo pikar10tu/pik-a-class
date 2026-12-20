@@ -393,7 +393,7 @@ export function createDashSession({
 
   const tables = Array.from({ length: dayConfig.tables }, (_, i) => ({
     index: i,
-    status: 'empty', // 'empty' | 'waiting' | 'tip'
+    status: 'empty', // 'empty' | 'waiting' | 'leaving'
     customer: null,
     menuIcon: '☕',
     word: null,
@@ -404,6 +404,9 @@ export function createDashSession({
     maxPatienceMs,
     tipAmount: 0,
     tipAgeMs: 0,
+    leaveReason: null, // 'happy' | 'angry'
+    leaveTimerMs: 0,
+    spawnSeq: 0,
     angryFlashMs: 0,
   }));
 
@@ -471,6 +474,9 @@ export function spawnCustomerAtTable(session, tableIndex) {
   table.patienceMs = session.maxPatienceMs;
   table.tipAmount = 0;
   table.tipAgeMs = 0;
+  table.leaveReason = null;
+  table.leaveTimerMs = 0;
+  table.spawnSeq += 1;
   table.angryFlashMs = 0;
   if (session.selectedTable === -1) {
     session.selectedTable = tableIndex;
@@ -544,14 +550,21 @@ export function serveSelectedTable(session, selectedAnswer) {
       });
     }
 
-    // เปลี่ยนสถานะโต๊ะเป็นวางเหรียญทิปรอแตะเก็บตัง
-    table.status = 'tip';
+    // เก็บเหรียญทิปอัตโนมัติทันที + แสดงแอนิเมชันลูกค้ายิ้มเดินออกจากโต๊ะ
+    session.coinsCollected += tipAmount;
+    table.status = 'leaving';
+    table.leaveReason = 'happy';
+    table.leaveTimerMs = 650;
     table.tipAmount = tipAmount;
     table.tipAgeMs = 0;
     table.word = null;
     table.choices = [];
     table.wrongChoices = [];
-    session.coinsOnTables += tipAmount;
+
+    // โหมด 1 โต๊ะ: ให้ลูกค้าคนถัดไปเดินเข้าต่อทันทีหลังลูกค้าคนเก่าออกโต๊ะ
+    if (session.tables.length === 1 && session.spawnCooldownMs > 750) {
+      session.spawnCooldownMs = 750;
+    }
 
     autoSelectNextWaiting(session);
 
@@ -639,6 +652,18 @@ export function tickDashSession(session, deltaMs) {
 
   for (const t of session.tables) {
     if (t.angryFlashMs > 0) t.angryFlashMs = Math.max(0, t.angryFlashMs - deltaMs);
+    if (t.status === 'leaving') {
+      t.leaveTimerMs -= deltaMs;
+      if (t.leaveTimerMs <= 0) {
+        t.status = 'empty';
+        t.customer = null;
+        t.tipAmount = 0;
+        t.leaveReason = null;
+        t.leaveTimerMs = 0;
+        t.patienceMs = 0;
+      }
+      continue;
+    }
     if (t.status === 'tip') {
       t.tipAgeMs += deltaMs;
       continue;
@@ -650,8 +675,9 @@ export function tickDashSession(session, deltaMs) {
       // ลูกค้าหนีออกจากร้าน (ไม่นับเป็น wrongCount ใน submissions เพื่อไม่ให้รายงานผู้ปกครองบิดเบือน)
       session.missedCustomers += 1;
       session.streak = 0;
-      t.status = 'empty';
-      t.customer = null;
+      t.status = 'leaving';
+      t.leaveReason = 'angry';
+      t.leaveTimerMs = 550;
       t.word = null;
       t.choices = [];
       t.wrongChoices = [];

@@ -84,7 +84,7 @@ describe('cafe-dash v2 campaign, pacing & upgrades', () => {
 });
 
 describe('cafe-dash v2 gameplay loop & clean analytics', () => {
-  it('starts Day 1 with 1 table, serves dish, leaves tip, and awards speedy clean bonus', () => {
+  it('starts Day 1 with 1 table, serves dish, auto-collects tip, and slides customer out happily', () => {
     const session = createDashSession({
       dayNumber: 1,
       difficultyId: 'medium',
@@ -95,6 +95,7 @@ describe('cafe-dash v2 gameplay loop & clean analytics', () => {
 
     expect(session.tables).toHaveLength(1);
     expect(session.tables[0].status).toBe('waiting');
+    expect(session.tables[0].spawnSeq).toBe(1);
     expect(session.selectedTable).toBe(0);
 
     const expectedThai = session.tables[0].word.thai;
@@ -102,14 +103,13 @@ describe('cafe-dash v2 gameplay loop & clean analytics', () => {
     expect(serveRes.ok).toBe(true);
     expect(serveRes.correct).toBe(true);
     expect(serveRes.tipAmount).toBe(7); // 5 base + 2 coffee Lv1
-    expect(session.tables[0].status).toBe('tip');
+    // Auto-collected immediately!
+    expect(session.coinsCollected).toBe(7);
+    expect(session.tables[0].status).toBe('leaving');
+    expect(session.tables[0].leaveReason).toBe('happy');
 
-    // Collect within 2.5s -> speedy clean bonus +1
-    const tipRes = collectTip(session, 0);
-    expect(tipRes.ok).toBe(true);
-    expect(tipRes.speedy).toBe(true);
-    expect(tipRes.amount).toBe(7 + SPEEDY_CLEAN_BONUS);
-    expect(session.coinsCollected).toBe(7 + SPEEDY_CLEAN_BONUS);
+    // After leaving animation finishes, table becomes empty
+    tickDashSession(session, 700);
     expect(session.tables[0].status).toBe('empty');
   });
 
