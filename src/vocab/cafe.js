@@ -36,6 +36,7 @@ import {
   toFirestoreCafePatch,
 } from '../lib/cafe-meta.js';
 import { playAnswerSound, playStageClearSound, playStageFailedSound } from '../lib/answer-audio.js';
+import { attachUiSounds } from '../lib/ui-sound.js';
 import { saveVocabSessionResults } from '../lib/vocab-session-io.js';
 import {
   getFavoriteIds,
@@ -50,6 +51,7 @@ import { patchSessionUserDoc, invalidateOverview } from '../lib/cache-writes.js'
 
 // DOM Elements
 const cafePage = document.getElementById('cafe-page');
+attachUiSounds();
 const userPill = document.getElementById('user-pill');
 const headerCoins = document.getElementById('header-coins');
 const lobbyCoins = document.getElementById('lobby-coins');
