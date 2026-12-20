@@ -1,7 +1,7 @@
 import { doc, setDoc } from 'firebase/firestore';
 import { requireLogin } from '../lib/auth-guard.js';
 import { db } from '../lib/firebase.js';
-import { getRandomWords } from '../lib/vocab-data.js';
+import { getRandomWords, CATEGORIES as VOCAB_CATEGORIES, VOCAB_ITEMS } from '../lib/vocab-data.js';
 import {
   DIFFICULTIES,
   CAFE_UPGRADES,
@@ -38,8 +38,9 @@ import {
   claimDailyOrder,
   toFirestoreCafePatch,
 } from '../lib/cafe-meta.js';
-import { playAnswerSound, playStageClearSound, playStageFailedSound } from '../lib/answer-audio.js';
+import { playAnswerSound, playStarSound, playStageClearSound, playStageFailedSound } from '../lib/answer-audio.js';
 import { attachUiSounds } from '../lib/ui-sound.js';
+import { recordStreakActivity, addCoinsCapped } from '../lib/streak.js';
 import { saveVocabSessionResults } from '../lib/vocab-session-io.js';
 import {
   getFavoriteIds,
@@ -76,6 +77,9 @@ const summaryScreen = document.getElementById('cafe-summary');
 
 const diffButtons = document.querySelectorAll('[data-difficulty]');
 const selectLevel = document.getElementById('select-level');
+const cafeCategoryBanner = document.getElementById('cafe-category-banner');
+const cafeCategoryLabel = document.getElementById('cafe-category-label');
+const btnClearCategory = document.getElementById('btn-clear-category');
 const btnOpenShop = document.getElementById('btn-open-shop');
 const btnOpenAlbum = document.getElementById('btn-open-album');
 const btnSummaryShop = document.getElementById('btn-summary-shop');
@@ -176,6 +180,7 @@ let lastSpokenKey = '';
 let favoriteIds = [];
 let unlockedLevels = ['A1'];
 let clearedLevels = [];
+let activeCategoryFilter = 'all';
 let eventsBound = false;
 let deepLinkHandled = false;
 
@@ -736,6 +741,11 @@ function applyUser(user, userDoc, clears) {
     const params = new URLSearchParams(window.location.search);
     const open = params.get('open');
     const tab = params.get('tab');
+    const cat = params.get('category');
+    if (cat && (cat === 'favorites' || VOCAB_CATEGORIES.some((c) => c.id === cat))) {
+      activeCategoryFilter = cat;
+      renderCategoryBanner();
+    }
     if (open === 'shop') {
       if (tab && ['upgrade', 'theme', 'avatar', 'frame', 'title'].includes(tab)) {
         selectShopTab(tab);
@@ -1086,6 +1096,10 @@ function setupEvents() {
   btnOpenAlbum?.addEventListener('click', openAlbumModal);
   btnCloseAlbum?.addEventListener('click', () => albumDialog?.close());
   btnCloseStory?.addEventListener('click', () => storyDialog?.close());
+  btnClearCategory?.addEventListener('click', () => {
+    activeCategoryFilter = 'all';
+    renderCategoryBanner();
+  });
 
   // 0ms pointerdown delegation on tables (fixes tip-collect & table-switch completely!)
   dashTablesGrid?.addEventListener('pointerdown', (e) => {
@@ -1215,7 +1229,81 @@ function formatClock(ms) {
   return `⏱️ ${mins}:${String(secs).padStart(2, '0')}`;
 }
 
+function renderCategoryBanner() {
+  if (!cafeCategoryBanner || !cafeCategoryLabel) return;
+  if (activeCategoryFilter === 'all') {
+    cafeCategoryBanner.hidden = true;
+    return;
+  }
+  if (activeCategoryFilter === 'favorites') {
+    cafeCategoryLabel.textContent = '📚 เสิร์ฟเฉพาะหมวด: ⭐ คำศัพท์ที่บันทึกไว้';
+  } else {
+    const found = VOCAB_CATEGORIES.find((c) => c.id === activeCategoryFilter);
+    cafeCategoryLabel.textContent = `📚 เสิร์ฟเฉพาะหมวด: ${found ? `${found.icon} ${found.name}` : activeCategoryFilter}`;
+  }
+  cafeCategoryBanner.hidden = false;
+}
+
+function launchCafeConfetti() {
+  if (typeof document === 'undefined') return;
+  const existing = document.getElementById('cafe-confetti-canvas');
+  if (existing) existing.remove();
+  const canvas = document.createElement('canvas');
+  canvas.id = 'cafe-confetti-canvas';
+  canvas.className = 'cafe-confetti-canvas';
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const colors = ['#f59e0b', '#22c55e', '#ec4899', '#3b82f6', '#a855f7', '#fde047'];
+  const particles = Array.from({ length: 65 }, () => ({
+    x: Math.random() * canvas.width,
+    y: -10 - Math.random() * 120,
+    w: 7 + Math.random() * 6,
+    h: 5 + Math.random() * 5,
+    vx: (Math.random() - 0.5) * 4,
+    vy: 2.5 + Math.random() * 4,
+    rot: Math.random() * Math.PI * 2,
+    vrot: (Math.random() - 0.5) * 0.25,
+    color: colors[Math.floor(Math.random() * colors.length)],
+  }));
+
+  let frames = 0;
+  function step() {
+    frames += 1;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (const p of particles) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vrot;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    }
+    if (frames < 110) requestAnimationFrame(step);
+    else canvas.remove();
+  }
+  requestAnimationFrame(step);
+}
+
 function buildSmartWordPool(level) {
+  if (activeCategoryFilter === 'favorites') {
+    const favItems = getFavoriteVocabItems(favoriteIds).filter((w) =>
+      level === 'all' ? unlockedLevels.includes(w.level) : w.level === level,
+    );
+    if (favItems.length >= 4) return favItems;
+  } else if (activeCategoryFilter !== 'all') {
+    const catItems = VOCAB_ITEMS.filter(
+      (w) => w.category === activeCategoryFilter && (level === 'all' ? unlockedLevels.includes(w.level) : w.level === level),
+    );
+    if (catItems.length >= 4) return catItems;
+  }
+
   const baseWords = getRandomWords(100, { level, allowedLevels: unlockedLevels });
   if (favoriteIds.length === 0) return baseWords;
 
@@ -1286,6 +1374,9 @@ function startDayShift(dayNumber) {
     const tick = tickDashSession(session, STEP_MS);
     if (tick.leftTables.length > 0) {
       playAnswerSound('wrong');
+    }
+    if (tick.spawnedTables.some((idx) => session.tables[idx]?.customer?.isVip)) {
+      playStarSound();
     }
 
     if (tick.finished) {
@@ -1389,11 +1480,13 @@ async function finishDayShift() {
   const summary = getDashSummary(session);
   const prevBestStars = cafeCampaign[summary.dayId] || 0;
   const starBonus = calculateNewStarBonus(prevBestStars, summary.stars);
+  const streakRes = recordStreakActivity(currentStudent?.streak);
 
   const { state: nextCafeState, coinsGained, newlyUnlockedCustomers } = applyGameToCafeState(cafeState, summary);
+  const totalBonusCoins = starBonus + streakRes.bonusCoins;
   cafeState = {
     ...nextCafeState,
-    coins: Math.min(nextCafeState.coins + starBonus, MAX_CAFE_COINS),
+    coins: addCoinsCapped(nextCafeState.coins, totalBonusCoins),
   };
 
   if (summary.stars > prevBestStars) {
@@ -1409,6 +1502,7 @@ async function finishDayShift() {
 
   if (summary.passed) {
     playStageClearSound();
+    if (summary.stars >= 2) launchCafeConfetti();
     summaryIcon.textContent = summary.stars === 3 ? '👑' : '🎉';
     summaryTitle.textContent =
       summary.stars === 3
@@ -1421,11 +1515,14 @@ async function finishDayShift() {
   }
 
   summaryStars.textContent = '⭐'.repeat(summary.stars) + '☆'.repeat(3 - summary.stars);
-  if (sumCoinsGained) sumCoinsGained.textContent = `+${coinsGained + starBonus}`;
+  if (sumCoinsGained) sumCoinsGained.textContent = `+${coinsGained + totalBonusCoins}`;
   if (sumCoinsTotal) sumCoinsTotal.textContent = cafeState.coins.toLocaleString();
   if (sumStarBonus) {
-    if (starBonus > 0) {
-      sumStarBonus.textContent = `✨ รวมโบนัสดาวใหม่ครั้งแรก +${starBonus} 🪙!`;
+    const notes = [];
+    if (starBonus > 0) notes.push(`✨ โบนัสดาวใหม่ +${starBonus} 🪙`);
+    if (streakRes.bonusCoins > 0) notes.push(`🔥 โบนัส Streak ${streakRes.streak.current} วัน +${streakRes.bonusCoins} 🪙`);
+    if (notes.length > 0) {
+      sumStarBonus.textContent = notes.join(' · ');
       sumStarBonus.hidden = false;
     } else {
       sumStarBonus.hidden = true;
@@ -1469,6 +1566,7 @@ async function finishDayShift() {
       maxCombo: Math.max(summary.maxStreak, prevMaxCombo),
       lastPlayedAt: new Date().toISOString(),
     },
+    ...(streakRes.changed ? { streak: streakRes.streak } : {}),
   };
   await persistCafePatch(extraFields);
   renderCafeMetaUI();

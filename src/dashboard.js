@@ -3,7 +3,8 @@ import { collection, getDocs, query, where } from 'firebase/firestore';
 import { requireLogin, isAdmin } from './lib/auth-guard.js';
 import { auth, db } from './lib/firebase.js';
 import { getAvatarSrc } from './lib/user-profile.js';
-import { getFrameKey, getTitleLabel } from './lib/cafe-meta.js';
+import { getFrameKey, getTitleLabel, normalizeCafeState, getDailyOrdersStatus } from './lib/cafe-meta.js';
+import { getDisplayStreak } from './lib/streak.js';
 import { attachUiSounds } from './lib/ui-sound.js';
 import { calculateStudentOverview } from './lib/student-analytics.js';
 import { readCache, writeCache, isSameData, clearAll } from './lib/local-cache.js';
@@ -64,6 +65,43 @@ function renderProfile(user, userDoc) {
   const statCoins = document.getElementById('stat-coins');
   if (statCoins) {
     statCoins.textContent = (Number(userDoc?.cafeCoins) || 0).toLocaleString();
+  }
+
+  const streakInfo = getDisplayStreak(userDoc?.streak);
+  const statStreak = document.getElementById('stat-streak');
+  if (statStreak) statStreak.textContent = String(streakInfo.effectiveCurrent);
+
+  const cafeState = normalizeCafeState(userDoc);
+  const dailyStatuses = getDailyOrdersStatus(cafeState.daily);
+  const claimableCount = dailyStatuses.filter((q) => q.canClaim).length;
+  const completedCount = dailyStatuses.filter((q) => q.completed).length;
+
+  const goalIcon = document.getElementById('today-goal-icon');
+  const goalTitle = document.getElementById('today-goal-title');
+  const goalSub = document.getElementById('today-goal-sub');
+  const goalCta = document.getElementById('today-goal-cta');
+  if (goalCta) goalCta.href = `${base}vocab/cafe.html`;
+
+  if (goalTitle && goalSub && goalIcon) {
+    if (claimableCount > 0) {
+      goalIcon.textContent = '🎁';
+      goalTitle.textContent = `มีรางวัลภารกิจคาเฟ่รอรับ ${claimableCount} รายการ!`;
+      goalSub.textContent = 'แวะไปกดรับเหรียญทิปฟรีที่หน้า Animal Cafe ได้เลยครับ';
+      if (goalCta) goalCta.textContent = '🎁 ไปรับเหรียญเลย';
+    } else if (streakInfo.activeToday) {
+      goalIcon.textContent = '🔥';
+      goalTitle.textContent = `เยี่ยมมาก! ต่อไฟ Streak วันนี้แล้ว (${streakInfo.effectiveCurrent} วันติด)`;
+      goalSub.textContent = `ภารกิจคาเฟ่วันนี้เสร็จแล้ว ${completedCount}/3 ข้อ · ลุยด่านหรืออัปเกรดร้านต่อได้เลย!`;
+      if (goalCta) goalCta.textContent = '☕ เปิดร้านคาเฟ่ต่อ';
+    } else {
+      goalIcon.textContent = '🎯';
+      goalTitle.textContent =
+        streakInfo.effectiveCurrent > 0
+          ? `วันนี้ยังไม่ได้ต่อไฟ! (กำลังติด ${streakInfo.effectiveCurrent} วัน)`
+          : 'เป้าหมายวันนี้: เริ่มจุดไฟ Streak วันแรก!';
+      goalSub.textContent = 'ผ่าน 1 ด่าน, เปิดร้านคาเฟ่ 1 วัน หรือท่องศัพท์ 10 คำ เพื่อรับเหรียญ 🪙 และต่อไฟต่อเนื่อง';
+      if (goalCta) goalCta.textContent = '☕ เปิดร้านคาเฟ่เลย';
+    }
   }
 
   const greetingTarget = callName ? callName : `คุณ ${displayName}`;

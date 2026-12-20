@@ -44,9 +44,9 @@
         <h1 id="welcome-message" class="dashboard-title">สวัสดีครับ!</h1>
         <p class="dashboard-subtitle">พร้อมฝึกภาษาอังกฤษให้เก่งขึ้นไปอีกขั้นแล้วหรือยัง?</p>
         <div id="hero-stats" class="hero-stats-row" hidden>
+          <span id="stat-streak-pill" class="hero-stat-pill">🔥 <strong id="stat-streak">0</strong> วันติด</span>
           <span class="hero-stat-pill">⭐ <strong id="stat-stars">0</strong> ดาว</span>
           <span class="hero-stat-pill">⛳ <strong id="stat-stages">0</strong> ด่านที่ผ่าน</span>
-          <span class="hero-stat-pill">🔁 <strong id="stat-questions">0</strong> ข้อที่ฝึก</span>
           <span class="hero-stat-pill">🪙 <strong id="stat-coins">0</strong> เหรียญ</span>
         </div>
         <div id="hero-stats-skeleton" class="hero-stats-row skeleton-row" aria-hidden="true">
@@ -54,6 +54,22 @@
           <span class="skeleton skeleton-pill"></span>
           <span class="skeleton skeleton-pill"></span>
         </div>
+      </div>
+    </section>
+
+    <!-- Today's Goal & Streak Banner -->
+    <section id="today-goal-card" class="today-goal-card">
+      <div class="today-goal-left">
+        <span id="today-goal-icon" class="today-goal-icon">🎯</span>
+        <div>
+          <h2 id="today-goal-title" class="today-goal-title">เป้าหมายวันนี้: รักษาไฟ Streak ให้ติด!</h2>
+          <p id="today-goal-sub" class="today-goal-sub">ผ่าน 1 ด่าน, เปิดร้านคาเฟ่ 1 วัน หรือท่องศัพท์ 10 คำ เพื่อต่อไฟ Streak และรับเหรียญ 🪙</p>
+        </div>
+      </div>
+      <div class="today-goal-actions">
+        <a id="today-goal-cta" class="btn-chunky btn-cafe" href="./vocab/cafe.html" style="padding: 8px 14px; font-size: 0.875rem; text-decoration: none;">
+          ☕ เปิดร้านคาเฟ่เลย
+        </a>
       </div>
     </section>
 

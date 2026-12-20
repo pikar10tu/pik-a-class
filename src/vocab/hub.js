@@ -1,6 +1,11 @@
+import { doc, setDoc } from 'firebase/firestore';
 import { requireLogin } from '../lib/auth-guard.js';
 import { db } from '../lib/firebase.js';
 import { CATEGORIES, getVocabList } from '../lib/vocab-data.js';
+import { attachUiSounds } from '../lib/ui-sound.js';
+import { getBangkokDateKey } from '../lib/cafe-meta.js';
+import { recordStreakActivity, addCoinsCapped } from '../lib/streak.js';
+import { patchSessionUserDoc } from '../lib/cache-writes.js';
 import {
   getFavoriteIds,
   isFavorite,
@@ -51,6 +56,46 @@ const btnShuffleDeck = document.getElementById('btn-shuffle-deck');
 const btnAudioFront = document.getElementById('btn-audio-front');
 const totalWordsCount = document.getElementById('total-words-count');
 const vocabGrid = document.getElementById('vocab-grid');
+const cafeHeroLink = document.querySelector('.btn-cafe-hero');
+
+attachUiSounds();
+
+const flippedWordIds = new Set();
+let flashcardRewardClaimed = false;
+
+async function checkFlashcardDailyReward() {
+  if (flashcardRewardClaimed || !currentUid || flippedWordIds.size < 10) return;
+  const today = getBangkokDateKey();
+  const key = `pik_vocab_daily_coin_${currentUid}`;
+  try {
+    if (localStorage.getItem(key) === today) {
+      flashcardRewardClaimed = true;
+      return;
+    }
+  } catch {}
+  flashcardRewardClaimed = true;
+
+  const streakRes = recordStreakActivity(currentUserDoc?.streak);
+  const reward = 10 + streakRes.bonusCoins;
+  const nextCoins = addCoinsCapped(currentUserDoc?.cafeCoins, reward);
+  const patch = {
+    cafeCoins: nextCoins,
+    ...(streakRes.changed ? { streak: streakRes.streak } : {}),
+  };
+  try {
+    await setDoc(doc(db, 'users', currentUid), patch, { merge: true });
+    patchSessionUserDoc(currentUid, patch);
+    if (currentUserDoc) Object.assign(currentUserDoc, patch);
+    try {
+      localStorage.setItem(key, today);
+    } catch {}
+    if (cardCounter) {
+      cardCounter.textContent = `🎉 ท่องครบ 10 คำ! รับ +${reward} 🪙 เหรียญคาเฟ่!`;
+    }
+  } catch (err) {
+    console.warn('Could not award flashcard coins:', err);
+  }
+}
 
 // Web Speech API for Pronunciation
 export function speakWord(text) {
@@ -216,6 +261,18 @@ function updateDeck({ shuffle = false } = {}) {
   resetFlipInstantly();
 
   totalWordsCount.textContent = currentDeck.length;
+  if (cafeHeroLink) {
+    if (currentCategory && currentCategory !== 'all') {
+      cafeHeroLink.href = `./cafe.html?category=${encodeURIComponent(currentCategory)}`;
+      cafeHeroLink.textContent =
+        currentCategory === 'favorites'
+          ? '☕ เอาคำโปรดไปเปิดร้าน Cafe!'
+          : '☕ เอาหมวดนี้ไปเปิดร้าน Cafe!';
+    } else {
+      cafeHeroLink.href = './cafe.html';
+      cafeHeroLink.textContent = '☕ เปิดร้าน Animal Cafe';
+    }
+  }
   renderCurrentCard();
   renderGrid();
 }
@@ -349,6 +406,10 @@ function setupEventListeners() {
     if (e.target.closest('#btn-audio-front') || e.target.closest('.btn-fav-card')) return;
     isFlipped = !isFlipped;
     flashcardInner.classList.toggle('flipped', isFlipped);
+    if (isFlipped && currentDeck[deckIndex]?.id) {
+      flippedWordIds.add(currentDeck[deckIndex].id);
+      checkFlashcardDailyReward();
+    }
   });
 
   // Favorite button on flashcard front and back

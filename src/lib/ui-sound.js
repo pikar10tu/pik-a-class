@@ -1,6 +1,7 @@
 import { playButtonSound, playMascotSound } from './answer-audio.js';
 import { loadMuted } from './sound-prefs.js';
 import { initPwaUpdate, initInstantNavigation } from './pwa-update.js';
+import { initBottomNav } from './bottom-nav.js';
 
 export function triggerMascotReaction(mascot) {
   if (!mascot) return;
@@ -34,6 +35,7 @@ export function attachUiSounds() {
 
   initPwaUpdate();
   initInstantNavigation();
+  initBottomNav();
 
   document.addEventListener('click', (event) => {
     try {

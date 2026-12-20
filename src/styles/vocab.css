@@ -2450,3 +2450,128 @@ body.dash-playing .dash-page {
     font-size: 0.875rem;
   }
 }
+
+/* ==========================================================================
+   Illustrated Cafe Awning, Wooden Floor, Counter & Category Filter Banner
+   ========================================================================== */
+
+.cafe-category-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #ede9fe;
+  border: 1.5px solid #a78bfa;
+  color: #5b21b6;
+  border-radius: 12px;
+  padding: 6px 10px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.btn-clear-cat {
+  background: #ffffff;
+  color: #6d28d9;
+  border: 1px solid #c4b5fd;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dash-floor {
+  overflow: hidden;
+  padding-top: 26px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(180, 83, 9, 0.04) 0px,
+      rgba(180, 83, 9, 0.04) 24px,
+      transparent 24px,
+      transparent 48px
+    ),
+    linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+  border: 2.5px solid #f59e0b;
+  box-shadow: 0 12px 32px rgba(180, 83, 9, 0.14);
+}
+
+/* Striped Cafe Awning */
+.cafe-awning {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 18px;
+  background: repeating-linear-gradient(
+    90deg,
+    #ea580c 0px,
+    #ea580c 22px,
+    #fff7ed 22px,
+    #fff7ed 44px
+  );
+  border-bottom: 3px solid rgba(154, 52, 18, 0.28);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+#cafe-page[data-cafe-theme="sakura"] .cafe-awning {
+  background: repeating-linear-gradient(
+    90deg,
+    #ec4899 0px,
+    #ec4899 22px,
+    #fff1f2 22px,
+    #fff1f2 44px
+  );
+  border-bottom-color: rgba(190, 24, 93, 0.25);
+}
+
+#cafe-page[data-cafe-theme="bakery"] .cafe-awning {
+  background: repeating-linear-gradient(
+    90deg,
+    #f59e0b 0px,
+    #f59e0b 22px,
+    #fefce8 22px,
+    #fefce8 44px
+  );
+  border-bottom-color: rgba(180, 83, 9, 0.25);
+}
+
+#cafe-page[data-cafe-theme="starry"] .cafe-awning {
+  background: repeating-linear-gradient(
+    90deg,
+    #4f46e5 0px,
+    #4f46e5 22px,
+    #fde047 22px,
+    #fde047 44px
+  );
+  border-bottom-color: rgba(30, 27, 75, 0.5);
+}
+
+/* Warm Wooden Barista Counter Dock */
+.dash-serving-dock {
+  background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%);
+  border: 2.5px solid #d97706;
+  border-top: 6px solid #b45309;
+  box-shadow: 0 -4px 16px rgba(180, 83, 9, 0.12);
+}
+
+#cafe-page[data-cafe-theme="sakura"] .dash-serving-dock {
+  border-color: #f472b6;
+  border-top-color: #ec4899;
+}
+
+#cafe-page[data-cafe-theme="starry"] .dash-serving-dock {
+  border-color: #818cf8;
+  border-top-color: #4f46e5;
+}
+
+/* Confetti Overlay */
+.cafe-confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1200;
+}

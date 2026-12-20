@@ -16,6 +16,7 @@ import {
   getTitleLabel,
   isItemOwned,
 } from './lib/cafe-meta.js';
+import { getDisplayStreak } from './lib/streak.js';
 import { calculateStudentOverview } from './lib/student-analytics.js';
 import { evaluateBadges } from './lib/badges.js';
 import { readCache, writeCache, isSameData } from './lib/local-cache.js';
@@ -538,6 +539,12 @@ function renderIdentity(user, userDoc) {
   if (heroCoins) {
     heroCoins.textContent = (Number(userDoc?.cafeCoins) || 0).toLocaleString();
   }
+
+  const streakInfo = getDisplayStreak(userDoc?.streak);
+  const heroStreak = document.getElementById('hero-streak');
+  const heroStreakPill = document.getElementById('hero-streak-pill');
+  if (heroStreak) heroStreak.textContent = String(streakInfo.effectiveCurrent);
+  if (heroStreakPill) heroStreakPill.classList.toggle('active-today', streakInfo.activeToday);
 
   // Load Favorite Vocabulary
   profileFavoriteIds = getFavoriteIds(userDoc, currentUid);

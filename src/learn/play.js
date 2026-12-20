@@ -14,7 +14,8 @@ import { isLevelAllowed, getClearedLevels } from '../lib/user-profile.js';
 import { STAGE_ITEM_TYPES } from '../lib/stage-form.js';
 import { attachUiSounds } from '../lib/ui-sound.js';
 import { getGrammarNote } from '../lib/grammar-notes.js';
-import { calculateStageClearCoins, MAX_CAFE_COINS } from '../lib/cafe-meta.js';
+import { calculateStageClearCoins } from '../lib/cafe-meta.js';
+import { recordStreakActivity, addCoinsCapped } from '../lib/streak.js';
 import { patchSessionUserDoc } from '../lib/cache-writes.js';
 
 const base = import.meta.env.BASE_URL;
@@ -640,15 +641,22 @@ async function save() {
     await saveStageResult(db, { uid, stage, exercises, results: session.results });
     const summary = summarize(session, stage.passThreshold);
     const coinsAwarded = summary.passed ? calculateStageClearCoins(summary.stars) : 0;
-    if (coinsAwarded > 0) {
-      const nextCoins = Math.min((Number(currentUserDoc?.cafeCoins) || 0) + coinsAwarded, MAX_CAFE_COINS);
+    const streakRes = summary.passed ? recordStreakActivity(currentUserDoc?.streak) : { changed: false, bonusCoins: 0 };
+    const totalCoinsGained = coinsAwarded + (streakRes.bonusCoins || 0);
+    if (totalCoinsGained > 0 || streakRes.changed) {
+      const nextCoins = addCoinsCapped(currentUserDoc?.cafeCoins, totalCoinsGained);
+      const userPatch = {
+        cafeCoins: nextCoins,
+        ...(streakRes.changed ? { streak: streakRes.streak } : {}),
+      };
       try {
-        await setDoc(doc(db, 'users', uid), { cafeCoins: nextCoins }, { merge: true });
-        patchSessionUserDoc(uid, { cafeCoins: nextCoins });
-        if (currentUserDoc) currentUserDoc.cafeCoins = nextCoins;
-        note.textContent = `บันทึกผลแล้ว · รับ +${coinsAwarded} 🪙 เหรียญทิปคาเฟ่!`;
+        await setDoc(doc(db, 'users', uid), userPatch, { merge: true });
+        patchSessionUserDoc(uid, userPatch);
+        if (currentUserDoc) Object.assign(currentUserDoc, userPatch);
+        const streakMsg = streakRes.changed ? ` · 🔥 Streak ${streakRes.streak.current} วัน!` : '';
+        note.textContent = `บันทึกผลแล้ว · รับ +${totalCoinsGained} 🪙${streakMsg}`;
       } catch (coinErr) {
-        console.warn('Could not award stage clear coins:', coinErr);
+        console.warn('Could not award stage clear coins/streak:', coinErr);
         note.textContent = 'บันทึกผลแล้ว';
       }
     } else {

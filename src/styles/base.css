@@ -2299,3 +2299,147 @@ dialog::backdrop {
   right: -4px;
   font-size: 1.25rem;
 }
+
+/* ==========================================================================
+   Cohesive Cozy App Surface & Mobile Bottom Navigation Bar
+   ========================================================================== */
+
+body {
+  background-color: #f6faf7;
+  background-image: radial-gradient(rgba(55, 200, 113, 0.08) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+
+.mobile-bottom-nav {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  body.has-bottom-nav {
+    padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  }
+
+  body.dash-playing .mobile-bottom-nav {
+    display: none !important;
+  }
+
+  .mobile-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 900;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 2px solid #e2e8f0;
+    box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .bottom-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    text-decoration: none;
+    color: #64748b;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    min-height: 48px;
+    border-radius: 12px;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .bottom-nav-item:active {
+    transform: scale(0.94);
+  }
+
+  .bottom-nav-item.active {
+    color: #15803d;
+    background: #dcfce7;
+  }
+
+  .bottom-nav-icon {
+    font-size: 1.25rem;
+    line-height: 1.1;
+  }
+
+  .bottom-nav-label {
+    line-height: 1;
+    white-space: nowrap;
+  }
+}
+
+/* Streak Badge Pill */
+.streak-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+  color: #c2410c;
+  border: 1.5px solid #fb923c;
+  border-radius: 999px;
+  padding: 3px 11px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.streak-pill.active-today {
+  background: linear-gradient(135deg, #ffedd5 0%, #fed7aa 100%);
+  border-color: #f97316;
+  box-shadow: 0 2px 8px rgba(249, 115, 22, 0.25);
+}
+
+/* Dashboard Today's Goal Card */
+.today-goal-card {
+  background: linear-gradient(135deg, #ffffff 0%, #fffbeb 100%);
+  border: 2px solid #fde68a;
+  border-bottom: 4px solid #f59e0b;
+  border-radius: 20px;
+  padding: 14px 18px;
+  margin-bottom: var(--space-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.12);
+}
+
+.today-goal-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 220px;
+}
+
+.today-goal-icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.today-goal-title {
+  margin: 0 0 2px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #92400e;
+}
+
+.today-goal-sub {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: #78350f;
+}
+
+.today-goal-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}

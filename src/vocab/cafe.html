@@ -83,6 +83,11 @@
             <option value="B2">ระดับ B2 (เตรียมสอบ)</option>
           </select>
         </label>
+
+        <div id="cafe-category-banner" class="cafe-category-banner" hidden>
+          <span id="cafe-category-label">📚 เสิร์ฟเฉพาะหมวด: ทั้งหมด</span>
+          <button type="button" id="btn-clear-category" class="btn-clear-cat">✕ ทุกหมวด</button>
+        </div>
       </div>
 
       <!-- Daily Orders (ภารกิจประจำวัน) -->
@@ -134,6 +139,7 @@
 
       <!-- Cafe Floor (1, 2 or 3 Tables) -->
       <div id="cafe-stage-box" class="cafe-stage dash-floor">
+        <div class="cafe-awning" aria-hidden="true"></div>
         <div id="coin-pop" class="coin-pop" aria-live="polite" hidden>+5 🪙</div>
 
         <!-- Pause Overlay (hides words while paused) -->
