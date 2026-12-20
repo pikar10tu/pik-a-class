@@ -346,6 +346,22 @@ uid, stageId, skill, level, order, score, clearedAt
 
 # Part 4: บันทึกประวัติการส่งต่องาน (Session Handover Logs)
 
+## [Session 2026-12-20]: แก้บั๊กเซฟ Animal Cafe, อัปเกรด CI, และยกเครื่องระบบเหรียญ-ร้านค้า-VIP-สมุดสะสม-ภารกิจรายวัน
+
+- **สถานะการทดสอบ:** Vitest ผ่าน 41 ไฟล์ 423/423 tests (100%), Firestore Rules Emulator ผ่าน 5 ไฟล์ 53/53 tests (100%), `check:vocab` / `check:content` ผ่าน, Build PWA สำเร็จ
+- **สิ่งที่ทำเสร็จสมบูรณ์:**
+  1. **แก้บั๊กบันทึกคำศัพท์ Animal Cafe (`src/lib/vocab-session-io.js`):** เปลี่ยนจาก `where(documentId(), 'in', ...)` เป็น `where('uid', '==', uid)` + `where('exerciseId', 'in', ...)` เพื่อให้ Firestore rules อนุญาตให้นักเรียนบันทึก `submissions` คำศัพท์ได้จริง พร้อมเพิ่ม emulator test (`tests/rules/vocab-save.test.js`)
+  2. **อัปเกรด GitHub Actions (`.github/workflows/deploy.yml`):** อัปเดตเป็น `checkout@v7`, `setup-node@v7`, `setup-java@v6`, `upload-pages-artifact@v5`, `deploy-pages@v5`
+  3. **ระบบเหรียญทิปคาเฟ่ (Tip Coins) & ร้านค้า Animal Cafe (`src/lib/cafe-meta.js`, `src/vocab/cafe.*`):**
+     - เสิร์ฟถูกได้ +5 🪙 (Rush Hour +5, VIP ×3) และผ่านด่านผจญภัย (`src/learn/play.js`) รับ +15/+20/+30 🪙 ด้วย
+     - ร้านค้า 4 หมวด: ธีมร้าน 4 แบบ (`cozy`, `sakura`, `bakery`, `starry`), อวตารพิเศษ 4 ชุด (`avatar-13`..`avatar-16`), กรอบอวตาร 6 แบบ (`.avatar-frame-*`), ฉายา 5 แบบ
+     - สร้างมาสคอตพิเศษ `avatar-13`..`avatar-16` (PNG + WebP < 14 KB) ผ่าน `scripts/generate-cafe-avatars.mjs`
+  4. **ลูกค้า VIP ลับ + สมุดสะสมลูกค้า 10 ตัว + ภารกิจประจำวัน (Asia/Bangkok):**
+     - ลูกค้า VIP 4 ตัว (จิ้งจอกอาร์เธอร์, ยูนิคอร์นลูน่า, มังกรพัพฟ์, กัปตันเพนกวินโมจิ) สุ่มโผล่ตามคอมโบ 5/10/12/15+ แจกทิป ×3 และปลดล็อกการ์ดลงสมุดสะสม
+     - ภารกิจประจำวัน 3 ข้อรีเซ็ตตามวัน Asia/Bangkok กดรับเหรียญรางวัลได้ในหน้าล็อบบี้คาเฟ่
+  5. **เชื่อมกรอบอวตาร ฉายา และเหรียญทุกหน้า:** แสดงบนหน้าหลัก (`dashboard.*`), โปรไฟล์ (`profile.*`, ล็อกอวตาร 13–16 จนกว่าจะปลดล็อกที่คาเฟ่), และ Animal Cafe
+  6. **อัปเดต `firestore.rules`:** เพิ่ม allowlist และ validation สำหรับ `cafeCoins`, `cafeOwned`, `cafeEquipped`, `cafeAlbum`, `cafeDaily` ใน `users/{uid}` พร้อม rules tests ครบถ้วน
+
 ## [Session 2026-09-26 Part 2]: เปลี่ยนหน้าทันทีแบบแอปมือถือ (Instant page navigation)
 
 - **สถานะการทดสอบ:** Vitest ผ่าน 40 ไฟล์ 412/412 tests (100%), `check:vocab` / `check:content` ผ่าน, Build PWA สำเร็จ, GitHub Actions (build/firestore/deploy) ผ่าน

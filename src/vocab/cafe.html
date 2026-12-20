@@ -23,22 +23,47 @@
       </a>
       <div class="app-user-actions">
         <a href="../dashboard.html" class="btn-nav-back">← กลับหน้าหลัก</a>
-        <a href="./index.html" class="chip-btn" style="text-decoration: none;">🗂️ คลังคำศัพท์</a>
+        <span id="header-coin-pill" class="coin-pill" title="เหรียญทิปคาเฟ่">🪙 <strong id="header-coins">0</strong></span>
         <span id="user-pill" class="user-pill"><span class="skeleton skeleton-text" style="width: 64px; margin: 0;" aria-hidden="true"></span></span>
       </div>
     </div>
   </header>
 
-  <main class="cafe-page">
+  <main id="cafe-page" class="cafe-page" data-cafe-theme="cozy">
     <!-- Screen 1: Lobby / Setup -->
-    <section id="cafe-lobby" class="summary-card" style="margin-top: var(--space-4);">
-      <div class="summary-hero-icon">👨‍🍳🌱</div>
-      <h1 class="summary-title">ยินดีต้อนรับสู่ Animal Cafe! 🐾☕</h1>
-      <p style="color: var(--color-muted); font-size: 0.9375rem; margin-bottom: var(--space-4);">
-        ช่วยน้องหยกเสิร์ฟออเดอร์คำศัพท์ให้เพื่อนสัตว์ทันเวลา สะสมคอมโบ และปลดล็อกดาวสะสม!
-      </p>
+    <section id="cafe-lobby" class="summary-card cafe-lobby-card" style="margin-top: var(--space-4);">
+      <div class="cafe-lobby-hero">
+        <div id="lobby-avatar-frame" class="avatar-frame-wrap avatar-frame-none">
+          <img id="lobby-avatar-img" class="cafe-lobby-avatar" src="../avatars/avatar-8.webp" width="84" height="84" alt="บาริสต้าน้องหยก" onerror="this.onerror=null; this.src='../avatars/avatar-8.png';" />
+        </div>
+        <div class="cafe-lobby-hero-text">
+          <span id="lobby-title-badge" class="cafe-title-chip" hidden></span>
+          <h1 class="summary-title" style="margin: 0;">Animal Cafe 🐾☕</h1>
+          <p id="lobby-theme-label" class="cafe-theme-pill">☕ คาเฟ่ไม้ญี่ปุ่น</p>
+        </div>
+      </div>
 
-      <div style="text-align: left; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: var(--space-3) var(--space-4); margin-bottom: var(--space-4);">
+      <!-- Quick Action Bar: Shop & Album -->
+      <div class="cafe-meta-actions">
+        <button type="button" id="btn-open-shop" class="btn-chunky btn-shop-open">
+          🛍️ ร้านค้าคาเฟ่ (<span id="lobby-coins">0</span> 🪙)
+        </button>
+        <button type="button" id="btn-open-album" class="btn-chunky btn-album-open">
+          📖 สมุดลูกค้า (<span id="lobby-album-count">0/10</span>)
+        </button>
+      </div>
+
+      <!-- Daily Orders (ภารกิจประจำวัน) -->
+      <div class="cafe-daily-box">
+        <div class="cafe-daily-header">
+          <h2 class="cafe-daily-title">📋 ภารกิจประจำวัน</h2>
+          <span id="daily-claimable-badge" class="daily-ready-badge" hidden>มีรางวัลรอรับ! 🎁</span>
+        </div>
+        <div id="daily-orders-list" class="daily-orders-list"></div>
+      </div>
+
+      <!-- Setup Options -->
+      <div class="cafe-setup-box">
         <label style="display: block; font-weight: 600; font-size: 0.875rem; margin-bottom: 6px;">
           เลือกระดับคำศัพท์:
           <select id="select-level" style="width: 100%; font-family: inherit; padding: 8px; border-radius: 8px; border: 1px solid var(--color-border); margin-top: 4px;">
@@ -54,7 +79,7 @@
           โหมดการเล่น:
           <select id="select-mode" style="width: 100%; font-family: inherit; padding: 8px; border-radius: 8px; border: 1px solid var(--color-border); margin-top: 4px;">
             <option value="standard">โหมดมาตรฐาน (กำหนดจำนวนออเดอร์)</option>
-            <option value="endless">🔥 โหมดเอาตัวรอดต่อเนื่อง (Endless Survival - เล่นจนหัวใจหมด ท้าทาย High Score)</option>
+            <option value="endless">🔥 โหมดเอาตัวรอดต่อเนื่อง (Endless Survival - ล่าลูกค้า VIP และ High Score)</option>
           </select>
         </label>
 
@@ -63,7 +88,7 @@
           <select id="select-count" style="width: 100%; font-family: inherit; padding: 8px; border-radius: 8px; border: 1px solid var(--color-border); margin-top: 4px;">
             <option value="10">10 ออเดอร์ (โหมดด่วน 1–2 นาที)</option>
             <option value="15">15 ออเดอร์ (กำลังดี)</option>
-            <option value="20">20 ออเดอร์ (ท้าทายความจำ)</option>
+            <option value="20">20 ออเดอร์ (ท้าทายความจำ + เจอ VIP ง่าย)</option>
           </select>
         </label>
       </div>
@@ -77,22 +102,33 @@
     <section id="cafe-game-stage" hidden>
       <!-- Rush Hour Fever Banner -->
       <div id="hud-rush-hour" class="cafe-rush-banner" hidden>
-        🔥 RUSH HOUR x2! โบนัสคะแนนคูณสอง! 🔥
+        🔥 RUSH HOUR x2! คะแนนคูณสอง + โบนัสทิปเพิ่ม! 🔥
+      </div>
+
+      <!-- VIP Customer Arrival Banner -->
+      <div id="hud-vip-banner" class="cafe-vip-banner" hidden>
+        🌟 ลูกค้า VIP มาเยือน! เสิร์ฟถูกรับเหรียญทิป x3! 🌟
       </div>
 
       <!-- HUD -->
       <div class="cafe-hud">
         <div id="hud-lives" class="cafe-lives" title="หัวใจที่เหลือ">❤️❤️❤️</div>
         <div id="hud-streak" class="cafe-streak-badge">⚡ 0x คอมโบ</div>
-        <div id="hud-score" class="cafe-score">🪙 0</div>
+        <div class="cafe-hud-right">
+          <div id="hud-coins" class="cafe-coins-live" title="เหรียญทิปที่ได้รอบนี้">🪙 +0</div>
+          <div id="hud-score" class="cafe-score">⭐ 0</div>
+        </div>
       </div>
 
       <!-- Cafe Counter Stage -->
-      <div class="cafe-stage">
+      <div id="cafe-stage-box" class="cafe-stage">
+        <div id="coin-pop" class="coin-pop" aria-live="polite" hidden>+5 🪙</div>
+
         <!-- Progress Text -->
-        <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: #9a3412; font-weight: 600;">
+        <div class="cafe-stage-topbar">
           <span id="order-number-text">ออเดอร์ที่ 1 / 10</span>
-          <span id="order-level-tag" style="background: white; padding: 1px 6px; border-radius: 4px; border: 1px solid #fed7aa;">A1</span>
+          <span id="customer-name-tag" class="customer-name-tag">น้องแมว ส้มจี๊ด</span>
+          <span id="order-level-tag" class="order-level-tag">A1</span>
         </div>
 
         <!-- Customer & Order -->
@@ -128,6 +164,14 @@
       <h2 id="summary-title" class="summary-title">ยอดเยี่ยมมาก!</h2>
       <div id="summary-stars" class="summary-stars">⭐⭐⭐</div>
 
+      <!-- Coins Earned Highlight -->
+      <div id="summary-coins-banner" class="summary-coins-banner">
+        🪙 รับเหรียญทิป <strong id="sum-coins-gained">+0</strong> เหรียญ! (รวมมี <strong id="sum-coins-total">0</strong> 🪙)
+      </div>
+
+      <!-- Newly Unlocked Customers Banner -->
+      <div id="summary-unlock-box" class="summary-unlock-box" hidden></div>
+
       <div class="summary-stats-box">
         <div class="summary-stat-item">
           <span id="sum-score" class="summary-stat-val">0</span>
@@ -153,15 +197,55 @@
         <button type="button" id="btn-replay" class="btn-cafe-hero" style="padding: 10px 18px;">
           🎮 เล่นอีกรอบ
         </button>
+        <button type="button" id="btn-summary-shop" class="btn-chunky btn-shop-open" style="padding: 10px 16px;">
+          🛍️ ร้านค้าคาเฟ่
+        </button>
         <button type="button" id="btn-review-missed" class="chip-btn" style="padding: 10px 18px; font-weight: 600;" hidden>
           🔁 ฝึกซ่อมคำที่ผิด
         </button>
-        <a href="./index.html" class="chip-btn" style="text-decoration: none; padding: 10px 18px;">
-          ย้อนกลับ
-        </a>
       </div>
     </section>
   </main>
+
+  <!-- Cafe Shop Modal -->
+  <dialog id="cafe-shop-dialog" class="modal-dialog cafe-sheet-dialog" closedby="any" aria-labelledby="shop-dialog-title">
+    <div class="cafe-sheet-card">
+      <div class="cafe-sheet-header">
+        <div>
+          <h2 id="shop-dialog-title" class="cafe-sheet-title">🛍️ ร้านค้า Animal Cafe</h2>
+          <p class="cafe-sheet-sub">สะสมเหรียญทิปจากการเล่นคาเฟ่และผ่านด่าน มาปลดล็อกของแต่งร้านกัน!</p>
+        </div>
+        <div class="cafe-sheet-header-right">
+          <span class="coin-pill">🪙 <strong id="shop-coins">0</strong></span>
+          <button type="button" id="btn-close-shop" class="btn-close-circle" aria-label="ปิดร้านค้า">✕</button>
+        </div>
+      </div>
+
+      <div class="shop-tabs" role="tablist" aria-label="หมวดหมู่ร้านค้า">
+        <button type="button" class="shop-tab active" data-tab="theme" role="tab" aria-selected="true">🏡 ธีมร้าน</button>
+        <button type="button" class="shop-tab" data-tab="avatar" role="tab" aria-selected="false">🐰 อวตารพิเศษ</button>
+        <button type="button" class="shop-tab" data-tab="frame" role="tab" aria-selected="false">✨ กรอบอวตาร</button>
+        <button type="button" class="shop-tab" data-tab="title" role="tab" aria-selected="false">🏷️ ฉายา</button>
+      </div>
+
+      <div id="shop-feedback" class="shop-feedback" role="status" aria-live="polite" hidden></div>
+      <div id="shop-items-grid" class="shop-items-grid"></div>
+    </div>
+  </dialog>
+
+  <!-- Customer Album Modal -->
+  <dialog id="cafe-album-dialog" class="modal-dialog cafe-sheet-dialog" closedby="any" aria-labelledby="album-dialog-title">
+    <div class="cafe-sheet-card">
+      <div class="cafe-sheet-header">
+        <div>
+          <h2 id="album-dialog-title" class="cafe-sheet-title">📖 สมุดสะสมลูกค้า</h2>
+          <p class="cafe-sheet-sub">ทำคอมโบสูงๆ เพื่อเรียกลูกค้า VIP ลับมาเยือนและสะสมให้ครบ 10 ตัว!</p>
+        </div>
+        <button type="button" id="btn-close-album" class="btn-close-circle" aria-label="ปิดสมุดสะสม">✕</button>
+      </div>
+      <div id="album-grid" class="album-grid"></div>
+    </div>
+  </dialog>
 
   <script type="module" src="./cafe.js"></script>
 </body>

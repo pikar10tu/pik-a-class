@@ -14,6 +14,8 @@ import { isLevelAllowed, getClearedLevels } from '../lib/user-profile.js';
 import { STAGE_ITEM_TYPES } from '../lib/stage-form.js';
 import { attachUiSounds } from '../lib/ui-sound.js';
 import { getGrammarNote } from '../lib/grammar-notes.js';
+import { calculateStageClearCoins, MAX_CAFE_COINS } from '../lib/cafe-meta.js';
+import { patchSessionUserDoc } from '../lib/cache-writes.js';
 
 const base = import.meta.env.BASE_URL;
 attachUiSounds();
@@ -636,7 +638,22 @@ async function save() {
     // results มาจาก session.results เท่านั้น ซึ่งสร้างจาก session.exercises ที่มาจาก pickRound
     // (ไม่เกิน stage.drawCount ข้อ ตามเพดาน MAX_DRAW_COUNT ของ schema) เสมอ — ไม่มีทางกว้างกว่าด่านนี้
     await saveStageResult(db, { uid, stage, exercises, results: session.results });
-    note.textContent = 'บันทึกผลแล้ว';
+    const summary = summarize(session, stage.passThreshold);
+    const coinsAwarded = summary.passed ? calculateStageClearCoins(summary.stars) : 0;
+    if (coinsAwarded > 0) {
+      const nextCoins = Math.min((Number(currentUserDoc?.cafeCoins) || 0) + coinsAwarded, MAX_CAFE_COINS);
+      try {
+        await setDoc(doc(db, 'users', uid), { cafeCoins: nextCoins }, { merge: true });
+        patchSessionUserDoc(uid, { cafeCoins: nextCoins });
+        if (currentUserDoc) currentUserDoc.cafeCoins = nextCoins;
+        note.textContent = `บันทึกผลแล้ว · รับ +${coinsAwarded} 🪙 เหรียญทิปคาเฟ่!`;
+      } catch (coinErr) {
+        console.warn('Could not award stage clear coins:', coinErr);
+        note.textContent = 'บันทึกผลแล้ว';
+      }
+    } else {
+      note.textContent = 'บันทึกผลแล้ว';
+    }
   } catch (error) {
     console.error(error);
     note.replaceChildren();

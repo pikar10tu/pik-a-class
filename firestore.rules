@@ -22,6 +22,7 @@ service cloud.firestore {
       function userFields() {
         return ['uid', 'email', 'fullName', 'nickname', 'callName', 'prefix', 'grade', 'school', 'phone',
                 'lineId', 'avatarId', 'speedCafeStats', 'favoriteVocab', 'favoriteVocabUpdatedAt',
+                'cafeCoins', 'cafeOwned', 'cafeEquipped', 'cafeAlbum', 'cafeDaily',
                 'hasReviewed', 'reviewSubmittedAt',
                 'role', 'tier', 'tierNote', 'allowedLevels', 'groupTags', 'streak',
                 'onboardingComplete', 'consentAcceptedAt', 'consentVersion',
@@ -45,11 +46,37 @@ service cloud.firestore {
                   && request.resource.data.favoriteVocab.size() <= 2000));
       }
 
+      // ตรวจสอบฟิลด์ความคืบหน้าของ Animal Cafe (รองรับเอกสารเก่าที่ไม่มีฟิลด์หรือเป็น null)
+      function cafeFieldsOk() {
+        return (!('cafeCoins' in request.resource.data)
+                || request.resource.data.cafeCoins == null
+                || (request.resource.data.cafeCoins is int
+                    && request.resource.data.cafeCoins >= 0
+                    && request.resource.data.cafeCoins <= 1000000))
+          && (!('cafeOwned' in request.resource.data)
+                || request.resource.data.cafeOwned == null
+                || (request.resource.data.cafeOwned is list
+                    && request.resource.data.cafeOwned.size() <= 100))
+          && (!('cafeEquipped' in request.resource.data)
+                || request.resource.data.cafeEquipped == null
+                || (request.resource.data.cafeEquipped is map
+                    && request.resource.data.cafeEquipped.size() <= 5))
+          && (!('cafeAlbum' in request.resource.data)
+                || request.resource.data.cafeAlbum == null
+                || (request.resource.data.cafeAlbum is map
+                    && request.resource.data.cafeAlbum.size() <= 30))
+          && (!('cafeDaily' in request.resource.data)
+                || request.resource.data.cafeDaily == null
+                || (request.resource.data.cafeDaily is map
+                    && request.resource.data.cafeDaily.size() <= 10));
+      }
+
       allow get: if signedIn() && (request.auth.uid == uid || isAdmin());
       allow list: if isAdmin();
 
       allow create: if signedIn() && request.auth.uid == uid
         && profileSizesOk()
+        && cafeFieldsOk()
         && request.resource.data.keys().hasOnly(userFields())
         && request.resource.data.keys().hasAll(['uid', 'email', 'role', 'tier', 'onboardingComplete', 'createdAt'])
         && request.resource.data.uid == uid
@@ -62,6 +89,7 @@ service cloud.firestore {
         && (
           (request.auth.uid == uid
             && profileSizesOk()
+            && cafeFieldsOk()
             && unchanged('uid') && unchanged('email') && unchanged('createdAt')
             && unchanged('role') && unchanged('tier') && unchanged('tierNote') && unchanged('groupTags')
             && unchanged('allowedLevels'))

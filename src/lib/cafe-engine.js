@@ -1,13 +1,7 @@
 import { shuffleArray } from './vocab-data.js';
+import { REGULAR_CUSTOMERS, calculateOrderCoins, pickVipForCombo } from './cafe-meta.js';
 
-export const CUSTOMER_TYPES = [
-  { emoji: '🐱', name: 'น้องแมว ส้มจี๊ด', greeting: 'ขอสั่งเมนูนี้หน่อยเมี๊ยว~' },
-  { emoji: '🐻', name: 'คุณหมี โบโบ้', greeting: 'สวัสดีครับ ขอจานนี้ด่วนเลยนะ!' },
-  { emoji: '🐰', name: 'น้องกระต่าย ปุ๊กปิ๊ก', greeting: 'หิวจังเลย ขอเสิร์ฟไวนะคะ~' },
-  { emoji: '🦉', name: 'คุณนกฮูก ดร.ฮูก', greeting: 'ทดสอบความจำหน่อย เมนูนี้คืออะไร?' },
-  { emoji: '🐶', name: 'น้องหมา ช็อกโก้', greeting: 'โฮ่ง! อยากกินเมนูนี้มากๆ เลย' },
-  { emoji: '🐼', name: 'น้องแพนด้า เปาเปา', greeting: 'กำลังง่วงเลย ขอเติมพลังหน่อยนะ' },
-];
+export const CUSTOMER_TYPES = REGULAR_CUSTOMERS;
 
 export function createCafeSession({
   words = [],
@@ -15,6 +9,7 @@ export function createCafeSession({
   timeLimitSeconds = 8,
   mode = 'standard', // 'standard' | 'endless'
   wordPool = [],
+  random = Math.random,
 } = {}) {
   if (!Array.isArray(words) || words.length === 0) {
     throw new Error('ต้องระบุรายการคำศัพท์อย่างน้อย 1 คำ');
@@ -31,9 +26,13 @@ export function createCafeSession({
     maxLives,
     timeLimitSeconds,
     score: 0,
+    coinsEarned: 0,
     streak: 0,
     maxStreak: 0,
     history: [],
+    servedCustomers: {},
+    currentCustomer: null,
+    random,
     state: 'playing', // 'playing' | 'won' | 'lost'
   };
 }
@@ -63,17 +62,21 @@ export function getCurrentOrder(session) {
   const cleanCorrect = sanitizeChoiceText(currentWord.thai);
   const cleanAlts = (currentWord.alternatives || []).slice(0, 3).map(sanitizeChoiceText);
   const choices = shuffleArray([cleanCorrect, ...cleanAlts]);
-  const customer = CUSTOMER_TYPES[session.currentIndex % CUSTOMER_TYPES.length];
+  const vip = pickVipForCombo(session.streak, session.random);
+  const customer = vip ?? CUSTOMER_TYPES[session.currentIndex % CUSTOMER_TYPES.length];
+  session.currentCustomer = customer;
 
   return {
     word: currentWord,
     choices,
     customer,
+    isVip: Boolean(customer.isVip),
     orderNumber: session.currentIndex + 1,
     totalOrders: session.mode === 'endless' ? '∞' : session.words.length,
     lives: session.lives,
     maxLives: session.maxLives,
     score: session.score,
+    coinsEarned: session.coinsEarned,
     streak: session.streak,
     isRushHour: session.streak >= 10,
     mode: session.mode,
@@ -87,10 +90,13 @@ export function submitAnswer(session, selectedAnswer) {
   }
 
   const currentWord = session.words[session.currentIndex];
+  const customer = session.currentCustomer ?? CUSTOMER_TYPES[session.currentIndex % CUSTOMER_TYPES.length];
+  const isVip = Boolean(customer?.isVip);
   const expectedAnswer = sanitizeChoiceText(currentWord.thai);
   const isCorrect = selectedAnswer === expectedAnswer || selectedAnswer === currentWord.thai;
 
   let pointsEarned = 0;
+  let coinsGained = 0;
   if (isCorrect) {
     session.streak += 1;
     session.maxStreak = Math.max(session.maxStreak, session.streak);
@@ -99,6 +105,11 @@ export function submitAnswer(session, selectedAnswer) {
     const multiplier = isRushHour ? 2 : 1;
     pointsEarned = (100 + (session.streak - 1) * 25) * multiplier;
     session.score += pointsEarned;
+    coinsGained = calculateOrderCoins({ isCorrect: true, isRushHour, isVip });
+    session.coinsEarned += coinsGained;
+    if (customer?.id) {
+      session.servedCustomers[customer.id] = (session.servedCustomers[customer.id] || 0) + 1;
+    }
   } else {
     session.streak = 0;
     session.lives -= 1;
@@ -110,6 +121,9 @@ export function submitAnswer(session, selectedAnswer) {
     correct: isCorrect,
     timedOut: false,
     pointsEarned,
+    coinsGained,
+    customerId: customer?.id ?? null,
+    isVip,
   });
 
   // เช็คสถานะเกม
@@ -117,6 +131,7 @@ export function submitAnswer(session, selectedAnswer) {
     session.state = 'lost';
   } else {
     session.currentIndex += 1;
+    session.currentCustomer = null;
     if (session.mode !== 'endless' && session.currentIndex >= session.words.length) {
       session.state = 'won';
     }
@@ -126,10 +141,14 @@ export function submitAnswer(session, selectedAnswer) {
     ok: true,
     correct: isCorrect,
     pointsEarned,
+    coinsGained,
+    isVip,
+    customer,
     lives: session.lives,
     streak: session.streak,
     isRushHour: session.streak >= 10,
     score: session.score,
+    coinsEarned: session.coinsEarned,
     state: session.state,
     correctAnswer: currentWord.thai,
   };
@@ -198,6 +217,8 @@ export function getCafeSummary(session) {
   return {
     mode: session.mode,
     score: session.score,
+    coinsEarned: session.coinsEarned,
+    servedCustomers: { ...session.servedCustomers },
     lives: session.lives,
     maxLives: session.maxLives,
     totalOrders: session.mode === 'endless' ? total : session.words.length,

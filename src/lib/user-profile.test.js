@@ -9,6 +9,7 @@ import {
   AVATAR_LIST,
   DEFAULT_AVATAR,
   getAvatarSrc,
+  isAvatarUnlocked,
   validateProfileData,
 } from './user-profile.js';
 
@@ -113,9 +114,12 @@ describe('isLevelAllowed and progression helpers', () => {
 });
 
 describe('avatar helpers', () => {
-  it('defines 12 distinct themed rabbit avatars', () => {
-    expect(AVATAR_LIST).toHaveLength(12);
+  it('defines 16 distinct themed rabbit avatars (12 base + 4 Cafe unlockables)', () => {
+    expect(AVATAR_LIST).toHaveLength(16);
     expect(DEFAULT_AVATAR).toBe('avatar-1');
+    expect(isAvatarUnlocked('avatar-1', [])).toBe(true);
+    expect(isAvatarUnlocked('avatar-13', [])).toBe(false);
+    expect(isAvatarUnlocked('avatar-13', ['avatar:avatar-13'])).toBe(true);
   });
 
   it('resolves correct avatar image path and falls back to default on invalid id', () => {

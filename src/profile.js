@@ -5,8 +5,10 @@ import {
   AVATAR_LIST,
   DEFAULT_AVATAR,
   getAvatarSrc,
+  isAvatarUnlocked,
   validateProfileData,
 } from './lib/user-profile.js';
+import { getFrameKey, getTitleLabel } from './lib/cafe-meta.js';
 import { calculateStudentOverview } from './lib/student-analytics.js';
 import { evaluateBadges } from './lib/badges.js';
 import { readCache, writeCache, isSameData } from './lib/local-cache.js';
@@ -29,6 +31,7 @@ attachUiSounds();
 
 let currentUid = null;
 let selectedAvatarId = DEFAULT_AVATAR;
+let currentCafeOwned = [];
 
 // Elements
 const heroAvatarImg = document.getElementById('hero-avatar-img');
@@ -96,6 +99,7 @@ function renderAvatarPickerModal(activeId) {
   avatarPickerModal.replaceChildren();
 
   for (const av of AVATAR_LIST) {
+    const unlocked = isAvatarUnlocked(av.id, currentCafeOwned);
     const isSelected = av.id === activeId;
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -103,19 +107,38 @@ function renderAvatarPickerModal(activeId) {
     btn.setAttribute('role', 'radio');
     btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
     btn.setAttribute('data-id', av.id);
-    btn.title = `${av.title} (${av.en})`;
+    btn.disabled = !unlocked;
+    btn.style.opacity = unlocked ? '' : '0.55';
+    btn.title = unlocked
+      ? `${av.title} (${av.en})`
+      : `${av.title} — ปลดล็อกที่ร้าน Animal Cafe (${av.unlockCost} 🪙)`;
 
-    btn.innerHTML = `
-      <img class="avatar-thumb" src="${base}avatars/${av.id}.webp" alt="${av.title}" width="56" height="56" onerror="this.onerror=null; this.src='${base}avatars/${av.id}.png'" loading="lazy" />
-      <span class="avatar-name">${av.title}</span>
-    `;
+    const img = document.createElement('img');
+    img.className = 'avatar-thumb';
+    img.src = `${base}avatars/${av.id}.webp`;
+    img.alt = av.title;
+    img.width = 56;
+    img.height = 56;
+    img.loading = 'lazy';
+    img.onerror = () => {
+      img.onerror = null;
+      img.src = `${base}avatars/${av.id}.png`;
+    };
 
-    btn.addEventListener('click', () => {
-      modalSelectedAvatarId = av.id;
-      avatarPickerModal.querySelectorAll('.avatar-option-btn').forEach((b) => {
-        b.setAttribute('aria-checked', b.getAttribute('data-id') === av.id ? 'true' : 'false');
+    const nameSpan = document.createElement('span');
+    nameSpan.className = 'avatar-name';
+    nameSpan.textContent = unlocked ? av.title : `🔒 ${av.title} (${av.unlockCost} 🪙)`;
+
+    btn.append(img, nameSpan);
+
+    if (unlocked) {
+      btn.addEventListener('click', () => {
+        modalSelectedAvatarId = av.id;
+        avatarPickerModal.querySelectorAll('.avatar-option-btn').forEach((b) => {
+          b.setAttribute('aria-checked', b.getAttribute('data-id') === av.id ? 'true' : 'false');
+        });
       });
-    });
+    }
 
     avatarPickerModal.appendChild(btn);
   }
@@ -306,6 +329,27 @@ let shownStats = null;
 
 function renderIdentity(user, userDoc) {
   currentUid = user.uid;
+  currentCafeOwned = Array.isArray(userDoc?.cafeOwned) ? userDoc.cafeOwned : [];
+
+  if (openAvatarPickerBtn) {
+    openAvatarPickerBtn.className = `profile-avatar-trigger avatar-frame-wrap avatar-frame-${getFrameKey(userDoc?.cafeEquipped)}`;
+  }
+
+  const heroTitleBadge = document.getElementById('hero-title-badge');
+  if (heroTitleBadge) {
+    const titleLabel = getTitleLabel(userDoc?.cafeEquipped?.title);
+    if (titleLabel) {
+      heroTitleBadge.textContent = titleLabel;
+      heroTitleBadge.hidden = false;
+    } else {
+      heroTitleBadge.hidden = true;
+    }
+  }
+
+  const heroCoins = document.getElementById('hero-coins');
+  if (heroCoins) {
+    heroCoins.textContent = (Number(userDoc?.cafeCoins) || 0).toLocaleString();
+  }
 
   // Load Favorite Vocabulary
   profileFavoriteIds = getFavoriteIds(userDoc, currentUid);

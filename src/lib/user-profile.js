@@ -13,7 +13,18 @@ export const AVATAR_LIST = [
   { id: 'avatar-10', title: 'เกมเมอร์ไซเบอร์', en: 'Cyber Gamer', icon: '🎧' },
   { id: 'avatar-11', title: 'น้องหยกพลังใจ', en: 'Champion Power', icon: '💪' },
   { id: 'avatar-12', title: 'น้องหยกส่งรัก', en: 'Heart Love', icon: '💖' },
+  { id: 'avatar-13', title: 'เชฟเบเกอรี่', en: 'Pastry Chef', icon: '🥐', shopItemId: 'avatar:avatar-13', unlockCost: 80 },
+  { id: 'avatar-14', title: 'เมดคาเฟ่หวานใส', en: 'Cafe Maid', icon: '🍓', shopItemId: 'avatar:avatar-14', unlockCost: 90 },
+  { id: 'avatar-15', title: 'ปรมาจารย์ชาเขียว', en: 'Matcha Master', icon: '🍵', shopItemId: 'avatar:avatar-15', unlockCost: 100 },
+  { id: 'avatar-16', title: 'ต่ายชุดนอนใต้แสงดาว', en: 'Starry Pajama', icon: '🌙', shopItemId: 'avatar:avatar-16', unlockCost: 120 },
 ];
+
+export function isAvatarUnlocked(avatarId, cafeOwned = []) {
+  const av = AVATAR_LIST.find((a) => a.id === avatarId);
+  if (!av) return false;
+  if (!av.shopItemId) return true;
+  return Array.isArray(cafeOwned) && cafeOwned.includes(av.shopItemId);
+}
 
 export function getAvatarSrc(avatarId, base = '', ext = 'png') {
   const valid = AVATAR_LIST.some((a) => a.id === avatarId);

@@ -198,4 +198,54 @@ describe('size and value limits', () => {
       await assertSucceeds(ref.set({ ...clear, bestStars: 3 }));
     });
   });
+
+  it('lets a student update valid Animal Cafe progression fields', async () => {
+    await withTestEnv(async (env) => {
+      await seed(env, { 'users/student1': studentDoc() });
+      const ref = authedDb(env, 'student1').collection('users').doc('student1');
+      await assertSucceeds(
+        ref.update({
+          cafeCoins: 250,
+          cafeOwned: ['table_wood', 'cat_latte', 'plant_monstera'],
+          cafeEquipped: { theme: 'cozy', counter: 'wood', pet: 'cat_latte' },
+          cafeAlbum: { cat_latte: { visits: 3, lastSeen: '2026-12-20' } },
+          cafeDaily: { date: '2026-12-20', served: 5, claimed: true },
+        }),
+      );
+      await assertSucceeds(ref.update({ cafeCoins: 0 }));
+      await assertSucceeds(ref.update({ cafeCoins: 1000000 }));
+      await assertSucceeds(ref.update({ cafeCoins: null, cafeOwned: null, cafeEquipped: null, cafeAlbum: null, cafeDaily: null }));
+    });
+  });
+
+  it('rejects invalid or oversized Animal Cafe fields', async () => {
+    await withTestEnv(async (env) => {
+      await seed(env, { 'users/student1': studentDoc() });
+      const ref = authedDb(env, 'student1').collection('users').doc('student1');
+      // Negative, oversized, and non-integer cafeCoins
+      await assertFails(ref.update({ cafeCoins: -1 }));
+      await assertFails(ref.update({ cafeCoins: 1000001 }));
+      await assertFails(ref.update({ cafeCoins: 12.5 }));
+      await assertFails(ref.update({ cafeCoins: '100' }));
+      // Oversized cafeOwned (> 100)
+      await assertFails(ref.update({ cafeOwned: Array.from({ length: 101 }, (_, i) => `item_${i}`) }));
+      // Oversized maps
+      await assertFails(ref.update({ cafeEquipped: { a: 1, b: 2, c: 3, d: 4, e: 5, f: 6 } }));
+      await assertFails(
+        ref.update({
+          cafeAlbum: Object.fromEntries(Array.from({ length: 31 }, (_, i) => [`pet_${i}`, true])),
+        }),
+      );
+      await assertFails(
+        ref.update({
+          cafeDaily: Object.fromEntries(Array.from({ length: 11 }, (_, i) => [`k_${i}`, i])),
+        }),
+      );
+      // Create-time validation bypass check
+      const db2 = authedDb(env, 'student2');
+      await assertFails(
+        db2.collection('users').doc('student2').set(studentDoc({ uid: 'student2', onboardingComplete: false, cafeCoins: -5 })),
+      );
+    });
+  });
 });

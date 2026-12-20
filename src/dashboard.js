@@ -3,6 +3,7 @@ import { collection, getDocs, query, where } from 'firebase/firestore';
 import { requireLogin, isAdmin } from './lib/auth-guard.js';
 import { auth, db } from './lib/firebase.js';
 import { getAvatarSrc } from './lib/user-profile.js';
+import { getFrameKey, getTitleLabel } from './lib/cafe-meta.js';
 import { attachUiSounds } from './lib/ui-sound.js';
 import { calculateStudentOverview } from './lib/student-analytics.js';
 import { readCache, writeCache, isSameData, clearAll } from './lib/local-cache.js';
@@ -41,6 +42,27 @@ function renderProfile(user, userDoc) {
     };
     if (mascotEl.getAttribute('src') !== avatarSrc) mascotEl.src = avatarSrc;
     mascotEl.alt = 'น้องหยกอวตาร';
+  }
+
+  const mascotFrame = document.getElementById('dashboard-mascot-frame');
+  if (mascotFrame) {
+    mascotFrame.className = `avatar-frame-wrap avatar-frame-${getFrameKey(userDoc?.cafeEquipped)}`;
+  }
+
+  const titleChip = document.getElementById('dashboard-title-chip');
+  if (titleChip) {
+    const titleLabel = getTitleLabel(userDoc?.cafeEquipped?.title);
+    if (titleLabel) {
+      titleChip.textContent = titleLabel;
+      titleChip.hidden = false;
+    } else {
+      titleChip.hidden = true;
+    }
+  }
+
+  const statCoins = document.getElementById('stat-coins');
+  if (statCoins) {
+    statCoins.textContent = (Number(userDoc?.cafeCoins) || 0).toLocaleString();
   }
 
   const greetingTarget = callName ? callName : `คุณ ${displayName}`;

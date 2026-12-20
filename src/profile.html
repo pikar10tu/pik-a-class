@@ -32,7 +32,7 @@
     <!-- 1. Hero Summary -->
     <section class="profile-hero">
       <div class="profile-hero-avatar-wrap">
-        <button type="button" id="open-avatar-picker-btn" class="profile-avatar-trigger" aria-label="เปลี่ยนรูปอวตาร" title="คลิกเพื่อเปลี่ยนรูปอวตาร">
+        <button type="button" id="open-avatar-picker-btn" class="profile-avatar-trigger avatar-frame-wrap avatar-frame-none" aria-label="เปลี่ยนรูปอวตาร" title="คลิกเพื่อเปลี่ยนรูปอวตาร">
           <img id="hero-avatar-img" class="profile-hero-avatar-img" src="./avatars/avatar-1.webp" alt="อวตารน้องหยก" width="84" height="84" onerror="this.onerror=null; this.src='./avatars/avatar-1.png';" />
           <span class="avatar-edit-badge" aria-hidden="true">✏️</span>
         </button>
@@ -40,7 +40,11 @@
       <div class="profile-hero-info">
         <div class="profile-hero-name-row">
           <h1 id="hero-display-name" class="profile-hero-name"><span class="skeleton skeleton-text" style="width: 160px;" aria-hidden="true"></span></h1>
-          <button type="button" id="btn-change-avatar-text" class="btn-change-avatar-text" type="button">เปลี่ยนอวตาร 🎨</button>
+          <button type="button" id="btn-change-avatar-text" class="btn-change-avatar-text">เปลี่ยนอวตาร 🎨</button>
+        </div>
+        <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px;">
+          <span id="hero-title-badge" class="cafe-title-chip" hidden></span>
+          <span id="hero-coins-pill" class="coin-pill" style="padding: 2px 10px; font-size: 0.75rem;">🪙 <strong id="hero-coins">0</strong> เหรียญ</span>
         </div>
         <p id="hero-email" class="profile-hero-sub">-</p>
         <span id="hero-tier-badge" class="profile-tier-badge">🌱 Free Tier</span>
