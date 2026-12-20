@@ -68,6 +68,8 @@ export const usersSchema = {
       { required: false },
     ),
     cafeAlbum: obj({}, { required: false, allowExtra: true }),
+    cafeCampaign: obj({}, { required: false, allowExtra: true }),
+    cafeUpgrades: obj({}, { required: false, allowExtra: true }),
     cafeDaily: obj(
       {
         date: str({ required: false }),

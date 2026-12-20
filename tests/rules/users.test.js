@@ -210,11 +210,23 @@ describe('size and value limits', () => {
           cafeEquipped: { theme: 'cozy', counter: 'wood', pet: 'cat_latte' },
           cafeAlbum: { cat_latte: { visits: 3, lastSeen: '2026-12-20' } },
           cafeDaily: { date: '2026-12-20', served: 5, claimed: true },
+          cafeCampaign: { d1: 3, d2: 2 },
+          cafeUpgrades: { coffee: 2, chair: 1, bell: 0 },
         }),
       );
       await assertSucceeds(ref.update({ cafeCoins: 0 }));
       await assertSucceeds(ref.update({ cafeCoins: 1000000 }));
-      await assertSucceeds(ref.update({ cafeCoins: null, cafeOwned: null, cafeEquipped: null, cafeAlbum: null, cafeDaily: null }));
+      await assertSucceeds(
+        ref.update({
+          cafeCoins: null,
+          cafeOwned: null,
+          cafeEquipped: null,
+          cafeAlbum: null,
+          cafeDaily: null,
+          cafeCampaign: null,
+          cafeUpgrades: null,
+        }),
+      );
     });
   });
 
@@ -241,6 +253,18 @@ describe('size and value limits', () => {
           cafeDaily: Object.fromEntries(Array.from({ length: 11 }, (_, i) => [`k_${i}`, i])),
         }),
       );
+      await assertFails(
+        ref.update({
+          cafeCampaign: Object.fromEntries(Array.from({ length: 25 }, (_, i) => [`d${i + 1}`, 3])),
+        }),
+      );
+      await assertFails(ref.update({ cafeCampaign: 'not-a-map' }));
+      await assertFails(
+        ref.update({
+          cafeUpgrades: Object.fromEntries(Array.from({ length: 11 }, (_, i) => [`u_${i}`, 1])),
+        }),
+      );
+      await assertFails(ref.update({ cafeUpgrades: ['coffee'] }));
       // Create-time validation bypass check
       const db2 = authedDb(env, 'student2');
       await assertFails(
