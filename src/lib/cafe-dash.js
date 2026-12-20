@@ -1,4 +1,4 @@
-// Animal Cafe Dash v2 — GameHouse-style 1->2->3 Table Diner Dash Engine + 12-Day Story Campaign
+// Animal Cafe Dash v3 — 4 CEFR Seasons (A1 -> A2 -> B1 -> B2) x 20 Days = 80 GameHouse Stages
 // Pure logic (no DOM / Firebase deps) — 100% unit-testable
 
 import { shuffleArray } from './vocab-data.js';
@@ -9,38 +9,66 @@ export const MENU_ICONS = ['☕', '🥐', '🧁', '🍓', '🍵', '🍰', '🧋'
 export const SPEEDY_CLEAN_MS = 2500;
 export const SPEEDY_CLEAN_BONUS = 1;
 export const NEW_STAR_BONUS_COINS = 15;
+export const DAYS_PER_SEASON = 20;
+export const MAX_STARS_PER_SEASON = DAYS_PER_SEASON * 3; // 60 stars per season, 240 total!
 
-export const DIFFICULTIES = {
-  easy: {
-    id: 'easy',
-    label: '🌱 ง่าย',
-    desc: 'ลูกค้ารอนานขึ้น (+6 วิ) เดินเข้าช้า เหมาะสำหรับเริ่มต้น',
-    patienceBonusSec: 6,
-    spawnIntervalMultiplier: 1.4,
-    wrongPenaltyRatio: 0.15,
-    tipMultiplier: 1.0,
-    goalMultiplier: 0.75,
-  },
-  medium: {
-    id: 'medium',
-    label: '⚡ กลาง',
-    desc: 'จังหวะ Diner Dash มาตรฐาน กำลังสนุกตื่นเต้น',
-    patienceBonusSec: 0,
-    spawnIntervalMultiplier: 1.0,
-    wrongPenaltyRatio: 0.25,
+export const CAFE_SEASONS = [
+  {
+    id: 'A1',
+    order: 1,
+    icon: '🌱',
+    title: 'รอบที่ 1: คาเฟ่เริ่มต้น',
+    badge: 'คำศัพท์ A1',
+    desc: 'เปิดร้านรับลูกค้าชุดแรกด้วยคำศัพท์พื้นฐาน A1 (20 ด่าน)',
     tipMultiplier: 1.0,
     goalMultiplier: 1.0,
+    patienceOffsetSec: 0,
+    themeClass: 'season-a1',
   },
-  hard: {
-    id: 'hard',
-    label: '🔥 ยาก',
-    desc: 'ลูกค้าใจร้อนและเข้ารัว แต่รับโบนัสทิป ×1.5!',
-    patienceBonusSec: -2.5,
-    spawnIntervalMultiplier: 0.8,
-    wrongPenaltyRatio: 0.3,
-    tipMultiplier: 1.5,
-    goalMultiplier: 1.25,
+  {
+    id: 'A2',
+    order: 2,
+    icon: '☕',
+    title: 'รอบที่ 2: คาเฟ่ยอดนิยม',
+    badge: 'คำศัพท์ A2',
+    desc: 'ผ่าน Day 20 ของ A1 เพื่อปลดล็อกคลังศัพท์ A2 และทิป ×1.2!',
+    tipMultiplier: 1.2,
+    goalMultiplier: 1.15,
+    patienceOffsetSec: -0.5,
+    themeClass: 'season-a2',
   },
+  {
+    id: 'B1',
+    order: 3,
+    icon: '🌸',
+    title: 'รอบที่ 3: คาเฟ่มาสเตอร์',
+    badge: 'คำศัพท์ B1',
+    desc: 'ผ่าน Day 20 ของ A2 เพื่อปลดล็อกคลังศัพท์ B1 และทิป ×1.4!',
+    tipMultiplier: 1.4,
+    goalMultiplier: 1.3,
+    patienceOffsetSec: -1.0,
+    themeClass: 'season-b1',
+  },
+  {
+    id: 'B2',
+    order: 4,
+    icon: '👑',
+    title: 'รอบที่ 4: ตำนานจักรพรรดิ',
+    badge: 'คำศัพท์ B2',
+    desc: 'ผ่าน Day 20 ของ B1 เพื่อปลดล็อกคลังศัพท์ B2 และทิป ×1.6!',
+    tipMultiplier: 1.6,
+    goalMultiplier: 1.45,
+    patienceOffsetSec: -1.5,
+    themeClass: 'season-b2',
+  },
+];
+
+export const SEASON_IDS = CAFE_SEASONS.map((s) => s.id);
+
+export const DIFFICULTIES = {
+  easy: { id: 'easy', label: '🌱 ง่าย', patienceBonusSec: 6, spawnIntervalMultiplier: 1.4, wrongPenaltyRatio: 0.15, tipMultiplier: 1.0, goalMultiplier: 0.75 },
+  medium: { id: 'medium', label: '⚡ มาตรฐาน', patienceBonusSec: 0, spawnIntervalMultiplier: 1.0, wrongPenaltyRatio: 0.22, tipMultiplier: 1.0, goalMultiplier: 1.0 },
+  hard: { id: 'hard', label: '🔥 ยาก', patienceBonusSec: -2.5, spawnIntervalMultiplier: 0.8, wrongPenaltyRatio: 0.3, tipMultiplier: 1.5, goalMultiplier: 1.25 },
 };
 
 export const CAFE_UPGRADES = [
@@ -71,181 +99,45 @@ export const CAFE_UPGRADES = [
 ];
 
 export const CAMPAIGN_CHAPTERS = [
-  { id: 1, title: 'บทที่ 1: คาเฟ่เปิดใหม่ในสวน', icon: '🌱', days: [1, 2, 3, 4] },
-  { id: 2, title: 'บทที่ 2: คาเฟ่ยอดฮิตประจำเมือง', icon: '☕', days: [5, 6, 7, 8] },
-  { id: 3, title: 'บทที่ 3: ตำนานบาริสต้าแห่งอาณาจักรสัตว์', icon: '👑', days: [9, 10, 11, 12] },
+  { id: 1, title: 'บทที่ 1: คาเฟ่เปิดใหม่ในสวน', icon: '🌱', color: 'emerald', days: [1, 2, 3, 4, 5] },
+  { id: 2, title: 'บทที่ 2: คาเฟ่ยอดฮิตประจำเมือง', icon: '☕', color: 'amber', days: [6, 7, 8, 9, 10] },
+  { id: 3, title: 'บทที่ 3: เทศกาลขนมหวาน & VIP', icon: '🌸', color: 'pink', days: [11, 12, 13, 14, 15] },
+  { id: 4, title: 'บทที่ 4: ตำนานอาณาจักรสัตว์', icon: '👑', color: 'violet', days: [16, 17, 18, 19, 20] },
 ];
 
 export const CAMPAIGN_DAYS = [
-  {
-    day: 1,
-    id: 'd1',
-    chapter: 1,
-    title: 'วันแรกเปิดร้าน!',
-    storySpeaker: '🐰 น้องหยก',
-    storyText: 'เย้! Animal Cafe เปิดวันแรกแล้ว เริ่มจาก 1 โต๊ะก่อนนะ อ่านศัพท์ เสิร์ฟจาน แล้วแตะเก็บทิปบนโต๊ะได้เลย!',
-    tables: 1,
-    durationSec: 50,
-    basePatienceSec: 18.0,
-    spawnIntervalSec: 2.0,
-    vipChance: 0.08,
-    goals: [25, 45, 65],
-  },
-  {
-    day: 2,
-    id: 'd2',
-    chapter: 1,
-    title: 'กลิ่นกาแฟเรียกเพื่อน',
-    storySpeaker: '🐱 น้องแมว ส้มจี๊ด',
-    storyText: 'เมี๊ยว~ กลิ่นกาแฟหอมมาก! วันนี้เริ่มมีแขก VIP แวะมาด้วยนะ รีบแตะเก็บทิปไวๆ จะได้โบนัสเพิ่มด้วย!',
-    tables: 1,
-    durationSec: 55,
-    basePatienceSec: 16.0,
-    spawnIntervalSec: 1.8,
-    vipChance: 0.15,
-    goals: [35, 55, 80],
-  },
-  {
-    day: 3,
-    id: 'd3',
-    chapter: 1,
-    title: 'ขยายร้าน 2 โต๊ะแล้ว!',
-    storySpeaker: '🐻 คุณหมี โบโบ้',
-    storyText: 'ว้าว ร้านมี 2 โต๊ะแล้วครับ! แตะสลับโต๊ะที่หลอดใกล้ส้มก่อนได้เลย ไม่ต้องรีบ ค่อยๆ อ่านนะ!',
-    tables: 2,
-    durationSec: 60,
-    basePatienceSec: 16.0,
-    spawnIntervalSec: 5.0,
-    vipChance: 0.15,
-    goals: [45, 70, 95],
-  },
-  {
-    day: 4,
-    id: 'd4',
-    chapter: 1,
-    title: 'นัดชิมของคุณชายจิ้งจอก',
-    storySpeaker: '🦊 คุณชายจิ้งจอก อาร์เธอร์',
-    storyText: 'วันนี้ผมจะแวะมาชิมด้วยตัวเอง ถ้าเสิร์ฟถูกใจ รับทิปพิเศษ ×3 ไปเลยครับ!',
-    tables: 2,
-    durationSec: 65,
-    basePatienceSec: 14.5,
-    spawnIntervalSec: 4.2,
-    vipChance: 0.25,
-    goals: [55, 85, 115],
-  },
-  {
-    day: 5,
-    id: 'd5',
-    chapter: 2,
-    title: 'เช้าวันจันทร์สุดคึกคัก',
-    storySpeaker: '🐰 น้องหยก',
-    storyText: 'ลูกค้าติดใจร้านเรามาก! ลองเอาเหรียญไปอัปเกรดเครื่องชงกาแฟหรือเก้าอี้นุ่มๆ ในร้านค้าดูนะ!',
-    tables: 2,
-    durationSec: 65,
-    basePatienceSec: 14.0,
-    spawnIntervalSec: 3.8,
-    vipChance: 0.2,
-    goals: [65, 100, 135],
-  },
-  {
-    day: 6,
-    id: 'd6',
-    chapter: 2,
-    title: 'บ่ายวันหยุดสายคอมโบ',
-    storySpeaker: '🐶 น้องหมา ช็อกโก้',
-    storyText: 'โฮ่งๆ! เสิร์ฟถูกต่อเนื่อง 3x / 6x / 9x จะได้โบนัสเหรียญทิปเพิ่มทุกจานเลยนะ!',
-    tables: 2,
-    durationSec: 70,
-    basePatienceSec: 13.0,
-    spawnIntervalSec: 3.4,
-    vipChance: 0.22,
-    goals: [75, 115, 155],
-  },
-  {
-    day: 7,
-    id: 'd7',
-    chapter: 2,
-    title: 'ขยายร้าน 3 โต๊ะเต็มรูปแบบ!',
-    storySpeaker: '🦉 ดร.ฮูก',
-    storyText: 'ยินดีด้วย! ร้านเราเปิดครบ 3 โต๊ะแล้ว อย่าลืมสังเกตสีหน้าลูกค้า (😊→😓→💢) เพื่อเลือกเสิร์ฟโต๊ะด่วนก่อน!',
-    tables: 3,
-    durationSec: 75,
-    basePatienceSec: 14.0,
-    spawnIntervalSec: 4.0,
-    vipChance: 0.25,
-    goals: [85, 130, 175],
-  },
-  {
-    day: 8,
-    id: 'd8',
-    chapter: 2,
-    title: 'ค่ำคืนแห่งยูนิคอร์น',
-    storySpeaker: '🦄 ยูนิคอร์น ลูน่า',
-    storyText: 'วิ้งๆ~ คืนนี้ลูน่าชวนเพื่อน VIP มาเที่ยวร้านด้วยนะ 15 วินาทีสุดท้ายคือ Rush Hour ทิปคูณสอง!',
-    tables: 3,
-    durationSec: 75,
-    basePatienceSec: 13.0,
-    spawnIntervalSec: 3.5,
-    vipChance: 0.3,
-    goals: [100, 150, 200],
-  },
-  {
-    day: 9,
-    id: 'd9',
-    chapter: 3,
-    title: 'เทศกาลขนมหวาน',
-    storySpeaker: '🐼 น้องแพนด้า เปาเปา',
-    storyText: 'เทศกาลขนมหวานเริ่มแล้ว~ ลูกค้าจากทั่วเมืองมาต่อคิวหน้าร้านเต็มเลย!',
-    tables: 3,
-    durationSec: 80,
-    basePatienceSec: 12.5,
-    spawnIntervalSec: 3.2,
-    vipChance: 0.3,
-    goals: [115, 170, 225],
-  },
-  {
-    day: 10,
-    id: 'd10',
-    chapter: 3,
-    title: 'มังกรน้อยบุกคาเฟ่!',
-    storySpeaker: '🐉 มังกรน้อย พัพฟ์',
-    storyText: 'ฟู่~ ได้ยินว่าร้านนี้เก่งภาษาอังกฤษที่สุดในอาณาจักร ขอทดสอบหน่อยนะ!',
-    tables: 3,
-    durationSec: 80,
-    basePatienceSec: 12.0,
-    spawnIntervalSec: 2.9,
-    vipChance: 0.34,
-    goals: [130, 190, 255],
-  },
-  {
-    day: 11,
-    id: 'd11',
-    chapter: 3,
-    title: 'พายุหิมะกับกัปตันเพนกวิน',
-    storySpeaker: '🐧 กัปตันเพนกวิน โมจิ',
-    storyText: 'หนาวแบบนี้ทุกคนอยากดื่มโกโก้ร้อนๆ เสิร์ฟให้ไวอย่าให้ลูกค้าหนีนะบาริสต้า!',
-    tables: 3,
-    durationSec: 85,
-    basePatienceSec: 11.5,
-    spawnIntervalSec: 2.7,
-    vipChance: 0.36,
-    goals: [145, 210, 285],
-  },
-  {
-    day: 12,
-    id: 'd12',
-    chapter: 3,
-    title: 'งานเลี้ยงจักรพรรดิสัตว์! 👑',
-    storySpeaker: '🐰 น้องหยก',
-    storyText: 'ด่านสุดท้ายแล้ว! ลูกค้า VIP ทุกตัวมารวมกันวันนี้ มาคว้า 3 ดาวเป็นตำนาน Animal Cafe กันเถอะ!',
-    tables: 3,
-    durationSec: 90,
-    basePatienceSec: 11.0,
-    spawnIntervalSec: 2.5,
-    vipChance: 0.42,
-    goals: [160, 235, 320],
-  },
+  // บทที่ 1: คาเฟ่เปิดใหม่ในสวน (Day 1-5)
+  { day: 1, id: 'd1', chapter: 1, title: 'วันแรกเปิดร้าน!', storySpeaker: '🐰 น้องหยก', storyText: 'เย้! Animal Cafe เปิดวันแรกแล้ว เริ่มจาก 1 โต๊ะสบายๆ อ่านศัพท์แล้วเสิร์ฟจานอร่อยให้เพื่อนสัตว์กันเถอะ!', tables: 1, durationSec: 50, basePatienceSec: 18.0, spawnIntervalSec: 2.0, vipChance: 0.08, goals: [25, 45, 65] },
+  { day: 2, id: 'd2', chapter: 1, title: 'กลิ่นกาแฟเรียกเพื่อน', storySpeaker: '🐱 น้องแมว ส้มจี๊ด', storyText: 'เมี๊ยว~ กลิ่นกาแฟหอมมาก! วันนี้เริ่มมีแขก VIP แวะมาแจกทิป ×3 ด้วยนะ!', tables: 1, durationSec: 55, basePatienceSec: 17.0, spawnIntervalSec: 1.8, vipChance: 0.14, goals: [35, 55, 80] },
+  { day: 3, id: 'd3', chapter: 1, title: 'ขยายร้าน 2 โต๊ะ!', storySpeaker: '🐻 คุณหมี โบโบ้', storyText: 'ว้าว ร้านมี 2 โต๊ะแล้วครับ! แตะสลับโต๊ะที่หลอดใกล้ส้มก่อนได้เลย ค่อยๆ อ่านนะ!', tables: 2, durationSec: 60, basePatienceSec: 16.5, spawnIntervalSec: 5.0, vipChance: 0.15, goals: [45, 70, 95] },
+  { day: 4, id: 'd4', chapter: 1, title: 'เมนูเช้าแสนอร่อย', storySpeaker: '🐰 น้องกระต่าย ปุ๊กปิ๊ก', storyText: 'ช่วงเช้าลูกค้ามาเรื่อยๆ เลย เสิร์ฟถูกติดกัน 3x ขึ้นไปจะได้โบนัสเหรียญทิปเพิ่มด้วยนะ!', tables: 2, durationSec: 60, basePatienceSec: 15.5, spawnIntervalSec: 4.5, vipChance: 0.18, goals: [50, 80, 110] },
+  { day: 5, id: 'd5', chapter: 1, isBoss: true, title: 'บอส: นัดชิมคุณชายจิ้งจอก', storySpeaker: '🦊 คุณชายจิ้งจอก อาร์เธอร์', storyText: 'บอสบทที่ 1! วันนี้ผมพาเพื่อน VIP มาชิมด้วยตัวเอง เสิร์ฟถูกใจรับทิป ×3 ไปเลย!', tables: 2, durationSec: 65, basePatienceSec: 15.0, spawnIntervalSec: 4.2, vipChance: 0.28, goals: [60, 95, 130] },
+
+  // บทที่ 2: คาเฟ่ยอดฮิตประจำเมือง (Day 6-10)
+  { day: 6, id: 'd6', chapter: 2, title: 'เช้าวันจันทร์สุดคึกคัก', storySpeaker: '🐰 น้องหยก', storyText: 'ลูกค้าติดใจร้านเรามาก! ลองเอาเหรียญไปอัปเกรดเครื่องชงกาแฟหรือเก้าอี้นุ่มๆ ในร้านค้าดูนะ!', tables: 2, durationSec: 65, basePatienceSec: 14.5, spawnIntervalSec: 3.9, vipChance: 0.2, goals: [65, 100, 135] },
+  { day: 7, id: 'd7', chapter: 2, title: 'บ่ายวันหยุดสายคอมโบ', storySpeaker: '🐶 น้องหมา ช็อกโก้', storyText: 'โฮ่งๆ! วันนี้ลูกค้าอารมณ์ดีมาก ทำคอมโบ 6x / 9x จะได้โบนัสทิปพุ่งกระฉูด!', tables: 2, durationSec: 70, basePatienceSec: 14.0, spawnIntervalSec: 3.6, vipChance: 0.22, goals: [75, 115, 155] },
+  { day: 8, id: 'd8', chapter: 2, title: 'คิวแน่นหน้าร้าน', storySpeaker: '🦉 ดร.ฮูก', storyText: '15 วินาทีสุดท้ายคือ Rush Hour! เสียงเพลงจะเร่งจังหวะและทิปคูณสอง เตรียมตัวให้พร้อม!', tables: 2, durationSec: 70, basePatienceSec: 13.5, spawnIntervalSec: 3.4, vipChance: 0.24, goals: [85, 125, 170] },
+  { day: 9, id: 'd9', chapter: 2, title: 'ขยายร้าน 3 โต๊ะเต็มตัว!', storySpeaker: '🐰 น้องหยก', storyText: 'ยินดีด้วย! ร้านเราเปิดครบ 3 โต๊ะแล้ว สังเกตสีหน้าลูกค้า (😊→😓→💢) แล้วเสิร์ฟโต๊ะด่วนก่อนนะ!', tables: 3, durationSec: 75, basePatienceSec: 14.5, spawnIntervalSec: 4.1, vipChance: 0.25, goals: [90, 135, 185] },
+  { day: 10, id: 'd10', chapter: 2, isBoss: true, title: 'บอส: ค่ำคืนแห่งยูนิคอร์น', storySpeaker: '🦄 ยูนิคอร์น ลูน่า', storyText: 'บอสบทที่ 2! คืนนี้ลูน่าชวนเพื่อน VIP มาเที่ยวร้านเต็มไปหมด เสิร์ฟให้ทันรับทรัพย์ก้อนโต!', tables: 3, durationSec: 75, basePatienceSec: 13.5, spawnIntervalSec: 3.7, vipChance: 0.32, goals: [105, 155, 210] },
+
+  // บทที่ 3: เทศกาลขนมหวาน & VIP (Day 11-15)
+  { day: 11, id: 'd11', chapter: 3, title: 'เทศกาลซากุระบาน', storySpeaker: '🐼 น้องแพนด้า เปาเปา', storyText: 'ฤดูซากุระมาแล้ว~ ลูกค้าจากทั่วเมืองมาต่อคิวชิมขนมหวานหน้าร้านเต็มเลย!', tables: 3, durationSec: 75, basePatienceSec: 13.0, spawnIntervalSec: 3.5, vipChance: 0.28, goals: [110, 165, 220] },
+  { day: 12, id: 'd12', chapter: 3, title: 'ปาร์ตี้ครัวซองต์อบใหม่', storySpeaker: '🐱 น้องแมว ส้มจี๊ด', storyText: 'เมี๊ยว~ กลิ่นครัวซองต์หอมไปทั้งซอย! 3 โต๊ะเต็มไวหน่อยนะ แต่ทิปก็เยอะตาม!', tables: 3, durationSec: 80, basePatienceSec: 12.8, spawnIntervalSec: 3.3, vipChance: 0.3, goals: [120, 180, 240] },
+  { day: 13, id: 'd13', chapter: 3, title: 'วันแห่งชาเขียวมัทฉะ', storySpeaker: '🦉 ดร.ฮูก', storyText: 'วันนี้แขกนักชิมเยอะเป็นพิเศษ ตั้งใจอ่านศัพท์แล้วตอบแม่นๆ รักษาคอมโบไว้นะ!', tables: 3, durationSec: 80, basePatienceSec: 12.5, spawnIntervalSec: 3.1, vipChance: 0.32, goals: [130, 190, 255] },
+  { day: 14, id: 'd14', chapter: 3, title: 'ค่ำคืนฝนพรำกับโกโก้อุ่น', storySpeaker: '🐻 คุณหมี โบโบ้', storyText: 'ฝนตกข้างนอก ทุกคนเลยเข้ามาหลบฝนในร้านเราเต็มเลย เสิร์ฟรัวๆ กันเถอะ!', tables: 3, durationSec: 80, basePatienceSec: 12.2, spawnIntervalSec: 3.0, vipChance: 0.34, goals: [135, 200, 270] },
+  { day: 15, id: 'd15', chapter: 3, isBoss: true, title: 'บอส: มังกรน้อยบุกคาเฟ่!', storySpeaker: '🐉 มังกรน้อย พัพฟ์', storyText: 'บอสบทที่ 3! ฟู่~ ได้ยินว่าร้านนี้เก่งภาษาอังกฤษที่สุด ขอทดสอบความไวหน่อยนะ!', tables: 3, durationSec: 85, basePatienceSec: 12.0, spawnIntervalSec: 2.9, vipChance: 0.38, goals: [145, 215, 290] },
+
+  // บทที่ 4: ตำนานอาณาจักรสัตว์ (Day 16-20)
+  { day: 16, id: 'd16', chapter: 4, title: 'เปิดสาขากลางแสงดาว', storySpeaker: '🐰 น้องหยก', storyText: 'เข้าสู่บทสุดท้ายของรอบนี้แล้ว! อัปเกรดร้านให้พร้อมแล้วลุยกันเลย!', tables: 3, durationSec: 85, basePatienceSec: 11.8, spawnIntervalSec: 2.8, vipChance: 0.35, goals: [150, 225, 300] },
+  { day: 17, id: 'd17', chapter: 4, title: 'ขบวนพาเหรดนักท่องเที่ยว', storySpeaker: '🐶 น้องหมา ช็อกโก้', storyText: 'นักท่องเที่ยวสัตว์แวะมาร้านเราไม่ขาดสาย อย่าลืมเก็บคอมโบช่วง Rush Hour นะ!', tables: 3, durationSec: 85, basePatienceSec: 11.5, spawnIntervalSec: 2.7, vipChance: 0.36, goals: [155, 230, 310] },
+  { day: 18, id: 'd18', chapter: 4, title: 'พายุหิมะกัปตันเพนกวิน', storySpeaker: '🐧 กัปตันเพนกวิน โมจิ', storyText: 'เย็นฉ่ำ! กัปตันโมจิพาเพื่อนจากขั้วโลกมาชิมกาแฟร้อน เสิร์ฟให้ไวเลยบาริสต้า!', tables: 3, durationSec: 85, basePatienceSec: 11.2, spawnIntervalSec: 2.6, vipChance: 0.38, goals: [160, 240, 320] },
+  { day: 19, id: 'd19', chapter: 4, title: 'ซ้อมใหญ่ก่อนงานเลี้ยง', storySpeaker: '🦊 คุณชายจิ้งจอก อาร์เธอร์', storyText: 'พรุ่งนี้จะถึงวันงานเลี้ยงจักรพรรดิแล้ว มาอุ่นเครื่องกันให้เต็มที่เลยครับ!', tables: 3, durationSec: 90, basePatienceSec: 11.0, spawnIntervalSec: 2.5, vipChance: 0.4, goals: [165, 245, 330] },
+  { day: 20, id: 'd20', chapter: 4, isBoss: true, title: 'บอสใหญ่: งานเลี้ยงจักรพรรดิ! 👑', storySpeaker: '🐰 น้องหยก', storyText: 'ด่านสุดท้ายของรอบนี้แล้ว! ผ่านด่านนี้เพื่อปลดล็อกรอบถัดไปพร้อมคำศัพท์ระดับที่สูงขึ้น!', tables: 3, durationSec: 90, basePatienceSec: 10.8, spawnIntervalSec: 2.4, vipChance: 0.45, goals: [175, 260, 350] },
 ];
+
+export function getSeasonConfig(seasonId) {
+  return CAFE_SEASONS.find((s) => s.id === seasonId) ?? CAFE_SEASONS[0];
+}
 
 export function normalizeUpgrades(raw = {}) {
   const src = raw && typeof raw === 'object' ? raw : {};
@@ -256,29 +148,75 @@ export function normalizeUpgrades(raw = {}) {
   };
 }
 
+// รองรับทั้งรูปแบบเก่า ({ d1: 3, d2: 2 } -> ย้ายเข้า A1 อัตโนมัติ) และรูปแบบใหม่ 4 ซีซั่น ({ A1: {...}, A2: {...}, B1: {...}, B2: {...} })
 export function normalizeCampaign(raw = {}) {
   const src = raw && typeof raw === 'object' ? raw : {};
-  const out = {};
-  for (const d of CAMPAIGN_DAYS) {
-    const val = Math.floor(Number(src[d.id]) || 0);
-    if (val > 0) out[d.id] = Math.min(3, val);
+  const out = { A1: {}, A2: {}, B1: {}, B2: {} };
+
+  const hasSeasonKeys = SEASON_IDS.some((id) => src[id] && typeof src[id] === 'object');
+  if (hasSeasonKeys) {
+    for (const sId of SEASON_IDS) {
+      const bucket = src[sId];
+      if (!bucket || typeof bucket !== 'object') continue;
+      for (const d of CAMPAIGN_DAYS) {
+        const val = Math.floor(Number(bucket[d.id]) || 0);
+        if (val > 0) out[sId][d.id] = Math.min(3, val);
+      }
+    }
+  } else {
+    // Legacy flat map -> map into Season A1
+    for (const d of CAMPAIGN_DAYS) {
+      const val = Math.floor(Number(src[d.id]) || 0);
+      if (val > 0) out.A1[d.id] = Math.min(3, val);
+    }
   }
   return out;
 }
 
-export function isDayUnlocked(dayNumber, campaign = {}) {
+export function isSeasonUnlocked(seasonId, campaign = {}) {
+  const norm = normalizeCampaign(campaign);
+  if (seasonId === 'A1') return true;
+  if (seasonId === 'A2') return (norm.A1.d20 || 0) >= 1;
+  if (seasonId === 'B1') return (norm.A2.d20 || 0) >= 1;
+  if (seasonId === 'B2') return (norm.B1.d20 || 0) >= 1;
+  return false;
+}
+
+export function getUnlockedSeasons(campaign = {}) {
+  return SEASON_IDS.filter((id) => isSeasonUnlocked(id, campaign));
+}
+
+export function getNextSeasonId(seasonId) {
+  const idx = SEASON_IDS.indexOf(seasonId);
+  if (idx < 0 || idx >= SEASON_IDS.length - 1) return null;
+  return SEASON_IDS[idx + 1];
+}
+
+export function isDayUnlocked(dayNumber, campaign = {}, seasonId = 'A1') {
+  if (!isSeasonUnlocked(seasonId, campaign)) return false;
   if (dayNumber <= 1) return true;
+  const norm = normalizeCampaign(campaign);
   const prevId = `d${dayNumber - 1}`;
-  return (campaign[prevId] || 0) >= 1;
+  return (norm[seasonId]?.[prevId] || 0) >= 1;
+}
+
+export function getSeasonStars(campaign = {}, seasonId = 'A1') {
+  const norm = normalizeCampaign(campaign);
+  return Object.values(norm[seasonId] || {}).reduce((acc, s) => acc + s, 0);
+}
+
+export function getTotalCampaignStars(campaign = {}) {
+  return SEASON_IDS.reduce((acc, sId) => acc + getSeasonStars(campaign, sId), 0);
 }
 
 export function getDayConfig(dayNumber) {
   return CAMPAIGN_DAYS.find((d) => d.day === dayNumber) ?? CAMPAIGN_DAYS[0];
 }
 
-export function getScaledGoals(dayConfig, difficultyId = 'medium') {
-  const diff = DIFFICULTIES[difficultyId] ?? DIFFICULTIES.medium;
-  return dayConfig.goals.map((g) => Math.max(15, Math.round((g * diff.goalMultiplier) / 5) * 5));
+export function getScaledGoals(dayConfig, seasonOrDiffId = 'A1') {
+  const season = CAFE_SEASONS.find((s) => s.id === seasonOrDiffId);
+  const mult = season ? season.goalMultiplier : (DIFFICULTIES[seasonOrDiffId]?.goalMultiplier ?? 1.0);
+  return dayConfig.goals.map((g) => Math.max(15, Math.round((g * mult) / 5) * 5));
 }
 
 export function calculateComboTipBonus(streak) {
@@ -345,7 +283,6 @@ function nextWordFromPool(session) {
 
 function requeueMissedWord(session, word) {
   if (!word) return;
-  // แทรกคำที่ตอบผิดกลับเข้าคิวห่างออกไป 3–5 ออเดอร์เพื่อฝึกจำซ้ำในรอบเดียวกัน
   const insertAt = Math.min(session.wordQueue.length, session.wordCursor + 3 + Math.floor(session.random() * 3));
   session.wordQueue.splice(insertAt, 0, word);
 }
@@ -369,6 +306,7 @@ function pickMenuIcon(session) {
 
 export function createDashSession({
   dayNumber = 1,
+  seasonId = 'A1',
   difficultyId = 'medium',
   wordPool = [],
   upgrades = {},
@@ -379,12 +317,13 @@ export function createDashSession({
   }
 
   const dayConfig = getDayConfig(dayNumber);
+  const season = getSeasonConfig(seasonId);
   const diff = DIFFICULTIES[difficultyId] ?? DIFFICULTIES.medium;
   const bonuses = computeUpgradeBonuses(upgrades);
-  const goals = getScaledGoals(dayConfig, diff.id);
+  const goals = getScaledGoals(dayConfig, season.id);
   const maxPatienceMs = Math.max(
-    6500,
-    Math.round((dayConfig.basePatienceSec + diff.patienceBonusSec + bonuses.extraPatienceSec) * 1000),
+    7000,
+    Math.round((dayConfig.basePatienceSec + season.patienceOffsetSec + diff.patienceBonusSec + bonuses.extraPatienceSec) * 1000),
   );
   const spawnIntervalMs = Math.max(
     1400,
@@ -412,6 +351,7 @@ export function createDashSession({
 
   const session = {
     dayConfig,
+    season,
     difficulty: diff,
     bonuses,
     goals,
@@ -425,7 +365,6 @@ export function createDashSession({
     remainingMs: dayConfig.durationSec * 1000,
     maxPatienceMs,
     spawnIntervalMs,
-    // เว้นระยะให้ลูกค้าคนที่ 2 เข้าอย่างนุ่มนวล ไม่ทะลักพร้อมคนที่ 1 ทันที
     spawnCooldownMs: Math.round(spawnIntervalMs * 0.85),
     vipChance: dayConfig.vipChance,
     score: 0,
@@ -442,7 +381,6 @@ export function createDashSession({
     state: 'playing', // 'playing' | 'finished'
   };
 
-  // เริ่มต้นให้ลูกค้าคนแรกนั่งรอที่โต๊ะ 0 ทันที
   spawnCustomerAtTable(session, 0);
   session.selectedTable = 0;
 
@@ -526,7 +464,7 @@ export function serveSelectedTable(session, selectedAnswer) {
     const baseTip = 5 + session.bonuses.extraTipPerDish + comboBonus;
     const vipMult = customer.isVip ? 3 : 1;
     const rushMult = rush ? 2 : 1;
-    const tipAmount = Math.round(baseTip * vipMult * rushMult * session.difficulty.tipMultiplier);
+    const tipAmount = Math.round(baseTip * vipMult * rushMult * session.season.tipMultiplier);
 
     const pointsEarned = (100 + (session.streak - 1) * 20) * (rush ? 2 : 1) * (customer.isVip ? 2 : 1);
     session.score += pointsEarned;
@@ -535,8 +473,6 @@ export function serveSelectedTable(session, selectedAnswer) {
       session.servedCustomers[customer.id] = (session.servedCustomers[customer.id] || 0) + 1;
     }
 
-    // บันทึกผลสำหรับสถิติการเรียน: ถ้าเคยตอบผิดไปแล้วบนโต๊ะนี้ จะถูกบันทึกว่าพลาดตั้งแต่ตอนตอบผิดแล้ว
-    // ถ้าตอบถูกตั้งแต่ครั้งแรกจึงบันทึกเป็นถูก (1 ออเดอร์ = 1 ผลลัพธ์ เที่ยงตรงสำหรับ Parent Report)
     if (!table.hadWrongAttempt) {
       session.history.push({
         word,
@@ -550,7 +486,7 @@ export function serveSelectedTable(session, selectedAnswer) {
       });
     }
 
-    // เก็บเหรียญทิปอัตโนมัติทันที + แสดงแอนิเมชันลูกค้ายิ้มเดินออกจากโต๊ะ
+    // เก็บเหรียญทิปอัตโนมัติ + ลูกค้ายิ้มเดินออกจากโต๊ะ
     session.coinsCollected += tipAmount;
     table.status = 'leaving';
     table.leaveReason = 'happy';
@@ -561,7 +497,6 @@ export function serveSelectedTable(session, selectedAnswer) {
     table.choices = [];
     table.wrongChoices = [];
 
-    // โหมด 1 โต๊ะ: ให้ลูกค้าคนถัดไปเดินเข้าต่อทันทีหลังลูกค้าคนเก่าออกโต๊ะ
     if (session.tables.length === 1 && session.spawnCooldownMs > 750) {
       session.spawnCooldownMs = 750;
     }
@@ -582,7 +517,6 @@ export function serveSelectedTable(session, selectedAnswer) {
     };
   }
 
-  // ตอบผิด: คอมโบหลุด + ลูกค้าหน้ามุ่ย ลดหลอดตามความยาก + ปิดปุ่มนี้ไม่ให้กดซ้ำ
   session.streak = 0;
   table.wrongChoices.push(selectedAnswer);
   const penalty = Math.round(table.maxPatienceMs * session.difficulty.wrongPenaltyRatio);
@@ -632,12 +566,6 @@ export function collectTip(session, tableIndex, { auto = false } = {}) {
   table.tipAmount = 0;
   table.tipAgeMs = 0;
   table.patienceMs = 0;
-
-  // ถ้าเป็นโหมด 1 โต๊ะ ให้ลูกค้าคนต่อไปเข้าไวขึ้นหลังเก็บตังเรียบร้อย
-  if (session.tables.length === 1 && session.spawnCooldownMs > 600) {
-    session.spawnCooldownMs = 600;
-  }
-
   return { ok: true, amount, speedy, tableIndex };
 }
 
@@ -664,15 +592,10 @@ export function tickDashSession(session, deltaMs) {
       }
       continue;
     }
-    if (t.status === 'tip') {
-      t.tipAgeMs += deltaMs;
-      continue;
-    }
     if (t.status !== 'waiting') continue;
 
     t.patienceMs -= deltaMs;
     if (t.patienceMs <= 0) {
-      // ลูกค้าหนีออกจากร้าน (ไม่นับเป็น wrongCount ใน submissions เพื่อไม่ให้รายงานผู้ปกครองบิดเบือน)
       session.missedCustomers += 1;
       session.streak = 0;
       t.status = 'leaving';
@@ -689,7 +612,6 @@ export function tickDashSession(session, deltaMs) {
     }
   }
 
-  // เรียกลูกค้าใหม่เข้านั่งโต๊ะว่าง
   const rushFactor = isRushHour(session) ? 0.7 : 1;
   session.spawnCooldownMs -= deltaMs;
   if (session.spawnCooldownMs <= 0 && session.remainingMs > 2000) {
@@ -703,13 +625,7 @@ export function tickDashSession(session, deltaMs) {
     session.spawnCooldownMs = Math.round(session.spawnIntervalMs * rushFactor);
   }
 
-  // หมดเวลาเปิดร้าน -> เก็บทิปที่ยังค้างบนโต๊ะให้อัตโนมัติตอนปิดร้าน
   if (session.remainingMs <= 0) {
-    for (const t of session.tables) {
-      if (t.status === 'tip') {
-        collectTip(session, t.index, { auto: true });
-      }
-    }
     session.state = 'finished';
     return { finished: true, leftTables, spawnedTables };
   }
@@ -731,14 +647,13 @@ export function getDashSummary(session) {
   else if (coinsEarned >= g1) stars = 1;
 
   return {
+    seasonId: session.season.id,
     day: session.dayConfig.day,
     dayId: session.dayConfig.id,
     dayTitle: session.dayConfig.title,
-    difficultyId: session.difficulty.id,
     goals: session.goals,
     score: session.score,
     coinsEarned,
-    speedyBonuses: session.speedyBonuses,
     stars,
     passed: stars >= 1,
     servedOrders: session.servedOrders,

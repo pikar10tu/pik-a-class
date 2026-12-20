@@ -3,13 +3,22 @@ import { requireLogin } from '../lib/auth-guard.js';
 import { db } from '../lib/firebase.js';
 import { getRandomWords, CATEGORIES as VOCAB_CATEGORIES, VOCAB_ITEMS } from '../lib/vocab-data.js';
 import {
-  DIFFICULTIES,
+  CAFE_SEASONS,
+  SEASON_IDS,
+  DAYS_PER_SEASON,
+  MAX_STARS_PER_SEASON,
   CAFE_UPGRADES,
   CAMPAIGN_CHAPTERS,
   CAMPAIGN_DAYS,
+  getSeasonConfig,
   normalizeUpgrades,
   normalizeCampaign,
+  isSeasonUnlocked,
+  getUnlockedSeasons,
+  getNextSeasonId,
   isDayUnlocked,
+  getSeasonStars,
+  getTotalCampaignStars,
   getDayConfig,
   getScaledGoals,
   calculateNewStarBonus,
@@ -55,9 +64,8 @@ import {
   toggleFavorite,
   getVocabIdByWord,
 } from '../lib/vocab-favorites.js';
-import { fetchMyClears } from '../lib/stage-io.js';
-import { clearedLevelsFromClears, getUnlockedLevels, getAvatarSrc, DEFAULT_AVATAR } from '../lib/user-profile.js';
-import { readCache, writeCache, isSameData } from '../lib/local-cache.js';
+import { getAvatarSrc, DEFAULT_AVATAR } from '../lib/user-profile.js';
+import { isSameData } from '../lib/local-cache.js';
 import { patchSessionUserDoc, invalidateOverview } from '../lib/cache-writes.js';
 import { recordDailyGoalActivity } from '../lib/daily-goal.js';
 
@@ -76,6 +84,9 @@ const lobbyTitleBadge = document.getElementById('lobby-title-badge');
 const lobbyThemeLabel = document.getElementById('lobby-theme-label');
 const dailyOrdersList = document.getElementById('daily-orders-list');
 const dailyClaimableBadge = document.getElementById('daily-claimable-badge');
+const seasonSelectorBar = document.getElementById('season-selector-bar');
+const seasonBannerTitle = document.getElementById('season-banner-title');
+const seasonBannerSub = document.getElementById('season-banner-sub');
 const campaignMapContainer = document.getElementById('campaign-map-container');
 const btnQuickPlayDay = document.getElementById('btn-quick-play-day');
 
@@ -89,8 +100,6 @@ const lobbyScreen = document.getElementById('cafe-lobby');
 const gameStageScreen = document.getElementById('cafe-game-stage');
 const summaryScreen = document.getElementById('cafe-summary');
 
-const diffButtons = document.querySelectorAll('[data-difficulty]');
-const selectLevel = document.getElementById('select-level');
 const cafeCategoryBanner = document.getElementById('cafe-category-banner');
 const cafeCategoryLabel = document.getElementById('cafe-category-label');
 const btnClearCategory = document.getElementById('btn-clear-category');
@@ -109,7 +118,6 @@ const storyGoal1 = document.getElementById('story-goal-1');
 const storyGoal2 = document.getElementById('story-goal-2');
 const storyGoal3 = document.getElementById('story-goal-3');
 const storyMetaLine = document.getElementById('story-meta-line');
-const storyLevelButtons = document.querySelectorAll('[data-story-level]');
 const btnStartDay = document.getElementById('btn-start-day');
 
 // Dash Game HUD & Floor
@@ -179,11 +187,15 @@ let currentStudent = null;
 let cafeState = normalizeCafeState({});
 let cafeCampaign = normalizeCampaign({});
 let cafeUpgrades = normalizeUpgrades({});
-let selectedDifficulty = loadDifficulty();
-let selectedLevel = loadLevel();
+let selectedSeasonId = loadSelectedSeason();
+let pendingSeasonId = 'A1';
 let pendingDayNumber = 1;
+let nextPlayableSeasonId = 'A1';
 let nextPlayableDayNumber = 1;
+let lastPlayedSeasonId = 'A1';
 let lastPlayedDay = 1;
+let nextSummaryTarget = null;
+let seasonNoticeText = '';
 let activeShopTab = 'upgrade';
 let hasLocalMetaMutation = false;
 let metaActionBusy = false;
@@ -200,8 +212,6 @@ let speakTimer = null;
 let lastSpokenKey = '';
 
 let favoriteIds = [];
-let unlockedLevels = ['A1'];
-let clearedLevels = [];
 let activeCategoryFilter = 'all';
 let eventsBound = false;
 let deepLinkHandled = false;
@@ -230,52 +240,19 @@ function playSoundIfUnmuted(fn, ...args) {
   if (!soundMuted) fn(...args);
 }
 
-function loadDifficulty() {
+function loadSelectedSeason() {
   try {
-    const saved = localStorage.getItem('pik_cafe_difficulty');
-    if (saved && DIFFICULTIES[saved]) return saved;
-  } catch {}
-  return 'medium';
-}
-
-function saveDifficulty(diffId) {
-  selectedDifficulty = DIFFICULTIES[diffId] ? diffId : 'medium';
-  try {
-    localStorage.setItem('pik_cafe_difficulty', selectedDifficulty);
-  } catch {}
-}
-
-function loadLevel() {
-  try {
-    const saved = localStorage.getItem('pik_cafe_level');
-    if (saved && ['A1', 'A2', 'B1', 'B2', 'all'].includes(saved)) return saved;
+    const saved = localStorage.getItem('pik_cafe_season');
+    if (saved && SEASON_IDS.includes(saved)) return saved;
   } catch {}
   return 'A1';
 }
 
-function saveLevel(lvl) {
-  selectedLevel = ['A1', 'A2', 'B1', 'B2', 'all'].includes(lvl) ? lvl : 'A1';
-  if (selectLevel) selectLevel.value = selectedLevel;
+function saveSelectedSeason(seasonId) {
+  selectedSeasonId = SEASON_IDS.includes(seasonId) ? seasonId : 'A1';
   try {
-    localStorage.setItem('pik_cafe_level', selectedLevel);
+    localStorage.setItem('pik_cafe_season', selectedSeasonId);
   } catch {}
-}
-
-function renderStoryLevelButtons() {
-  if (selectedLevel !== 'all' && !unlockedLevels.includes(selectedLevel)) {
-    saveLevel('A1');
-  }
-  storyLevelButtons.forEach((btn) => {
-    const lvl = btn.dataset.storyLevel;
-    const unlocked = lvl === 'all' || unlockedLevels.includes(lvl);
-    const active = lvl === selectedLevel;
-    btn.disabled = !unlocked;
-    btn.classList.toggle('active', active);
-    btn.setAttribute('aria-checked', String(active));
-    if (lvl !== 'all') {
-      btn.textContent = unlocked ? lvl : `🔒 ${lvl}`;
-    }
-  });
 }
 
 function cancelSpeech() {
@@ -365,12 +342,64 @@ async function persistCafePatch(extraFields = {}) {
   }
 }
 
-function renderDifficultyButtons() {
-  diffButtons.forEach((btn) => {
-    const active = btn.dataset.difficulty === selectedDifficulty;
-    btn.classList.toggle('active', active);
-    btn.setAttribute('aria-checked', String(active));
-  });
+function renderSeasonSelector() {
+  if (!seasonSelectorBar) return;
+  if (!isSeasonUnlocked(selectedSeasonId, cafeCampaign)) {
+    const unlockedList = getUnlockedSeasons(cafeCampaign);
+    saveSelectedSeason(unlockedList[unlockedList.length - 1] || 'A1');
+  }
+
+  seasonSelectorBar.replaceChildren();
+  for (const s of CAFE_SEASONS) {
+    const unlocked = isSeasonUnlocked(s.id, cafeCampaign);
+    const active = s.id === selectedSeasonId;
+    const stars = getSeasonStars(cafeCampaign, s.id);
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `season-tab-btn${active ? ' active' : ''}${unlocked ? '' : ' locked'}`;
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-selected', String(active));
+    btn.setAttribute(
+      'aria-label',
+      unlocked
+        ? `${s.title} ${s.badge} ${stars} จาก ${MAX_STARS_PER_SEASON} ดาว`
+        : `${s.title} ${s.badge} ยังไม่ปลดล็อก`,
+    );
+
+    const lbl = document.createElement('span');
+    lbl.className = 'season-tab-label';
+    lbl.textContent = unlocked ? `${s.icon} ${s.id}` : `🔒 ${s.id}`;
+
+    const starEl = document.createElement('span');
+    starEl.className = 'season-tab-stars';
+    starEl.textContent = unlocked ? `⭐ ${stars}/${MAX_STARS_PER_SEASON}` : 'ล็อก';
+
+    btn.append(lbl, starEl);
+    btn.addEventListener('click', () => {
+      if (unlocked) {
+        seasonNoticeText = '';
+        saveSelectedSeason(s.id);
+        renderSeasonSelector();
+        renderCampaignMap();
+      } else {
+        seasonNoticeText = `🔒 ${s.desc}`;
+        if (seasonBannerSub) seasonBannerSub.textContent = seasonNoticeText;
+      }
+    });
+
+    seasonSelectorBar.appendChild(btn);
+  }
+
+  const activeSeason = getSeasonConfig(selectedSeasonId);
+  if (seasonBannerTitle) {
+    seasonBannerTitle.textContent = `${activeSeason.icon} ${activeSeason.title} · ${activeSeason.badge}`;
+  }
+  if (seasonBannerSub) {
+    seasonBannerSub.textContent =
+      seasonNoticeText ||
+      `${activeSeason.desc} · ทิป ×${activeSeason.tipMultiplier}`;
+  }
 }
 
 function renderCafeMetaUI() {
@@ -398,100 +427,136 @@ function renderCafeMetaUI() {
     }
   }
 
-  const totalStars = Object.values(cafeCampaign).reduce((acc, s) => acc + s, 0);
+  const totalStars = getTotalCampaignStars(cafeCampaign);
   if (lobbyStarsTotal) lobbyStarsTotal.textContent = String(totalStars);
 
   const unlockedCount = ALL_CUSTOMERS.filter((c) => (cafeState.album[c.id] || 0) > 0).length;
   if (lobbyAlbumCount) lobbyAlbumCount.textContent = `${unlockedCount}/${ALL_CUSTOMERS.length}`;
 
-  renderDifficultyButtons();
+  renderSeasonSelector();
   renderDailyOrders();
   renderCampaignMap();
+}
+
+function getNextPlayableDayInSeason(seasonId) {
+  let nextDay = 1;
+  for (const d of CAMPAIGN_DAYS) {
+    if (isDayUnlocked(d.day, cafeCampaign, seasonId)) {
+      nextDay = d.day;
+      if ((cafeCampaign[seasonId]?.[d.id] || 0) === 0) break;
+    }
+  }
+  return nextDay;
 }
 
 function renderCampaignMap() {
   if (!campaignMapContainer) return;
   campaignMapContainer.replaceChildren();
 
-  let nextPlayableDay = 1;
-  for (const d of CAMPAIGN_DAYS) {
-    if (isDayUnlocked(d.day, cafeCampaign)) {
-      nextPlayableDay = d.day;
-      if ((cafeCampaign[d.id] || 0) === 0) break;
-    }
-  }
-  nextPlayableDayNumber = nextPlayableDay;
+  const unlockedSeasons = getUnlockedSeasons(cafeCampaign);
+  const highestSeasonId = unlockedSeasons[unlockedSeasons.length - 1] || 'A1';
+  nextPlayableSeasonId = highestSeasonId;
+  nextPlayableDayNumber = getNextPlayableDayInSeason(highestSeasonId);
 
   if (btnQuickPlayDay) {
-    const nextCfg = getDayConfig(nextPlayableDay);
-    const hasPlayedAny = Object.values(cafeCampaign).some((s) => s > 0);
+    const nextCfg = getDayConfig(nextPlayableDayNumber);
+    const hasPlayedAny = getTotalCampaignStars(cafeCampaign) > 0;
     btnQuickPlayDay.textContent = hasPlayedAny
-      ? `🚀 เปิดร้านต่อ Day ${nextCfg.day}: ${nextCfg.title}`
-      : `🚀 เปิดร้าน Day 1: ${nextCfg.title}`;
+      ? `🚀 เปิดร้านต่อ ${nextPlayableSeasonId} · Day ${nextCfg.day}: ${nextCfg.title}`
+      : `🚀 เปิดร้าน A1 · Day 1: ${nextCfg.title}`;
   }
 
+  const seasonNextDay = getNextPlayableDayInSeason(selectedSeasonId);
+  const ZIGZAG = ['center', 'left', 'center', 'right', 'center'];
+
   for (const chapter of CAMPAIGN_CHAPTERS) {
-    const chBox = document.createElement('div');
-    chBox.className = 'campaign-chapter';
+    const zone = document.createElement('section');
+    zone.className = 'map-chapter-zone';
+    zone.dataset.color = chapter.color;
 
-    const chTitle = document.createElement('h3');
-    chTitle.className = 'campaign-chapter-title';
-    chTitle.textContent = `${chapter.icon} ${chapter.title}`;
-    chBox.appendChild(chTitle);
+    const headerWrap = document.createElement('div');
+    headerWrap.className = 'map-chapter-header-wrap';
+    const ribbon = document.createElement('h3');
+    ribbon.className = 'map-chapter-ribbon';
+    ribbon.textContent = `${chapter.icon} ${chapter.title}`;
+    headerWrap.appendChild(ribbon);
+    zone.appendChild(headerWrap);
 
-    const grid = document.createElement('div');
-    grid.className = 'campaign-days-grid';
+    const pathNodes = document.createElement('div');
+    pathNodes.className = 'map-path-nodes';
 
-    for (const dayNum of chapter.days) {
+    chapter.days.forEach((dayNum, idx) => {
       const cfg = getDayConfig(dayNum);
-      const unlocked = isDayUnlocked(dayNum, cafeCampaign);
-      const stars = cafeCampaign[cfg.id] || 0;
-      const isCurrent = unlocked && dayNum === nextPlayableDay && stars === 0;
+      const unlocked = isDayUnlocked(dayNum, cafeCampaign, selectedSeasonId);
+      const stars = cafeCampaign[selectedSeasonId]?.[cfg.id] || 0;
+      const isCurrent = unlocked && dayNum === seasonNextDay;
+
+      const row = document.createElement('div');
+      row.className = 'map-node-row';
+      row.dataset.pos = ZIGZAG[idx % ZIGZAG.length];
 
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = `day-card-btn${!unlocked ? ' locked' : stars > 0 ? ' cleared' : isCurrent ? ' current' : ''}`;
+      btn.className = `game-map-node${cfg.isBoss ? ' boss' : ''}${!unlocked ? ' locked' : isCurrent ? ' current' : ''}`;
       btn.disabled = !unlocked;
+      btn.setAttribute(
+        'aria-label',
+        unlocked
+          ? `รอบ ${selectedSeasonId} Day ${cfg.day}: ${cfg.title} (${stars} ดาว แตะเพื่อเล่นหรือเล่นซ้ำ)`
+          : `รอบ ${selectedSeasonId} Day ${cfg.day}: ${cfg.title} (ยังไม่ปลดล็อก)`,
+      );
 
-      const top = document.createElement('div');
-      top.className = 'day-card-top';
       const dayLbl = document.createElement('span');
-      dayLbl.textContent = unlocked ? `Day ${cfg.day}` : `🔒 Day ${cfg.day}`;
-      const starSpan = document.createElement('span');
-      starSpan.className = 'day-card-stars';
-      starSpan.textContent = unlocked ? '⭐'.repeat(stars) + '☆'.repeat(3 - stars) : '🔒';
-      top.append(dayLbl, starSpan);
+      dayLbl.className = 'map-node-day-lbl';
+      dayLbl.textContent = cfg.isBoss ? 'BOSS' : 'DAY';
 
-      const name = document.createElement('span');
-      name.className = 'day-card-name';
-      name.textContent = cfg.title;
+      const numSpan = document.createElement('span');
+      numSpan.className = 'map-node-num';
+      numSpan.textContent = unlocked ? (cfg.isBoss ? `👑${cfg.day}` : String(cfg.day)) : '🔒';
 
-      const goals = getScaledGoals(cfg, selectedDifficulty);
-      const meta = document.createElement('span');
-      meta.className = 'day-card-meta';
-      meta.textContent = `🪑 ${cfg.tables} โต๊ะ · ⏱️ ${cfg.durationSec} วิ · เป้า ${goals[0]} 🪙`;
+      btn.append(dayLbl, numSpan);
 
-      btn.append(top, name, meta);
-
-      if (unlocked) {
-        btn.addEventListener('click', () => openDayStory(cfg.day));
+      if (isCurrent) {
+        const mascot = document.createElement('img');
+        mascot.className = 'map-mascot-marker';
+        mascot.alt = '';
+        mascot.setAttribute('aria-hidden', 'true');
+        setAvatarImage(mascot, currentStudent?.avatarId || 'avatar-8');
+        btn.appendChild(mascot);
       }
 
-      grid.appendChild(btn);
-    }
+      if (unlocked) {
+        btn.addEventListener('click', () => openDayStory(cfg.day, selectedSeasonId));
+      }
 
-    chBox.appendChild(grid);
-    campaignMapContainer.appendChild(chBox);
+      const starBadge = document.createElement('span');
+      starBadge.className = 'map-node-stars';
+      starBadge.textContent = unlocked ? '⭐'.repeat(stars) + '☆'.repeat(3 - stars) : '🔒 ล็อก';
+
+      const titleBadge = document.createElement('span');
+      titleBadge.className = 'map-node-title';
+      titleBadge.textContent = cfg.title;
+
+      row.append(btn, starBadge, titleBadge);
+      pathNodes.appendChild(row);
+    });
+
+    zone.appendChild(pathNodes);
+    campaignMapContainer.appendChild(zone);
   }
 }
 
-function openDayStory(dayNumber) {
+function openDayStory(dayNumber, seasonId = selectedSeasonId) {
   pendingDayNumber = dayNumber;
+  pendingSeasonId = seasonId;
+  const season = getSeasonConfig(seasonId);
   const cfg = getDayConfig(dayNumber);
-  const diff = DIFFICULTIES[selectedDifficulty] ?? DIFFICULTIES.medium;
-  const goals = getScaledGoals(cfg, diff.id);
+  const goals = getScaledGoals(cfg, season.id);
+  const prevStars = cafeCampaign[season.id]?.[cfg.id] || 0;
 
-  if (storyDayPill) storyDayPill.textContent = `Day ${cfg.day} / 12`;
+  if (storyDayPill) {
+    storyDayPill.textContent = `${season.icon} รอบ ${season.id} · Day ${cfg.day} / ${DAYS_PER_SEASON}`;
+  }
   if (storyDialogTitle) storyDialogTitle.textContent = cfg.title;
   if (storySpeaker) storySpeaker.textContent = cfg.storySpeaker;
   if (storyText) storyText.textContent = cfg.storyText;
@@ -499,9 +564,9 @@ function openDayStory(dayNumber) {
   if (storyGoal2) storyGoal2.textContent = `${goals[1]} 🪙`;
   if (storyGoal3) storyGoal3.textContent = `${goals[2]} 🪙`;
   if (storyMetaLine) {
-    storyMetaLine.textContent = `🪑 ${cfg.tables} โต๊ะ · ⏱️ ${cfg.durationSec} วินาที · ความยาก: ${diff.label}`;
+    const replayNote = prevStars > 0 ? ` · สถิติเดิม ${'⭐'.repeat(prevStars)}` : '';
+    storyMetaLine.textContent = `🪑 ${cfg.tables} โต๊ะ · ⏱️ ${cfg.durationSec} วินาที · คำศัพท์ ${season.id} · ทิป ×${season.tipMultiplier}${replayNote}`;
   }
-  renderStoryLevelButtons();
 
   storyDialog?.showModal();
 }
@@ -824,7 +889,7 @@ function renderAlbum() {
   }
 }
 
-function applyUser(user, userDoc, clears) {
+function applyUser(user, userDoc) {
   currentStudent = { uid: user.uid, ...userDoc };
   if (!hasLocalMetaMutation) {
     cafeState = normalizeCafeState(userDoc);
@@ -833,9 +898,6 @@ function applyUser(user, userDoc, clears) {
   }
   favoriteIds = getFavoriteIds(userDoc, user.uid);
   userPill.textContent = userDoc?.callName || userDoc?.nickname || user.email;
-  clearedLevels = clears ? clearedLevelsFromClears(clears) : [];
-  unlockedLevels = getUnlockedLevels(userDoc, clearedLevels);
-  updateLevelSelectOptions();
   renderCafeMetaUI();
 
   if (!eventsBound) {
@@ -868,29 +930,14 @@ let shownState = null;
 
 requireLogin(
   async (firebaseUser, userDoc) => {
-    let clears = null;
-    try {
-      clears = await fetchMyClears(db, firebaseUser.uid);
-      writeCache(firebaseUser.uid, 'clears', clears);
-    } catch (err) {
-      console.warn('Could not fetch clears for cafe level unlock:', err);
-      clears = readCache(firebaseUser.uid, 'clears');
-    }
-    const state = {
-      userDoc,
-      levels: getUnlockedLevels(userDoc, clearedLevelsFromClears(clears ?? [])),
-    };
-    if (!isSameData(state, shownState) && !isGameRunning()) applyUser(firebaseUser, userDoc, clears);
+    const state = { userDoc };
+    if (!isSameData(state, shownState) && !isGameRunning()) applyUser(firebaseUser, userDoc);
     shownState = state;
   },
   {
     onCached(user, userDoc) {
-      const clears = readCache(user.uid, 'clears');
-      applyUser(user, userDoc, clears);
-      shownState = {
-        userDoc,
-        levels: getUnlockedLevels(userDoc, clearedLevelsFromClears(clears ?? [])),
-      };
+      applyUser(user, userDoc);
+      shownState = { userDoc };
     },
   },
 );
@@ -900,30 +947,6 @@ function isGameRunning() {
     Boolean(gameStageScreen && !gameStageScreen.hidden) ||
     Boolean(summaryScreen && !summaryScreen.hidden)
   );
-}
-
-function updateLevelSelectOptions() {
-  if (!selectLevel) return;
-  const options = selectLevel.querySelectorAll('option');
-  options.forEach((opt) => {
-    const val = opt.value;
-    if (val === 'all') return;
-    if (!unlockedLevels.includes(val)) {
-      opt.disabled = true;
-      if (!opt.textContent.includes('🔒')) {
-        opt.textContent += ' 🔒 (ยังไม่ปลดล็อก)';
-      }
-    } else {
-      opt.disabled = false;
-      opt.textContent = opt.textContent.replace(' 🔒 (ยังไม่ปลดล็อก)', '');
-    }
-  });
-  if (selectedLevel !== 'all' && !unlockedLevels.includes(selectedLevel)) {
-    saveLevel('A1');
-  } else {
-    selectLevel.value = selectedLevel;
-  }
-  renderStoryLevelButtons();
 }
 
 function selectShopTab(tabName) {
@@ -1370,7 +1393,10 @@ function setupEvents() {
   tabBtnMissions?.addEventListener('click', () => selectLobbyTab('missions'));
 
   btnQuickPlayDay?.addEventListener('click', () => {
-    openDayStory(nextPlayableDayNumber);
+    saveSelectedSeason(nextPlayableSeasonId);
+    renderSeasonSelector();
+    renderCampaignMap();
+    openDayStory(nextPlayableDayNumber, nextPlayableSeasonId);
   });
 
   btnOpenShop?.addEventListener('click', openShopModal);
@@ -1415,14 +1441,6 @@ function setupEvents() {
     handleDishInteract(btn);
   });
 
-  diffButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      saveDifficulty(btn.dataset.difficulty);
-      renderDifficultyButtons();
-      renderCampaignMap();
-    });
-  });
-
   shopTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
       selectShopTab(tab.dataset.tab || 'upgrade');
@@ -1431,23 +1449,9 @@ function setupEvents() {
     });
   });
 
-  storyLevelButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const lvl = btn.dataset.storyLevel;
-      if (!lvl || btn.disabled) return;
-      saveLevel(lvl);
-      renderStoryLevelButtons();
-    });
-  });
-
-  selectLevel?.addEventListener('change', () => {
-    saveLevel(selectLevel.value);
-    renderStoryLevelButtons();
-  });
-
   btnStartDay?.addEventListener('click', () => {
     storyDialog?.close();
-    startDayShift(pendingDayNumber);
+    startDayShift(pendingDayNumber, pendingSeasonId);
   });
 
   btnPauseShift?.addEventListener('click', () => pauseShift('pause'));
@@ -1473,16 +1477,18 @@ function setupEvents() {
   });
 
   btnNextDay?.addEventListener('click', () => {
-    const nextDay = Math.min(12, lastPlayedDay + 1);
+    if (!nextSummaryTarget) return;
+    const { seasonId, day } = nextSummaryTarget;
+    saveSelectedSeason(seasonId);
     summaryScreen.hidden = true;
     lobbyScreen.hidden = false;
     selectLobbyTab('map');
     renderCafeMetaUI();
-    openDayStory(nextDay);
+    openDayStory(day, seasonId);
   });
 
   btnReplay?.addEventListener('click', () => {
-    startDayShift(lastPlayedDay);
+    startDayShift(lastPlayedDay, lastPlayedSeasonId);
   });
 
   btnBackMap?.addEventListener('click', () => {
@@ -1609,27 +1615,21 @@ function launchCafeConfetti() {
   requestAnimationFrame(step);
 }
 
-function buildSmartWordPool(level) {
+function buildSmartWordPool(seasonId) {
   if (activeCategoryFilter === 'favorites') {
-    const favItems = getFavoriteVocabItems(favoriteIds).filter((w) =>
-      level === 'all' ? unlockedLevels.includes(w.level) : w.level === level,
-    );
+    const favItems = getFavoriteVocabItems(favoriteIds).filter((w) => w.level === seasonId);
     if (favItems.length >= 4) return favItems;
   } else if (activeCategoryFilter !== 'all') {
     const catItems = VOCAB_ITEMS.filter(
-      (w) =>
-        w.category === activeCategoryFilter &&
-        (level === 'all' ? unlockedLevels.includes(w.level) : w.level === level),
+      (w) => w.category === activeCategoryFilter && w.level === seasonId,
     );
     if (catItems.length >= 4) return catItems;
   }
 
-  const baseWords = getRandomWords(100, { level, allowedLevels: unlockedLevels });
+  const baseWords = getRandomWords(100, { level: seasonId, allowedLevels: [seasonId] });
   if (favoriteIds.length === 0) return baseWords;
 
-  const favItems = getFavoriteVocabItems(favoriteIds).filter((w) =>
-    level === 'all' ? unlockedLevels.includes(w.level) : w.level === level,
-  );
+  const favItems = getFavoriteVocabItems(favoriteIds).filter((w) => w.level === seasonId);
   if (favItems.length === 0) return baseWords;
 
   const seen = new Set();
@@ -1643,20 +1643,20 @@ function buildSmartWordPool(level) {
   return merged;
 }
 
-function startDayShift(dayNumber) {
-  const level = selectedLevel || selectLevel?.value || 'A1';
-  if (level !== 'all' && !unlockedLevels.includes(level)) {
+function startDayShift(dayNumber, seasonId = selectedSeasonId) {
+  if (!isDayUnlocked(dayNumber, cafeCampaign, seasonId)) {
     return;
   }
 
-  const wordPool = buildSmartWordPool(level);
+  const wordPool = buildSmartWordPool(seasonId);
   if (wordPool.length === 0) return;
 
   cleanupShift();
   lastPlayedDay = dayNumber;
+  lastPlayedSeasonId = seasonId;
   session = createDashSession({
     dayNumber,
-    difficultyId: selectedDifficulty,
+    seasonId,
     wordPool,
     upgrades: cafeUpgrades,
   });
@@ -1724,7 +1724,7 @@ function renderDashHUD() {
   if (!session) return;
   const rush = isRushHour(session);
 
-  if (hudDayPill) hudDayPill.textContent = `Day ${session.dayConfig.day} · ${session.difficulty.label}`;
+  if (hudDayPill) hudDayPill.textContent = `${session.season.icon} ${session.season.id} · Day ${session.dayConfig.day}`;
   if (hudClock) {
     hudClock.textContent = formatClock(session.remainingMs);
     hudClock.classList.toggle('urgent', rush);
@@ -1806,7 +1806,10 @@ async function finishDayShift() {
   cleanupShift();
 
   const summary = getDashSummary(session);
-  const prevBestStars = cafeCampaign[summary.dayId] || 0;
+  const sId = summary.seasonId;
+  const prevBestStars = cafeCampaign[sId]?.[summary.dayId] || 0;
+  const nextSeasonId = getNextSeasonId(sId);
+  const wasNextSeasonUnlocked = nextSeasonId ? isSeasonUnlocked(nextSeasonId, cafeCampaign) : true;
   const starBonus = calculateNewStarBonus(prevBestStars, summary.stars);
   const streakRes = recordStreakActivity(currentStudent?.streak);
 
@@ -1821,24 +1824,39 @@ async function finishDayShift() {
   };
 
   if (summary.stars > prevBestStars) {
-    cafeCampaign = { ...cafeCampaign, [summary.dayId]: summary.stars };
+    cafeCampaign = {
+      ...cafeCampaign,
+      [sId]: { ...(cafeCampaign[sId] || {}), [summary.dayId]: summary.stars },
+    };
+  }
+
+  const justUnlockedNextSeason = Boolean(
+    nextSeasonId && !wasNextSeasonUnlocked && isSeasonUnlocked(nextSeasonId, cafeCampaign),
+  );
+  if (justUnlockedNextSeason) {
+    saveSelectedSeason(nextSeasonId);
   }
 
   gameStageScreen.hidden = true;
   summaryScreen.hidden = false;
 
   if (receiptDayBadge) {
-    receiptDayBadge.textContent = `🧾 ใบเสร็จปิดร้าน · Day ${summary.day} (${summary.dayTitle})`;
+    receiptDayBadge.textContent = `🧾 ใบเสร็จปิดร้าน · ${sId} Day ${summary.day} (${summary.dayTitle})`;
   }
 
   if (summary.passed) {
     playSoundIfUnmuted(playStageClearSound);
-    if (summary.stars >= 2) launchCafeConfetti();
-    summaryIcon.textContent = summary.stars === 3 ? '👑' : '🎉';
-    summaryTitle.textContent =
-      summary.stars === 3
-        ? 'สุดยอดเซียนคาเฟ่! คว้า 3 ดาวเต็ม!'
-        : `ผ่าน Day ${summary.day} แล้ว! ปลดล็อกวันถัดไป!`;
+    if (summary.stars >= 2 || justUnlockedNextSeason) launchCafeConfetti();
+    summaryIcon.textContent = justUnlockedNextSeason || summary.stars === 3 ? '👑' : '🎉';
+    if (justUnlockedNextSeason) {
+      summaryTitle.textContent = `🎊 ผ่านด่านสุดท้าย ${sId}! ปลดล็อกรอบคำศัพท์ ${nextSeasonId} แล้ว!`;
+    } else if (summary.stars === 3) {
+      summaryTitle.textContent = 'สุดยอดเซียนคาเฟ่! คว้า 3 ดาวเต็ม!';
+    } else if (summary.day < DAYS_PER_SEASON) {
+      summaryTitle.textContent = `ผ่าน ${sId} Day ${summary.day} แล้ว! ปลดล็อกวันถัดไป!`;
+    } else {
+      summaryTitle.textContent = `ผ่านด่านสุดท้ายของรอบ ${sId} แล้ว! สุดยอดมาก!`;
+    }
   } else {
     playSoundIfUnmuted(playStageFailedSound);
     summaryIcon.textContent = '🥺';
@@ -1865,16 +1883,33 @@ async function finishDayShift() {
   if (sumAccuracy) sumAccuracy.textContent = `${summary.accuracy}%`;
   if (sumCombo) sumCombo.textContent = `${summary.maxStreak}x`;
 
+  nextSummaryTarget = null;
   if (btnNextDay) {
-    const hasNext = summary.day < 12 && isDayUnlocked(summary.day + 1, cafeCampaign);
-    btnNextDay.hidden = !hasNext;
-    if (hasNext) btnNextDay.textContent = `➡️ เปิดร้าน Day ${summary.day + 1}`;
+    if (summary.day < DAYS_PER_SEASON && isDayUnlocked(summary.day + 1, cafeCampaign, sId)) {
+      nextSummaryTarget = { seasonId: sId, day: summary.day + 1 };
+      btnNextDay.hidden = false;
+      btnNextDay.textContent = `➡️ เปิดร้าน ${sId} · Day ${summary.day + 1}`;
+    } else if (nextSeasonId && isSeasonUnlocked(nextSeasonId, cafeCampaign)) {
+      nextSummaryTarget = { seasonId: nextSeasonId, day: 1 };
+      btnNextDay.hidden = false;
+      btnNextDay.textContent = `🌟 ลุยรอบใหม่ ${nextSeasonId} · Day 1!`;
+    } else {
+      btnNextDay.hidden = true;
+    }
   }
 
   if (summaryUnlockBox) {
+    const unlockNotes = [];
+    if (justUnlockedNextSeason) {
+      const nextSeasonCfg = getSeasonConfig(nextSeasonId);
+      unlockNotes.push(`🔓 ปลดล็อก ${nextSeasonCfg.icon} ${nextSeasonCfg.title} (${nextSeasonCfg.badge} · ทิป ×${nextSeasonCfg.tipMultiplier})!`);
+    }
     if (newlyUnlockedCustomers.length > 0) {
       const names = newlyUnlockedCustomers.map((c) => `${c.emoji} ${c.name}`).join(', ');
-      summaryUnlockBox.textContent = `✨ ปลดล็อกลูกค้าใหม่ในสมุดสะสม: ${names}!`;
+      unlockNotes.push(`✨ ปลดล็อกลูกค้าใหม่ในสมุดสะสม: ${names}!`);
+    }
+    if (unlockNotes.length > 0) {
+      summaryUnlockBox.textContent = unlockNotes.join(' ');
       summaryUnlockBox.hidden = false;
     } else {
       summaryUnlockBox.hidden = true;

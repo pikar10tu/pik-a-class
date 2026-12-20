@@ -41,7 +41,7 @@
           <h1 class="summary-title cafe-lobby-title">Animal Cafe Dash 🐾☕</h1>
           <div class="cafe-lobby-pills">
             <p id="lobby-theme-label" class="cafe-theme-pill">☕ คาเฟ่ไม้ญี่ปุ่น</p>
-            <span class="cafe-star-total-pill">⭐ <strong id="lobby-stars-total">0</strong> / 36</span>
+            <span class="cafe-star-total-pill">⭐ <strong id="lobby-stars-total">0</strong> / 240</span>
           </div>
         </div>
       </div>
@@ -66,26 +66,34 @@
       <!-- Segmented Lobby Tabs (Mobile + Desktop clean separation) -->
       <div class="lobby-tabs" role="tablist" aria-label="เมนูร้านคาเฟ่">
         <button type="button" id="tab-btn-map" class="lobby-tab active" data-lobby-tab="map" role="tab" aria-selected="true" aria-controls="panel-lobby-map">
-          🗺️ แผนที่ 12 วัน
+          🗺️ แผนที่ด่าน (80 ด่าน)
         </button>
         <button type="button" id="tab-btn-missions" class="lobby-tab" data-lobby-tab="missions" role="tab" aria-selected="false" aria-controls="panel-lobby-missions">
-          📋 ภารกิจ & ตั้งค่า
+          📋 ภารกิจประจำวัน
           <span id="daily-claimable-badge" class="daily-ready-badge" hidden>รางวัลรอรับ! 🎁</span>
         </button>
       </div>
 
-      <!-- Tab Panel 1: 12-Day Story Campaign Map -->
+      <!-- Tab Panel 1: 4-Season x 20-Day Game World Map -->
       <div id="panel-lobby-map" class="lobby-tab-panel" role="tabpanel" aria-labelledby="tab-btn-map">
+        <!-- 4 CEFR Season Tabs (A1 -> A2 -> B1 -> B2) -->
+        <div id="season-selector-bar" class="season-selector-bar" role="tablist" aria-label="เลือกรอบระดับคำศัพท์"></div>
+        <div id="season-banner-card" class="season-banner-card">
+          <div id="season-banner-title" class="season-banner-title">🌱 รอบที่ 1: คาเฟ่เริ่มต้น (คำศัพท์ A1)</div>
+          <div id="season-banner-sub" class="season-banner-sub">ผ่าน Day 20 เพื่อปลดล็อกรอบถัดไปพร้อมคำศัพท์ที่ยากขึ้น!</div>
+        </div>
+
+        <div id="cafe-category-banner" class="cafe-category-banner" hidden style="margin-bottom: 10px;">
+          <span id="cafe-category-label">📚 เสิร์ฟเฉพาะหมวด: ทั้งหมด</span>
+          <button type="button" id="btn-clear-category" class="btn-clear-cat">✕ ทุกหมวด</button>
+        </div>
+
         <div class="campaign-map-section">
-          <div class="campaign-map-header">
-            <h2 class="campaign-map-title">🗺️ เส้นทางเปิดร้าน 12 วัน</h2>
-            <span class="campaign-map-hint">แตะเลือกวันเพื่อเปิดร้านเก็บ 3 ดาว!</span>
-          </div>
-          <div id="campaign-map-container" class="campaign-chapters"></div>
+          <div id="campaign-map-container" class="game-world-map"></div>
         </div>
       </div>
 
-      <!-- Tab Panel 2: Daily Orders & Difficulty/Vocab Settings -->
+      <!-- Tab Panel 2: Daily Orders -->
       <div id="panel-lobby-missions" class="lobby-tab-panel" role="tabpanel" aria-labelledby="tab-btn-missions" hidden>
         <div class="cafe-daily-box">
           <div class="cafe-daily-header">
@@ -93,39 +101,6 @@
             <span class="cafe-daily-sub">รับเหรียญโบนัสทุกวัน</span>
           </div>
           <div id="daily-orders-list" class="daily-orders-list"></div>
-        </div>
-
-        <div class="dash-settings-box">
-          <div class="dash-difficulty-group" role="radiogroup" aria-label="เลือกระดับความยาก">
-            <button type="button" class="diff-btn" data-difficulty="easy" role="radio" aria-checked="false">
-              <span class="diff-title">🌱 ง่าย</span>
-              <span class="diff-sub">รอนาน สบายๆ</span>
-            </button>
-            <button type="button" class="diff-btn active" data-difficulty="medium" role="radio" aria-checked="true">
-              <span class="diff-title">⚡ กลาง</span>
-              <span class="diff-sub">สนุกกำลังดี</span>
-            </button>
-            <button type="button" class="diff-btn" data-difficulty="hard" role="radio" aria-checked="false">
-              <span class="diff-title">🔥 ยาก</span>
-              <span class="diff-sub">ทิป ×1.5!</span>
-            </button>
-          </div>
-
-          <label class="dash-level-row" for="select-level">
-            <span>📚 คลังศัพท์ที่ใช้:</span>
-            <select id="select-level" class="dash-level-select">
-              <option value="A1" selected>ระดับ A1 (เริ่มต้น)</option>
-              <option value="A2">ระดับ A2 (ประถมปลาย–ม.ต้น)</option>
-              <option value="B1">ระดับ B1 (ม.ต้น–ม.ปลาย)</option>
-              <option value="B2">ระดับ B2 (เตรียมสอบ)</option>
-              <option value="all">ผสมทุกระดับที่ปลดล็อก (A1–B2)</option>
-            </select>
-          </label>
-
-          <div id="cafe-category-banner" class="cafe-category-banner" hidden>
-            <span id="cafe-category-label">📚 เสิร์ฟเฉพาะหมวด: ทั้งหมด</span>
-            <button type="button" id="btn-clear-category" class="btn-clear-cat">✕ ทุกหมวด</button>
-          </div>
         </div>
       </div>
     </section>
@@ -262,7 +237,7 @@
           🛍️ อัปเกรดร้าน
         </button>
         <button type="button" id="btn-back-map" class="chip-btn summary-back-map-btn">
-          🗺️ แผนที่ 12 วัน
+          🗺️ แผนที่ด่าน
         </button>
       </div>
     </section>
@@ -290,18 +265,7 @@
         <div class="story-goal-item"><span>⭐⭐⭐ เซียนคาเฟ่</span><strong id="story-goal-3">80 🪙</strong></div>
       </div>
 
-      <p id="story-meta-line" class="story-meta-line">🪑 1 โต๊ะ · ⏱️ 50 วินาที · โหมดกลาง</p>
-
-      <div class="story-level-picker">
-        <span class="story-level-label">📚 เลือกระดับคำศัพท์สำหรับรอบนี้:</span>
-        <div id="story-level-group" class="story-level-group" role="radiogroup" aria-label="เลือกระดับคำศัพท์">
-          <button type="button" class="story-lvl-btn active" data-story-level="A1" role="radio" aria-checked="true">A1</button>
-          <button type="button" class="story-lvl-btn" data-story-level="A2" role="radio" aria-checked="false">A2</button>
-          <button type="button" class="story-lvl-btn" data-story-level="B1" role="radio" aria-checked="false">B1</button>
-          <button type="button" class="story-lvl-btn" data-story-level="B2" role="radio" aria-checked="false">B2</button>
-          <button type="button" class="story-lvl-btn" data-story-level="all" role="radio" aria-checked="false">ผสมทั้งหมด</button>
-        </div>
-      </div>
+      <p id="story-meta-line" class="story-meta-line">🪑 1 โต๊ะ · ⏱️ 50 วินาที · คำศัพท์ A1</p>
 
       <button type="button" id="btn-start-day" class="btn-cafe-hero story-start-btn" autofocus>
         🚀 เปิดร้านเลย!
