@@ -8,6 +8,7 @@ describe('mascotSrc', () => {
 
   it('falls back to the normal pose for an unknown mood', () => {
     expect(mascotSrc('confused', '/pik-a-class/')).toBe('/pik-a-class/mascot/normal.png');
+    expect(mascotSrc('smile', '/pik-a-class/', 'webp')).toBe('/pik-a-class/mascot/normal.webp');
   });
 
   it('lists every mood the app uses', () => {

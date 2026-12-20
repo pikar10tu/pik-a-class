@@ -5,6 +5,7 @@ import { CATEGORIES, getVocabList } from '../lib/vocab-data.js';
 import { attachUiSounds } from '../lib/ui-sound.js';
 import { getBangkokDateKey } from '../lib/cafe-meta.js';
 import { recordStreakActivity, addCoinsCapped } from '../lib/streak.js';
+import { recordDailyGoalActivity } from '../lib/daily-goal.js';
 import { patchSessionUserDoc } from '../lib/cache-writes.js';
 import {
   getFavoriteIds,
@@ -16,25 +17,33 @@ import {
 import { fetchMyClears } from '../lib/stage-io.js';
 import { clearedLevelsFromClears, getUnlockedLevels } from '../lib/user-profile.js';
 import { readCache, writeCache, isSameData } from '../lib/local-cache.js';
-import { readTier } from '../lib/queries.js';
+
+const GRID_PAGE_SIZE = 48;
 
 let currentUid = null;
 let currentUserDoc = null;
 let favoriteIds = [];
+let masteryMap = {};
 let currentLevel = 'all';
 let currentCategory = 'all';
+let currentMastery = 'all';
 let currentSearch = '';
 let currentDeck = [];
 let deckIndex = 0;
 let isFlipped = false;
+let visibleGridLimit = GRID_PAGE_SIZE;
 let unlockedLevels = ['A1'];
 let clearedLevels = [];
 
 // DOM Elements
 const userPill = document.getElementById('user-pill');
 const categoryFilterRow = document.getElementById('category-filter-row');
+const masteryFilterRow = document.getElementById('mastery-filter-row');
 const favFilterCount = document.getElementById('fav-filter-count');
 const searchInput = document.getElementById('vocab-search');
+const btnToggleFilters = document.getElementById('btn-toggle-filters');
+const collapsibleFilters = document.getElementById('vocab-collapsible-filters');
+
 const flashcardScene = document.getElementById('flashcard-scene');
 const flashcardInner = document.getElementById('flashcard-inner');
 
@@ -43,6 +52,7 @@ const cardPos = document.getElementById('card-pos');
 const cardCatBadge = document.getElementById('card-cat-badge');
 const cardCatBadgeBack = document.getElementById('card-cat-badge-back');
 const cardLvlBadge = document.getElementById('card-lvl-badge');
+const cardMasteryBadge = document.getElementById('card-mastery-badge');
 const cardThai = document.getElementById('card-thai');
 const cardExampleEn = document.getElementById('card-example-en');
 const cardExampleTh = document.getElementById('card-example-th');
@@ -54,14 +64,62 @@ const btnPrevCard = document.getElementById('btn-prev-card');
 const btnNextCard = document.getElementById('btn-next-card');
 const btnShuffleDeck = document.getElementById('btn-shuffle-deck');
 const btnAudioFront = document.getElementById('btn-audio-front');
+const btnAudioExample = document.getElementById('btn-audio-example');
+const btnMarkReview = document.getElementById('btn-mark-review');
+const btnMarkKnown = document.getElementById('btn-mark-known');
+
+const vocabMasterySummary = document.getElementById('vocab-mastery-summary');
+const deckMasteryRatio = document.getElementById('deck-mastery-ratio');
+const vocabMasteryProgressbar = document.getElementById('vocab-mastery-progressbar');
+const vocabMasteryFill = document.getElementById('vocab-mastery-fill');
+
 const totalWordsCount = document.getElementById('total-words-count');
+const gridShowingCount = document.getElementById('grid-showing-count');
 const vocabGrid = document.getElementById('vocab-grid');
+const vocabGridPagination = document.getElementById('vocab-grid-pagination');
+const btnLoadMoreGrid = document.getElementById('btn-load-more-grid');
 const cafeHeroLink = document.querySelector('.btn-cafe-hero');
+const liveRegion = document.getElementById('vocab-live');
 
 attachUiSounds();
 
 const flippedWordIds = new Set();
 let flashcardRewardClaimed = false;
+
+function announce(text) {
+  if (!liveRegion) return;
+  liveRegion.textContent = '';
+  requestAnimationFrame(() => {
+    liveRegion.textContent = text;
+  });
+}
+
+function masteryStorageKey(uid) {
+  const safeUid = typeof uid === 'string' && uid.trim() ? uid.trim() : 'guest';
+  return `pik_vocab_mastery_${safeUid}`;
+}
+
+function loadMasteryMap(uid) {
+  try {
+    const raw = localStorage.getItem(masteryStorageKey(uid));
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
+    const clean = {};
+    for (const [k, v] of Object.entries(parsed)) {
+      if (v === 'known' || v === 'review') clean[k] = v;
+    }
+    return clean;
+  } catch {
+    return {};
+  }
+}
+
+function saveMasteryMap(uid, map) {
+  try {
+    localStorage.setItem(masteryStorageKey(uid), JSON.stringify(map));
+  } catch {}
+}
 
 async function checkFlashcardDailyReward() {
   if (flashcardRewardClaimed || !currentUid || flippedWordIds.size < 10) return;
@@ -97,9 +155,9 @@ async function checkFlashcardDailyReward() {
   }
 }
 
-// Web Speech API for Pronunciation
+// Web Speech API for Pronunciation (Preserved Public Export)
 export function speakWord(text) {
-  if (!('speechSynthesis' in window)) return;
+  if (!text || typeof window === 'undefined' || !('speechSynthesis' in window)) return;
   window.speechSynthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = 'en-US';
@@ -113,7 +171,11 @@ function applyUser(user, userDoc, clears) {
   currentUid = user.uid;
   currentUserDoc = userDoc;
   favoriteIds = getFavoriteIds(userDoc, currentUid);
-  userPill.textContent = userDoc?.callName || userDoc?.nickname || user.email;
+  masteryMap = loadMasteryMap(currentUid);
+
+  if (userPill) {
+    userPill.textContent = userDoc?.callName || userDoc?.nickname || user.email;
+  }
   if (favFilterCount) favFilterCount.textContent = `(${favoriteIds.length})`;
 
   clearedLevels = clears ? clearedLevelsFromClears(clears) : [];
@@ -170,6 +232,21 @@ function renderLevelFilterButtons() {
   });
 }
 
+function buildTextWithStrong(parent, segments) {
+  parent.replaceChildren();
+  for (const seg of segments) {
+    if (typeof seg === 'string') {
+      parent.appendChild(document.createTextNode(seg));
+    } else if (seg.br) {
+      parent.appendChild(document.createElement('br'));
+    } else if (seg.strong) {
+      const strong = document.createElement('strong');
+      strong.textContent = seg.strong;
+      parent.appendChild(strong);
+    }
+  }
+}
+
 function openVocabLockDialog(targetLevel) {
   const dialog = document.getElementById('lock-dialog');
   const badge = document.getElementById('lock-dialog-badge');
@@ -184,32 +261,40 @@ function openVocabLockDialog(targetLevel) {
       if (icon) icon.textContent = '🎉✨';
       if (title) title.textContent = 'พิชิตด่าน A1 ครบแล้ว! ขอปลดศัพท์ A2 ฟรี';
       if (text) {
-        text.innerHTML = `
-          เก่งมากเลยครับ! คุณเล่นผ่านด่าน A1 ครบ 20 ด่านแล้ว<br>
-          แคปภาพหน้าจอสรุปหรือด่านที่ผ่านส่งมาทาง LINE หาพี่ปิ๊ก แล้วพี่ปิ๊กจะเปิดทั้ง<strong>เกาะ A2 และคลังคำศัพท์ระดับ A2 ให้เรียนฟรี</strong> ทันทีเลยครับ! 🚀
-        `;
+        buildTextWithStrong(text, [
+          'เก่งมากเลยครับ! คุณเล่นผ่านด่าน A1 ครบ 20 ด่านแล้ว',
+          { br: true },
+          'แคปภาพหน้าจอสรุปหรือด่านที่ผ่านส่งมาทาง LINE หาพี่ปิ๊ก แล้วพี่ปิ๊กจะเปิดทั้ง',
+          { strong: 'เกาะ A2 และคลังคำศัพท์ระดับ A2 ให้เรียนฟรี' },
+          ' ทันทีเลยครับ! 🚀',
+        ]);
       }
     } else {
       if (badge) badge.textContent = '🔒 ระดับ A2';
       if (icon) icon.textContent = '🔒📖';
       if (title) title.textContent = 'คำศัพท์ระดับ A2 ยังล็อกอยู่ครับ';
       if (text) {
-        text.innerHTML = `
-          คลังคำศัพท์และด่านระดับ A2 จะปลดล็อกหลังจากคุณเล่นผ่าน<strong>ด่านระดับ A1 ครบ 20 ด่าน</strong><br>
-          ตอนนี้ลุยด่าน A1 ให้ชำนาญก่อนนะค้าบ เก่งขึ้นแน่นอน! 💪
-        `;
+        buildTextWithStrong(text, [
+          'คลังคำศัพท์และด่านระดับ A2 จะปลดล็อกหลังจากคุณเล่นผ่าน',
+          { strong: 'ด่านระดับ A1 ครบ 20 ด่าน' },
+          { br: true },
+          'ตอนนี้ลุยด่าน A1 ให้ชำนาญก่อนนะค้าบ เก่งขึ้นแน่นอน! 💪',
+        ]);
       }
     }
   } else {
-    // B1 or B2
-    if (badge) badge.textContent = `⭐ ระดับ ${targetLevel} (Full Tier)`;
+    // B1 or B2 — Kid-friendly Thai copy (no raw "Full Tier" / "Free Tier")
+    if (badge) badge.textContent = `⭐ ระดับ ${targetLevel} (เนื้อหาพิเศษ)`;
     if (icon) icon.textContent = '👑💎';
-    if (title) title.textContent = `คำศัพท์ระดับ ${targetLevel} สำหรับ Full Tier`;
+    if (title) title.textContent = `ปลดล็อกคลังคำศัพท์เต็มรูปแบบ (${targetLevel})`;
     if (text) {
-      text.innerHTML = `
-        คลังคำศัพท์และบทเรียนระดับ ${targetLevel} เป็นเนื้อหาระดับเข้มข้นสำหรับผู้เรียนแบบ <strong>Full Tier</strong> หรือคอร์สเรียนกับพี่ปิ๊ก<br>
-        หากสนใจสมัครเรียนหรือสอบถามรายละเอียด ทัก LINE สอบถามพี่ปิ๊กได้เลยครับ ยินดีดูแลเสมอครับ! 😊
-      `;
+      buildTextWithStrong(text, [
+        `สิทธิ์ทดลองเรียนเปิดให้ฝึกคำศัพท์ระดับเริ่มต้น ส่วนคำศัพท์และบทเรียนระดับ ${targetLevel} อยู่ในแพ็กเกจ `,
+        { strong: 'ปลดล็อกคลังคำศัพท์เต็มรูปแบบ' },
+        ' หรือคอร์สเรียนกับพี่ปิ๊ก',
+        { br: true },
+        'หากสนใจสมัครเรียนหรือสอบถามรายละเอียด ทัก LINE สอบถามพี่ปิ๊กได้เลยครับ ยินดีดูแลเสมอ! 😊',
+      ]);
     }
   }
 
@@ -222,6 +307,20 @@ function setupLockDialog() {
   const closeBtn = document.getElementById('lock-dialog-close');
   closeX?.addEventListener('click', () => dialog?.close());
   closeBtn?.addEventListener('click', () => dialog?.close());
+
+  if (dialog && !('closedBy' in HTMLDialogElement.prototype)) {
+    dialog.addEventListener('click', (e) => {
+      if (e.target !== dialog) return;
+      const card = dialog.querySelector('.lock-dialog-card');
+      const rect = (card || dialog).getBoundingClientRect();
+      const inside =
+        rect.top <= e.clientY &&
+        e.clientY <= rect.top + rect.height &&
+        rect.left <= e.clientX &&
+        e.clientX <= rect.left + rect.width;
+      if (!inside) dialog.close();
+    });
+  }
 }
 
 function setupCategoryFilters() {
@@ -235,32 +334,79 @@ function setupCategoryFilters() {
   }
 }
 
-function updateDeck({ shuffle = false } = {}) {
+function getBaseFilteredDeck({ shuffle = false } = {}) {
+  let list;
   if (currentCategory === 'favorites') {
     const baseList = getVocabList({
       level: currentLevel,
       allowedLevels: unlockedLevels,
       search: currentSearch,
     });
-    currentDeck = filterFavorites(baseList, favoriteIds);
+    list = filterFavorites(baseList, favoriteIds);
   } else {
-    currentDeck = getVocabList({
+    list = getVocabList({
       level: currentLevel,
       allowedLevels: unlockedLevels,
       category: currentCategory,
       search: currentSearch,
       shuffle,
     });
-    // หากไม่ได้สุ่ม ให้จัดคำที่ fav ขึ้นมาอยู่อันดับแรกเสมอ
     if (!shuffle) {
-      currentDeck = sortVocabWithFavoritesFirst(currentDeck, favoriteIds);
+      list = sortVocabWithFavoritesFirst(list, favoriteIds);
     }
   }
+  return list;
+}
 
-  deckIndex = 0;
+function updateMasteryProgress(baseDeck) {
+  const allUnlockedPool = getVocabList({ allowedLevels: unlockedLevels });
+  const totalKnownAll = allUnlockedPool.filter((item) => masteryMap[item.id] === 'known').length;
+  if (vocabMasterySummary) {
+    vocabMasterySummary.textContent = `จำได้แล้ว ${totalKnownAll} / ${allUnlockedPool.length} คำ`;
+  }
+
+  const deckPool = baseDeck || getBaseFilteredDeck();
+  const knownInDeck = deckPool.filter((item) => masteryMap[item.id] === 'known').length;
+  const totalInDeck = deckPool.length;
+  const pct = totalInDeck > 0 ? Math.min(100, Math.round((knownInDeck / totalInDeck) * 100)) : 0;
+
+  if (deckMasteryRatio) {
+    deckMasteryRatio.textContent = `${knownInDeck} / ${totalInDeck} คำ (${pct}%)`;
+  }
+  if (vocabMasteryProgressbar) {
+    vocabMasteryProgressbar.setAttribute('aria-valuenow', String(pct));
+  }
+  if (vocabMasteryFill) {
+    vocabMasteryFill.style.width = `${pct}%`;
+  }
+}
+
+function updateDeck({ shuffle = false, resetLimit = true, keepIndex = false } = {}) {
+  const baseDeck = getBaseFilteredDeck({ shuffle });
+
+  if (currentMastery === 'known') {
+    currentDeck = baseDeck.filter((item) => masteryMap[item.id] === 'known');
+  } else if (currentMastery === 'unmastered') {
+    currentDeck = baseDeck.filter((item) => masteryMap[item.id] !== 'known');
+  } else {
+    currentDeck = baseDeck;
+  }
+
+  if (!keepIndex) {
+    deckIndex = 0;
+  } else if (currentDeck.length === 0) {
+    deckIndex = 0;
+  } else if (deckIndex >= currentDeck.length) {
+    deckIndex = 0;
+  }
+
+  if (resetLimit) {
+    visibleGridLimit = GRID_PAGE_SIZE;
+  }
+
   resetFlipInstantly();
 
-  totalWordsCount.textContent = currentDeck.length;
+  if (totalWordsCount) totalWordsCount.textContent = String(currentDeck.length);
   if (cafeHeroLink) {
     if (currentCategory && currentCategory !== 'all') {
       cafeHeroLink.href = `./cafe.html?category=${encodeURIComponent(currentCategory)}`;
@@ -270,22 +416,50 @@ function updateDeck({ shuffle = false } = {}) {
           : '☕ เอาหมวดนี้ไปเปิดร้าน Cafe!';
     } else {
       cafeHeroLink.href = './cafe.html';
-      cafeHeroLink.textContent = '☕ เปิดร้าน Animal Cafe';
+      cafeHeroLink.textContent = '☕ เล่นเกม Animal Cafe';
     }
   }
+
+  updateMasteryProgress(baseDeck);
   renderCurrentCard();
   renderGrid();
 }
 
+function syncFaceTabOrder() {
+  if (flashcardScene) {
+    flashcardScene.setAttribute('aria-pressed', isFlipped ? 'true' : 'false');
+  }
+  if (btnFavFront) btnFavFront.tabIndex = isFlipped ? -1 : 0;
+  if (btnAudioFront) btnAudioFront.tabIndex = isFlipped ? -1 : 0;
+  if (btnFavBack) btnFavBack.tabIndex = isFlipped ? 0 : -1;
+  if (btnAudioExample) btnAudioExample.tabIndex = isFlipped ? 0 : -1;
+}
+
 // เปลี่ยนการ์ดขณะเปิดคำแปลค้างไว้: พลิกกลับหน้าหน้าแบบทันที (ไม่มีแอนิเมชัน) ก่อนเปลี่ยนคำ
-// ถ้าพลิกกลับช้าๆ 0.6 วิ ตามปกติ จะเห็นคำแปลของคำถัดไปที่หลังการ์ดแวบหนึ่ง = เฉลยก่อนเดา
 function resetFlipInstantly() {
-  if (!isFlipped && !flashcardInner.classList.contains('flipped')) return;
   isFlipped = false;
+  syncFaceTabOrder();
+  if (!flashcardInner.classList.contains('flipped')) return;
   flashcardInner.style.transition = 'none';
   flashcardInner.classList.remove('flipped');
-  void flashcardInner.offsetWidth; // บังคับ reflow ให้สถานะไม่มี transition มีผลก่อนคืนค่า
+  void flashcardInner.offsetWidth;
   flashcardInner.style.transition = '';
+}
+
+function setFlippedState(nextFlipped) {
+  if (currentDeck.length === 0) return;
+  isFlipped = Boolean(nextFlipped);
+  flashcardInner.classList.toggle('flipped', isFlipped);
+  syncFaceTabOrder();
+
+  if (isFlipped && currentDeck[deckIndex]?.id) {
+    const wordId = currentDeck[deckIndex].id;
+    if (!flippedWordIds.has(wordId)) {
+      flippedWordIds.add(wordId);
+      recordDailyGoalActivity(currentUid, 1);
+      checkFlashcardDailyReward();
+    }
+  }
 }
 
 function renderCurrentCard() {
@@ -295,11 +469,28 @@ function renderCurrentCard() {
     cardCatBadge.textContent = '—';
     cardCatBadgeBack.textContent = '—';
     cardLvlBadge.textContent = '—';
-    cardThai.textContent = currentCategory === 'favorites' ? 'ยังไม่มีคำศัพท์ที่บันทึกไว้ในหมวดนี้' : 'ลองเปลี่ยนตัวกรองหรือคำค้นหา';
+    if (cardMasteryBadge) cardMasteryBadge.hidden = true;
+    cardThai.textContent =
+      currentCategory === 'favorites'
+        ? 'ยังไม่มีคำศัพท์ที่บันทึกไว้ในหมวดนี้'
+        : currentMastery === 'known'
+          ? 'ยังไม่มีคำศัพท์ที่ทำเครื่องหมายว่าจำได้แล้ว'
+          : 'ลองเปลี่ยนตัวกรองหรือคำค้นหา';
     cardExampleEn.textContent = '';
     cardExampleTh.textContent = '';
     cardCounter.textContent = '0 / 0';
     updateFlashcardFavButton(false);
+    if (btnMarkReview) {
+      btnMarkReview.disabled = true;
+      btnMarkReview.setAttribute('aria-pressed', 'false');
+    }
+    if (btnMarkKnown) {
+      btnMarkKnown.disabled = true;
+      btnMarkKnown.setAttribute('aria-pressed', 'false');
+    }
+    if (btnAudioFront) btnAudioFront.disabled = true;
+    if (btnAudioExample) btnAudioExample.disabled = true;
+    syncFaceTabOrder();
     return;
   }
 
@@ -317,6 +508,34 @@ function renderCurrentCard() {
 
   const fav = isFavorite(favoriteIds, item.id);
   updateFlashcardFavButton(fav);
+
+  const status = masteryMap[item.id] || null;
+  if (cardMasteryBadge) {
+    if (status === 'known') {
+      cardMasteryBadge.hidden = false;
+      cardMasteryBadge.className = 'card-mastery-badge';
+      cardMasteryBadge.textContent = '✓ จำได้แล้ว';
+    } else if (status === 'review') {
+      cardMasteryBadge.hidden = false;
+      cardMasteryBadge.className = 'card-mastery-badge is-review';
+      cardMasteryBadge.textContent = '↻ ทบทวนอีก';
+    } else {
+      cardMasteryBadge.hidden = true;
+    }
+  }
+
+  if (btnMarkReview) {
+    btnMarkReview.disabled = false;
+    btnMarkReview.setAttribute('aria-pressed', status === 'review' ? 'true' : 'false');
+  }
+  if (btnMarkKnown) {
+    btnMarkKnown.disabled = false;
+    btnMarkKnown.setAttribute('aria-pressed', status === 'known' ? 'true' : 'false');
+  }
+  if (btnAudioFront) btnAudioFront.disabled = false;
+  if (btnAudioExample) btnAudioExample.disabled = !item.example;
+
+  syncFaceTabOrder();
 }
 
 function updateFlashcardFavButton(fav) {
@@ -339,8 +558,36 @@ async function handleToggleFavorite(vocabId) {
     favFilterCount.textContent = `(${favoriteIds.length})`;
   }
   if (currentCategory === 'favorites') {
-    updateDeck();
+    updateDeck({ keepIndex: true });
   } else {
+    renderCurrentCard();
+    renderGrid();
+  }
+}
+
+function markCurrentCardMastery(status) {
+  if (currentDeck.length === 0) return;
+  const item = currentDeck[deckIndex];
+  if (!item) return;
+
+  masteryMap[item.id] = status;
+  saveMasteryMap(currentUid, masteryMap);
+  recordDailyGoalActivity(currentUid, 1);
+
+  announce(
+    status === 'known'
+      ? `บันทึกว่าจำคำศัพท์ ${item.word} ได้แล้ว`
+      : `เพิ่มคำศัพท์ ${item.word} เข้าคิวทบทวนอีก`,
+  );
+
+  if (currentMastery !== 'all') {
+    updateDeck({ resetLimit: false, keepIndex: true });
+  } else {
+    if (currentDeck.length > 1) {
+      deckIndex = (deckIndex + 1) % currentDeck.length;
+    }
+    resetFlipInstantly();
+    updateMasteryProgress();
     renderCurrentCard();
     renderGrid();
   }
@@ -350,41 +597,83 @@ function renderGrid() {
   vocabGrid.replaceChildren();
 
   if (currentDeck.length === 0) {
+    if (gridShowingCount) gridShowingCount.textContent = '';
+    if (vocabGridPagination) vocabGridPagination.hidden = true;
     const p = document.createElement('p');
-    p.style.cssText = 'grid-column: 1 / -1; text-align: center; color: var(--color-muted); padding: 20px;';
-    p.textContent = currentCategory === 'favorites' ? 'ยังไม่มีคำศัพท์ที่บันทึกไว้' : 'ไม่พบคำศัพท์ที่ตรงกับเงื่อนไข';
+    p.className = 'vocab-grid-empty';
+    p.textContent =
+      currentCategory === 'favorites'
+        ? 'ยังไม่มีคำศัพท์ที่บันทึกไว้'
+        : 'ไม่พบคำศัพท์ที่ตรงกับเงื่อนไข';
     vocabGrid.appendChild(p);
     return;
   }
 
-  for (const item of currentDeck) {
-    const fav = isFavorite(favoriteIds, item.id);
-    const card = document.createElement('div');
-    card.className = `vocab-grid-card ${fav ? 'is-fav' : ''}`;
-    card.innerHTML = `
-      <div class="vocab-grid-header">
-        <span class="vocab-grid-word">${item.word}</span>
-        <div class="grid-card-meta-right">
-          <span style="font-size: 0.75rem; color: #64748b;">${item.pos} • ${item.level}</span>
-          <button type="button" class="grid-card-fav-btn ${fav ? 'active' : ''}" data-id="${item.id}" title="${fav ? 'ถอนคำที่บันทึก' : 'บันทึกคำโปรด'}" aria-label="Favorite ${item.word}">
-            ${fav ? '⭐' : '☆'}
-          </button>
-        </div>
-      </div>
-      <div class="vocab-grid-thai">${item.thai}</div>
-      <div style="font-size: 0.75rem; color: #64748b; margin-top: 4px;">${item.example}</div>
-    `;
+  const visibleItems = currentDeck.slice(0, visibleGridLimit);
+  if (gridShowingCount) {
+    gridShowingCount.textContent = `แสดง ${visibleItems.length} จาก ${currentDeck.length} คำ`;
+  }
 
-    // Click favorite star button on grid card
-    const favBtn = card.querySelector('.grid-card-fav-btn');
-    if (favBtn) {
-      favBtn.addEventListener('click', async (e) => {
-        e.stopPropagation();
-        await handleToggleFavorite(item.id);
-      });
+  const fragment = document.createDocumentFragment();
+
+  for (const item of visibleItems) {
+    const fav = isFavorite(favoriteIds, item.id);
+    const masteryStatus = masteryMap[item.id] || null;
+
+    const card = document.createElement('div');
+    card.className = `vocab-grid-card${fav ? ' is-fav' : ''}${masteryStatus === 'known' ? ' is-mastered' : ''}`;
+
+    const header = document.createElement('div');
+    header.className = 'vocab-grid-header';
+
+    const wordSpan = document.createElement('span');
+    wordSpan.className = 'vocab-grid-word';
+    wordSpan.textContent = item.word;
+
+    const metaRight = document.createElement('div');
+    metaRight.className = 'grid-card-meta-right';
+
+    const posLevelSpan = document.createElement('span');
+    posLevelSpan.className = 'vocab-grid-meta';
+    posLevelSpan.textContent = `${item.pos} • ${item.level}`;
+
+    const favBtn = document.createElement('button');
+    favBtn.type = 'button';
+    favBtn.className = `grid-card-fav-btn${fav ? ' active' : ''}`;
+    favBtn.dataset.id = item.id;
+    favBtn.title = fav ? 'ถอนคำที่บันทึก' : 'บันทึกคำโปรด';
+    favBtn.setAttribute('aria-label', `${fav ? 'ถอนคำโปรด' : 'บันทึกคำโปรด'} ${item.word}`);
+    favBtn.setAttribute('aria-pressed', fav ? 'true' : 'false');
+    favBtn.textContent = fav ? '⭐' : '☆';
+
+    favBtn.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      await handleToggleFavorite(item.id);
+    });
+
+    metaRight.append(posLevelSpan, favBtn);
+    header.append(wordSpan, metaRight);
+
+    const thaiDiv = document.createElement('div');
+    thaiDiv.className = 'vocab-grid-thai';
+    thaiDiv.textContent = item.thai;
+
+    const exDiv = document.createElement('div');
+    exDiv.className = 'vocab-grid-example';
+    exDiv.textContent = item.example;
+
+    card.append(header, thaiDiv, exDiv);
+
+    if (masteryStatus) {
+      const badgesDiv = document.createElement('div');
+      badgesDiv.className = 'vocab-grid-badges';
+      const tag = document.createElement('span');
+      tag.className = `grid-mastery-tag ${masteryStatus === 'known' ? 'is-known' : 'is-review'}`;
+      tag.textContent = masteryStatus === 'known' ? '✓ จำได้แล้ว' : '↻ ทบทวนอีก';
+      badgesDiv.appendChild(tag);
+      card.appendChild(badgesDiv);
     }
 
-    // Click on item in grid loads it into flashcard
     card.addEventListener('click', () => {
       const idx = currentDeck.findIndex((w) => w.id === item.id);
       if (idx !== -1) {
@@ -396,19 +685,49 @@ function renderGrid() {
       }
     });
 
-    vocabGrid.appendChild(card);
+    fragment.appendChild(card);
+  }
+
+  vocabGrid.appendChild(fragment);
+
+  const remaining = currentDeck.length - visibleItems.length;
+  if (vocabGridPagination && btnLoadMoreGrid) {
+    vocabGridPagination.hidden = remaining <= 0;
+    if (remaining > 0) {
+      btnLoadMoreGrid.textContent = `โหลดเพิ่มอีก ${Math.min(GRID_PAGE_SIZE, remaining)} คำ (เหลือ ${remaining} คำ)`;
+    }
   }
 }
 
 function setupEventListeners() {
   // Flip Card on Click (Ignore if clicked audio or fav buttons)
   flashcardScene.addEventListener('click', (e) => {
-    if (e.target.closest('#btn-audio-front') || e.target.closest('.btn-fav-card')) return;
-    isFlipped = !isFlipped;
-    flashcardInner.classList.toggle('flipped', isFlipped);
-    if (isFlipped && currentDeck[deckIndex]?.id) {
-      flippedWordIds.add(currentDeck[deckIndex].id);
-      checkFlashcardDailyReward();
+    if (
+      e.target.closest('#btn-audio-front') ||
+      e.target.closest('#btn-audio-example') ||
+      e.target.closest('.btn-fav-card')
+    ) {
+      return;
+    }
+    setFlippedState(!isFlipped);
+  });
+
+  // Accessible Keyboard Flip on #flashcard-scene
+  flashcardScene.addEventListener('keydown', (e) => {
+    if (e.target !== flashcardScene) return;
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      setFlippedState(!isFlipped);
+    } else if (e.key === ' ') {
+      e.preventDefault();
+    }
+  });
+
+  flashcardScene.addEventListener('keyup', (e) => {
+    if (e.target !== flashcardScene) return;
+    if (e.key === ' ') {
+      e.preventDefault();
+      setFlippedState(!isFlipped);
     }
   });
 
@@ -425,36 +744,63 @@ function setupEventListeners() {
   if (btnFavFront) btnFavFront.addEventListener('click', onFlashcardFavClick);
   if (btnFavBack) btnFavBack.addEventListener('click', onFlashcardFavClick);
 
-  // Audio Button
-  btnAudioFront.addEventListener('click', (e) => {
+  // Word Audio Button (Front)
+  btnAudioFront?.addEventListener('click', (e) => {
     e.stopPropagation();
     if (currentDeck.length > 0) {
       speakWord(currentDeck[deckIndex].word);
     }
   });
 
+  // Example Sentence Audio Button (Back)
+  btnAudioExample?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (currentDeck.length > 0 && currentDeck[deckIndex].example) {
+      speakWord(currentDeck[deckIndex].example);
+    }
+  });
+
   // Navigation
-  btnPrevCard.addEventListener('click', () => {
+  btnPrevCard?.addEventListener('click', () => {
     if (currentDeck.length === 0) return;
     deckIndex = (deckIndex - 1 + currentDeck.length) % currentDeck.length;
     resetFlipInstantly();
     renderCurrentCard();
   });
 
-  btnNextCard.addEventListener('click', () => {
+  btnNextCard?.addEventListener('click', () => {
     if (currentDeck.length === 0) return;
     deckIndex = (deckIndex + 1) % currentDeck.length;
     resetFlipInstantly();
     renderCurrentCard();
   });
 
-  btnShuffleDeck.addEventListener('click', () => {
+  btnShuffleDeck?.addEventListener('click', () => {
     updateDeck({ shuffle: true });
+  });
+
+  // Mastery Self-Check Buttons
+  btnMarkReview?.addEventListener('click', () => markCurrentCardMastery('review'));
+  btnMarkKnown?.addEventListener('click', () => markCurrentCardMastery('known'));
+
+  // Toggle Expand/Collapse Category Strip
+  btnToggleFilters?.addEventListener('click', () => {
+    if (!collapsibleFilters) return;
+    const expanded = !collapsibleFilters.classList.contains('is-expanded');
+    collapsibleFilters.classList.toggle('is-expanded', expanded);
+    btnToggleFilters.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    btnToggleFilters.textContent = expanded ? '🎛️ ย่อหมวดหมู่' : '🎛️ หมวดหมู่';
+  });
+
+  // Paginated Grid Load More
+  btnLoadMoreGrid?.addEventListener('click', () => {
+    visibleGridLimit += GRID_PAGE_SIZE;
+    renderGrid();
   });
 
   // Search input
   let searchTimeout = null;
-  searchInput.addEventListener('input', (e) => {
+  searchInput?.addEventListener('input', (e) => {
     clearTimeout(searchTimeout);
     searchTimeout = setTimeout(() => {
       currentSearch = e.target.value;
@@ -477,8 +823,18 @@ function setupEventListeners() {
     });
   });
 
+  // Mastery Filters
+  masteryFilterRow?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-mastery]');
+    if (!btn) return;
+    masteryFilterRow.querySelectorAll('[data-mastery]').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentMastery = btn.getAttribute('data-mastery') || 'all';
+    updateDeck();
+  });
+
   // Category Filters (including Favorites)
-  categoryFilterRow.addEventListener('click', (e) => {
+  categoryFilterRow?.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-category]');
     if (!btn) return;
     categoryFilterRow.querySelectorAll('[data-category]').forEach((b) => b.classList.remove('active'));
@@ -499,16 +855,19 @@ function setupEventListeners() {
     }
   });
 
-  // Keyboard navigation
+  // Global keyboard shortcuts (preserving native button/input interactions)
   window.addEventListener('keydown', (e) => {
-    if (e.target.tagName === 'INPUT') return;
+    const lockDialog = document.getElementById('lock-dialog');
+    if (lockDialog?.open) return;
+    if (e.target instanceof Element && e.target.closest('input, textarea, select, dialog')) return;
+
     if (e.key === 'ArrowRight') {
-      btnNextCard.click();
+      btnNextCard?.click();
     } else if (e.key === 'ArrowLeft') {
-      btnPrevCard.click();
-    } else if (e.key === ' ' || e.key === 'Enter') {
+      btnPrevCard?.click();
+    } else if ((e.key === ' ' || e.key === 'Enter') && e.target === document.body) {
       e.preventDefault();
-      flashcardScene.click();
+      setFlippedState(!isFlipped);
     }
   });
 }

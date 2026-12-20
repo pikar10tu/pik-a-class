@@ -17,14 +17,12 @@ import { getGrammarNote } from '../lib/grammar-notes.js';
 import { calculateStageClearCoins } from '../lib/cafe-meta.js';
 import { recordStreakActivity, addCoinsCapped } from '../lib/streak.js';
 import { patchSessionUserDoc } from '../lib/cache-writes.js';
+import { recordDailyGoalActivity } from '../lib/daily-goal.js';
 
 const base = import.meta.env.BASE_URL;
 attachUiSounds();
 const searchParams = new URLSearchParams(window.location.search);
 const stageId = searchParams.get('stage');
-// ตั้งโดย admin/stage.js ตอนกด "ลองเล่นด่านนี้" (พรีวิว) — เป็นแค่ทางลัดนำทางเพื่อพากลับหน้าแก้ด่านเดิม
-// ไม่ใช่ขอบเขตสิทธิ์ใดๆ ต่อให้ใครแก้ URL เติม &from=admin เอง ทางที่พาไปก็ยังโดน requireAdmin ที่หน้า
-// admin/stage.html คุมอยู่ดี และการอ่านข้อมูลจริงก็ยังโดน Firestore rules คุมแยกต่างหากเหมือนเดิมทุกกรณี
 const fromAdmin = searchParams.get('from') === 'admin';
 
 let stage = null;
@@ -33,11 +31,9 @@ let session = null;
 let uid = null;
 let currentUserDoc = null;
 let answered = false;
-// จริงๆ แล้วเก็บสถานะ "กำลังเล่นด่านอยู่ ยังไม่จบ" ไว้กันหลุดหน้าโดยไม่เตือน (ปิดแท็บ/รีเฟรช/ย้อนกลับ)
-// ต่างจากปุ่ม "ออก" ที่ถามยืนยันเฉพาะตอนกดเอง — อันนี้ครอบคลุมทางออกอื่นๆ ที่ JS ดักไม่ได้ตรงๆ ด้วย beforeunload
 let midStage = false;
-// กันกดปุ่ม "ต่อไป" รัว/แตะซ้ำจนเรียก finish()/บันทึกผลซ้ำสอง — บันทึกจริงเกิดที่ save() แต่กันไว้สองชั้น
 let saveInFlight = false;
+let correctStreak = 0;
 
 const TYPE_LABELS = {
   mcq: 'เลือกคำตอบที่ถูก',
@@ -45,7 +41,6 @@ const TYPE_LABELS = {
   sentence_builder: 'เรียงประโยคภาษาอังกฤษ',
 };
 
-// เข้าถึง localStorage แบบกันพัง — บาง browser mode (private mode บางยี่ห้อ) throw ตอนแตะ window.localStorage เลย
 function safeLocalStorage() {
   try {
     return window.localStorage;
@@ -54,14 +49,32 @@ function safeLocalStorage() {
   }
 }
 
-// สถานะปิดเสียงตอบคำถาม (ปุ่ม mute-toggle) — อ่านค่าที่เคยตั้งไว้จาก localStorage ตอนเปิดหน้า
-// นี่เป็นการตั้งค่าที่นักเรียนต้องกดปิดเองได้ เพราะเสียงที่ปิดไม่ได้ไม่เหมาะกับห้องเรียน
-let soundMuted = loadMuted(safeLocalStorage());
+function attachLightDismissFallback(dialog, cardSelector) {
+  if (!dialog || 'closedBy' in HTMLDialogElement.prototype) return;
+  let pressedOutside = false;
+  const isOutsideCard = (e) => {
+    const card = dialog.querySelector(cardSelector) || dialog;
+    const rect = card.getBoundingClientRect();
+    return (
+      e.clientX < rect.left ||
+      e.clientX > rect.right ||
+      e.clientY < rect.top ||
+      e.clientY > rect.bottom
+    );
+  };
+  dialog.addEventListener('pointerdown', (e) => {
+    pressedOutside = isOutsideCard(e);
+  });
+  dialog.addEventListener('pointerup', (e) => {
+    if (pressedOutside && isOutsideCard(e)) dialog.close();
+  });
+}
 
+let soundMuted = loadMuted(safeLocalStorage());
 const muteButton = document.getElementById('mute-toggle');
 
 function renderMuteButton() {
-  muteButton.textContent = soundMuted ? 'เปิดเสียง' : 'ปิดเสียง';
+  muteButton.textContent = soundMuted ? '🔇 เปิดเสียง' : '🔊 ปิดเสียง';
   muteButton.setAttribute('aria-pressed', String(soundMuted));
   muteButton.setAttribute('aria-label', soundMuted ? 'เปิดเสียงตอบคำถาม' : 'ปิดเสียงตอบคำถาม');
   muteButton.classList.toggle('is-muted', soundMuted);
@@ -75,10 +88,96 @@ muteButton.addEventListener('click', () => {
 
 renderMuteButton();
 
+// Grammar Note Sheet (#note-backdrop) — XSS-safe DOM builders + Escape + focus restoration
+const playMainEl = document.getElementById('play-main');
 const noteButton = document.getElementById('btn-grammar-note');
 const noteBackdrop = document.getElementById('note-backdrop');
 const noteCloseIcon = document.getElementById('note-close-icon');
 const noteCloseBtn = document.getElementById('note-close-btn');
+let lastNoteInvoker = null;
+
+function createNoteSection(titleText) {
+  const section = document.createElement('div');
+  section.className = 'note-section';
+  const heading = document.createElement('h3');
+  heading.className = 'note-section-title';
+  heading.textContent = titleText;
+  section.appendChild(heading);
+  return section;
+}
+
+function renderNoteBody(noteBodyEl, note) {
+  noteBodyEl.replaceChildren();
+
+  const conceptSec = createNoteSection('📌 วิธีใช้ & คอนเซปต์');
+  const conceptP = document.createElement('p');
+  conceptP.className = 'note-text';
+  conceptP.textContent = note.concept || '';
+  conceptSec.appendChild(conceptP);
+  noteBodyEl.appendChild(conceptSec);
+
+  const formulaSec = createNoteSection('✨ โครงสร้างประโยค');
+  const formulaBox = document.createElement('div');
+  formulaBox.className = 'note-formula-box';
+  const formulaCode = document.createElement('code');
+  formulaCode.textContent = note.formula || '';
+  formulaBox.appendChild(formulaCode);
+  formulaSec.appendChild(formulaBox);
+
+  if (note.negQuestion) {
+    const subP = document.createElement('p');
+    subP.className = 'note-subtext';
+    subP.textContent = note.negQuestion;
+    formulaSec.appendChild(subP);
+  }
+  noteBodyEl.appendChild(formulaSec);
+
+  if (Array.isArray(note.examples) && note.examples.length > 0) {
+    const exSec = createNoteSection('💬 ตัวอย่างประโยค');
+    const ul = document.createElement('ul');
+    ul.className = 'note-examples';
+    for (const ex of note.examples) {
+      const li = document.createElement('li');
+      li.textContent = ex;
+      ul.appendChild(li);
+    }
+    exSec.appendChild(ul);
+    noteBodyEl.appendChild(exSec);
+  }
+
+  if (note.tips) {
+    const tipSec = document.createElement('div');
+    tipSec.className = 'note-section note-tip-box';
+    const strong = document.createElement('strong');
+    strong.textContent = '💡 ทริกสำคัญ: ';
+    tipSec.append(strong, document.createTextNode(note.tips));
+    noteBodyEl.appendChild(tipSec);
+  }
+}
+
+function openNote(note) {
+  const noteTitleEl = document.getElementById('note-title');
+  const noteBodyEl = document.getElementById('note-body');
+  if (!noteBackdrop || !noteTitleEl || !noteBodyEl) return;
+  lastNoteInvoker = document.activeElement;
+  noteTitleEl.textContent = note.title || '';
+  renderNoteBody(noteBodyEl, note);
+  noteBackdrop.hidden = false;
+  if (playMainEl) playMainEl.inert = true;
+  requestAnimationFrame(() => {
+    noteCloseBtn?.focus();
+  });
+}
+
+function closeNote() {
+  if (!noteBackdrop || noteBackdrop.hidden) return;
+  noteBackdrop.hidden = true;
+  if (playMainEl) playMainEl.inert = false;
+  if (lastNoteInvoker && typeof lastNoteInvoker.focus === 'function' && lastNoteInvoker.isConnected) {
+    lastNoteInvoker.focus();
+  }
+  lastNoteInvoker = null;
+}
 
 function setupGrammarNote(tags) {
   const note = getGrammarNote(tags);
@@ -86,52 +185,30 @@ function setupGrammarNote(tags) {
     if (noteButton) noteButton.hidden = true;
     return;
   }
-
   noteButton.hidden = false;
-  noteButton.onclick = () => {
-    document.getElementById('note-title').textContent = note.title;
-    document.getElementById('note-body').innerHTML = `
-      <div class="note-section">
-        <h3 class="note-section-title">📌 วิธีใช้ & คอนเซปต์</h3>
-        <p class="note-text">${note.concept}</p>
-      </div>
-      <div class="note-section">
-        <h3 class="note-section-title">✨ โครงสร้างประโยค</h3>
-        <div class="note-formula-box">
-          <code>${note.formula}</code>
-        </div>
-        ${note.negQuestion ? `<p class="note-subtext">${note.negQuestion}</p>` : ''}
-      </div>
-      ${note.examples && note.examples.length > 0 ? `
-      <div class="note-section">
-        <h3 class="note-section-title">💬 ตัวอย่างประโยค</h3>
-        <ul class="note-examples">
-          ${note.examples.map((ex) => `<li>${ex}</li>`).join('')}
-        </ul>
-      </div>` : ''}
-      ${note.tips ? `
-      <div class="note-section note-tip-box">
-        <strong>💡 ทริกสำคัญ:</strong> ${note.tips}
-      </div>` : ''}
-    `;
-    noteBackdrop.hidden = false;
-  };
-}
-
-function closeNote() {
-  if (noteBackdrop) noteBackdrop.hidden = true;
+  noteButton.onclick = () => openNote(note);
 }
 
 if (noteCloseIcon) noteCloseIcon.addEventListener('click', closeNote);
 if (noteCloseBtn) noteCloseBtn.addEventListener('click', closeNote);
 if (noteBackdrop) {
-  noteBackdrop.addEventListener('click', (e) => {
-    if (e.target === noteBackdrop) closeNote();
+  let pressedBackdrop = false;
+  noteBackdrop.addEventListener('pointerdown', (e) => {
+    pressedBackdrop = e.target === noteBackdrop;
+  });
+  noteBackdrop.addEventListener('pointerup', (e) => {
+    if (pressedBackdrop && e.target === noteBackdrop) closeNote();
+    pressedBackdrop = false;
   });
 }
 
-// พรีวิวจากหน้าแก้ด่าน — เปลี่ยนป้ายปุ่ม/ลิงก์ "กลับเส้นทางด่าน" ให้ตรงกับที่มันจะพาไปจริง (หน้าแก้ด่าน ไม่ใช่เส้นทางนักเรียน)
-// ตั้งค่าตรงนี้ครั้งเดียวตอนโหลดหน้า เพราะ fromAdmin ไม่เปลี่ยนระหว่างเล่น
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && noteBackdrop && !noteBackdrop.hidden) {
+    e.preventDefault();
+    closeNote();
+  }
+});
+
 if (fromAdmin) {
   document.getElementById('back-to-path').textContent = 'กลับไปหน้าแก้ด่าน';
   document.getElementById('empty-back').textContent = 'กลับไปหน้าแก้ด่าน';
@@ -141,7 +218,6 @@ function pathHref() {
   return `${base}learn/path.html?skill=${stage.skill}&level=${stage.level}`;
 }
 
-// ทางออกปกติของนักเรียน: มีด่านแล้วพากลับเส้นทาง (pathHref) ยังไม่มีด่าน (โหลดไม่ทัน/ไม่พบ) พากลับหน้ารวมด่าน
 function studentBackHref() {
   return stage ? pathHref() : `${base}learn/index.html`;
 }
@@ -165,19 +241,25 @@ function setupReviewDialog() {
   const commentInput = document.getElementById('review-comment');
   const errorText = document.getElementById('review-error');
   const submitBtn = document.getElementById('submit-review-btn');
+  const feedbackBanner = document.getElementById('review-feedback-banner');
 
   if (!dialog || !form) return;
+  attachLightDismissFallback(dialog, '.lock-dialog-card');
+
+  function showReviewFeedback(msg, isError = false) {
+    if (!feedbackBanner) return;
+    feedbackBanner.textContent = msg;
+    feedbackBanner.classList.toggle('is-error', isError);
+    feedbackBanner.classList.toggle('is-success', !isError);
+    feedbackBanner.hidden = false;
+  }
 
   function setStars(starCount) {
     if (!starGroup) return;
     const buttons = starGroup.querySelectorAll('.btn-star-select');
     buttons.forEach((btn) => {
       const s = Number(btn.dataset.star);
-      if (s <= starCount) {
-        btn.classList.add('active');
-      } else {
-        btn.classList.remove('active');
-      }
+      btn.classList.toggle('active', s <= starCount);
     });
     if (ratingVal) ratingVal.value = String(starCount);
     if (starDesc) starDesc.textContent = STAR_DESCRIPTIONS[starCount] || `${starCount} ดาว`;
@@ -186,8 +268,7 @@ function setupReviewDialog() {
   starGroup?.addEventListener('click', (e) => {
     const btn = e.target.closest('.btn-star-select');
     if (!btn) return;
-    const star = Number(btn.dataset.star);
-    setStars(star);
+    setStars(Number(btn.dataset.star));
   });
 
   closeBtn?.addEventListener('click', () => dialog.close());
@@ -198,9 +279,11 @@ function setupReviewDialog() {
     const comment = commentInput?.value?.trim() || '';
     if (comment.length < 3) {
       if (errorText) errorText.hidden = false;
+      commentInput?.focus();
       return;
     }
     if (errorText) errorText.hidden = true;
+    if (feedbackBanner) feedbackBanner.hidden = true;
 
     const rating = Number(ratingVal?.value || 5);
     if (submitBtn) {
@@ -241,11 +324,14 @@ function setupReviewDialog() {
         currentUserDoc.reviewSubmittedAt = now;
       }
 
-      dialog.close();
-      alert('ขอบคุณสำหรับข้อเสนอแนะมากครับ! พี่ปิ๊กอ่านทุกข้อความเพื่อพัฒนาบทเรียนให้ดียิ่งขึ้น ❤️');
+      form.hidden = true;
+      showReviewFeedback('ขอบคุณสำหรับข้อเสนอแนะมากครับ! พี่ปิ๊กอ่านทุกข้อความเพื่อพัฒนาบทเรียนให้ดียิ่งขึ้น ❤️', false);
+      setTimeout(() => {
+        if (dialog.open) dialog.close();
+      }, 1800);
     } catch (err) {
       console.error('Failed to submit review:', err);
-      alert('บันทึกความเห็นไม่สำเร็จ กรุณาลองใหม่อีกครั้ง');
+      showReviewFeedback('บันทึกความเห็นไม่สำเร็จ กรุณาลองใหม่อีกครั้งนะครับ', true);
       if (submitBtn) {
         submitBtn.disabled = false;
         submitBtn.textContent = 'ส่งความรู้สึกให้พี่ปิ๊ก 💌';
@@ -256,16 +342,28 @@ function setupReviewDialog() {
 
 setupReviewDialog();
 
-// ทางออกรวมของทุกจุดในหน้านี้ — พรีวิวจากแอดมินพากลับหน้าแก้ด่านเดิมเสมอ ไม่ว่าจะออกจากจุดไหน
-// (กด "ออก" กลางด่าน, กด "กลับ" หลังจบด่าน, หรือเจอ empty state ทั้งสามแบบ)
-// ไม่มี stageId (URL ถูกตัดต่อจนพารามิเตอร์ stage หายไป) ก็อย่าสร้างลิงก์ตายไปที่ "?id=" เปล่าๆ
-// ให้ถอยไปหน้ารายการด่านแทน ซึ่งยังปลอดภัยเพราะเข้าได้จริงเสมอ
+// Native Quit Confirmation Dialog (#quit-dialog)
+const quitDialog = document.getElementById('quit-dialog');
+const quitCancelBtn = document.getElementById('quit-cancel-btn');
+const quitConfirmBtn = document.getElementById('quit-confirm-btn');
+const quitCloseXBtn = document.getElementById('quit-dialog-close-x');
+
+attachLightDismissFallback(quitDialog, '.lock-dialog-card');
+
+quitCancelBtn?.addEventListener('click', () => quitDialog?.close());
+quitCloseXBtn?.addEventListener('click', () => quitDialog?.close());
+quitConfirmBtn?.addEventListener('click', () => {
+  midStage = false;
+  quitDialog?.close();
+  window.location.href = backHref();
+});
+
 function backHref() {
   if (!fromAdmin) return studentBackHref();
   return stageId ? `${base}admin/stage.html?id=${stageId}` : `${base}admin/stages.html`;
 }
 
-function showEmpty(message, backHref) {
+function showEmpty(message, href) {
   midStage = false;
   document.getElementById('play-view').hidden = true;
   document.getElementById('result-view').hidden = true;
@@ -277,7 +375,7 @@ function showEmpty(message, backHref) {
     emptyMascot.src = mascotSrc('normal', base, 'webp');
   }
   document.getElementById('empty-message').textContent = message;
-  document.getElementById('empty-back').href = backHref;
+  document.getElementById('empty-back').href = href;
   document.getElementById('empty-state').hidden = false;
 }
 
@@ -294,10 +392,27 @@ function shuffleWords(items) {
   return copy;
 }
 
+function updateVerdictDisplay(correct, acceptedAnswer) {
+  const verdictEl = document.getElementById('verdict');
+  const verdictTextEl = document.getElementById('verdict-text');
+  if (!verdictEl || !verdictTextEl) return;
+
+  verdictEl.dataset.correct = String(correct);
+  if (correct) {
+    correctStreak += 1;
+    verdictTextEl.textContent =
+      correctStreak >= 3
+        ? `🔥 เก่งมาก! ถูกต้องต่อเนื่อง ${correctStreak} ข้อติด!`
+        : '✨ เก่งมาก! ถูกต้องเลย';
+  } else {
+    correctStreak = 0;
+    verdictTextEl.textContent = `💡 ยังไม่ถูก — คำตอบที่ถูกคือ "${acceptedAnswer}"`;
+  }
+  verdictEl.hidden = false;
+}
+
 function renderSentenceBuilder(exercise, answers) {
-  const tokens = shuffleWords(
-    (exercise.choices ?? []).map((text, i) => ({ id: `w_${i}`, text }))
-  );
+  const tokens = shuffleWords((exercise.choices ?? []).map((text, i) => ({ id: `w_${i}`, text })));
   let selectedTokens = [];
 
   const wrapper = document.createElement('div');
@@ -380,6 +495,8 @@ function renderSentenceBuilder(exercise, answers) {
     const result = session.results[session.results.length - 1];
     const accepted = (exercise.answerKey ?? []).map((value) => String(value));
 
+    if (uid) recordDailyGoalActivity(uid, 1);
+
     for (const chip of targetArea.querySelectorAll('.word-chip')) {
       chip.disabled = true;
       chip.dataset.state = result.correct ? 'correct' : 'wrong';
@@ -388,15 +505,8 @@ function renderSentenceBuilder(exercise, answers) {
       chip.disabled = true;
     }
 
-    const verdictEl = document.getElementById('verdict');
-    const verdictTextEl = document.getElementById('verdict-text');
     const nextBtn = document.getElementById('next');
-
-    verdictTextEl.textContent = result.correct
-      ? 'เก่งมาก! ถูกต้อง'
-      : `ยังไม่ถูก — คำตอบคือ "${accepted[0]}"`;
-
-    verdictEl.hidden = false;
+    updateVerdictDisplay(result.correct, accepted[0] ?? '');
     if (nextBtn) nextBtn.style.display = 'none';
 
     checkButton.textContent = 'ต่อไป ✨';
@@ -426,7 +536,10 @@ function renderQuestion() {
   document.getElementById('progress-fill').style.width = `${(session.index / exercises.length) * 100}%`;
   document.getElementById('question-label').textContent = TYPE_LABELS[exercise.type] ?? '';
   document.getElementById('question-prompt').textContent = exercise.prompt;
-  document.getElementById('verdict').hidden = true;
+
+  const verdictEl = document.getElementById('verdict');
+  verdictEl.hidden = true;
+  delete verdictEl.dataset.correct;
 
   const nextButton = document.getElementById('next');
   nextButton.disabled = false;
@@ -451,8 +564,6 @@ function renderQuestion() {
 }
 
 function pick(card, option) {
-  // สัญญาของ stage-session: คำตอบแรกต่อข้อเท่านั้นที่ถูกบันทึก ส่วนหน้านี้ปิดปุ่มตั้งแต่ตอบครั้งแรก
-  // จึงไม่มีทางแตะซ้ำแล้วเห็นสถานะเปลี่ยน — กันสับสนว่าคำตอบที่สองถูกรับไปด้วย
   if (answered) return;
   answered = true;
 
@@ -461,26 +572,27 @@ function pick(card, option) {
   const result = session.results[session.results.length - 1];
   const accepted = (exercise.answerKey ?? []).map((value) => String(value));
 
+  if (uid) recordDailyGoalActivity(uid, 1);
+
   for (const button of document.querySelectorAll('.answer-card')) {
     button.disabled = true;
     if (accepted.includes(button.textContent)) button.dataset.state = 'correct';
   }
   if (!result.correct) card.dataset.state = 'wrong';
 
-  document.getElementById('verdict-text').textContent = result.correct
-    ? 'เก่งมาก! ถูกต้อง'
-    : `ยังไม่ถูก — คำตอบคือ "${accepted[0]}"`;
-  document.getElementById('verdict').hidden = false;
+  updateVerdictDisplay(result.correct, accepted[0] ?? '');
 
-  // เล่นเสียงหลังอัปเดตหน้าจอเสร็จแล้วเท่านั้น (visual feedback ต้องมาก่อนเสมอ ไม่รอเสียง)
-  // และสร้าง/ปลุก AudioContext จาก gesture การแตะคำตอบตรงนี้เอง — ห้ามมีที่ไหนเรียกก่อนหน้านี้
   if (!soundMuted) playAnswerSound(result.correct ? 'correct' : 'wrong');
 }
 
 function launchConfetti() {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  if (window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) return;
+
   const canvas = document.createElement('canvas');
   canvas.id = 'confetti-canvas';
-  canvas.style.cssText = 'position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 999;';
+  canvas.style.cssText =
+    'position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: var(--z-confetti, 1200);';
   document.body.appendChild(canvas);
 
   const ctx = canvas.getContext('2d');
@@ -543,6 +655,17 @@ function launchConfetti() {
   requestAnimationFrame(frame);
 }
 
+function renderResultStars(starsEl, starCount) {
+  starsEl.replaceChildren();
+  starsEl.appendChild(document.createTextNode('★'.repeat(starCount)));
+  if (starCount < 3) {
+    const off = document.createElement('span');
+    off.className = 'off';
+    off.textContent = '★'.repeat(3 - starCount);
+    starsEl.appendChild(off);
+  }
+}
+
 async function finish() {
   midStage = false;
   const summary = summarize(session, stage.passThreshold);
@@ -559,8 +682,7 @@ async function finish() {
   document.getElementById('result-title').textContent = summary.passed
     ? 'ผ่านด่านแล้ว!'
     : 'ยังไม่ผ่าน ลองอีกครั้งนะ';
-  document.getElementById('result-stars').innerHTML =
-    '★'.repeat(summary.stars) + `<span class="off">${'★'.repeat(3 - summary.stars)}</span>`;
+  renderResultStars(document.getElementById('result-stars'), summary.stars);
   document.getElementById('result-score').textContent =
     `ตอบถูก ${summary.correctCount} จาก ${summary.total} ข้อ (${Math.round(summary.score * 100)}%)`;
 
@@ -571,7 +693,6 @@ async function finish() {
     if (!soundMuted) playStageClearSound();
     launchConfetti();
 
-    // ผ่านด่าน: เน้นปุ่ม "ไปต่อ" เป็นหลัก (btn-chunky), ปุ่ม "เล่นอีกครั้ง" เป็นทางเลือกรอง (btn-ghost)
     backBtn.className = 'btn-chunky';
     backBtn.textContent = fromAdmin ? 'กลับไปหน้าแก้ด่าน' : 'ไปต่อ';
     backBtn.style.marginTop = '0';
@@ -586,7 +707,6 @@ async function finish() {
   } else {
     if (!soundMuted) playStageFailedSound();
 
-    // ไม่ผ่าน: เน้นปุ่ม "ลองอีกครั้ง" เป็นหลัก (btn-chunky), ปุ่ม "กลับเส้นทางด่าน" เป็นทางเลือกรอง (btn-ghost)
     retryBtn.className = 'btn-chunky';
     retryBtn.textContent = 'ลองอีกครั้ง';
     retryBtn.style.marginTop = '0';
@@ -603,14 +723,14 @@ async function finish() {
   await save();
 
   if (summary.passed) {
-    // 1. ถ้าจบ A1 ด่าน 20 และยังไม่ได้ปลดล็อก A2 (Free Tier) ให้แสดงการ์ดแคปส่งครู
-    const isFreeTier = readTier(currentUserDoc) !== 'full' && !currentUserDoc?.allowedLevels?.includes('A2');
+    const isFreeTier =
+      readTier(currentUserDoc) !== 'full' && !currentUserDoc?.allowedLevels?.includes('A2');
     if (stage.level === 'A1' && stage.order === 20 && isFreeTier) {
       document.getElementById('a1-completion-card')?.removeAttribute('hidden');
     }
 
-    // 2. ขอรีวิวทุกๆ 3 ด่านที่ผ่าน หากยังไม่เคยรีวิว
-    const hasReviewed = currentUserDoc?.hasReviewed || safeLocalStorage()?.getItem(`pik_has_reviewed_${uid}`) === 'true';
+    const hasReviewed =
+      currentUserDoc?.hasReviewed || safeLocalStorage()?.getItem(`pik_has_reviewed_${uid}`) === 'true';
     if (!hasReviewed) {
       try {
         const myClears = await fetchMyClears(db, uid);
@@ -629,19 +749,17 @@ async function finish() {
 }
 
 async function save() {
-  // ชั้นป้องกันการบันทึกซ้ำ: ต่อให้ finish() ถูกเรียกซ้อนกันจากการแตะ "ต่อไป" รัวๆ
-  // ตัวจริงที่ยิง batch.commit() มีทางเข้าทางเดียวคือฟังก์ชันนี้ และมันเรียกซ้อนกันเองไม่ได้
   if (saveInFlight) return;
   saveInFlight = true;
   const note = document.getElementById('save-state');
   note.textContent = 'กำลังบันทึกผล…';
   try {
-    // results มาจาก session.results เท่านั้น ซึ่งสร้างจาก session.exercises ที่มาจาก pickRound
-    // (ไม่เกิน stage.drawCount ข้อ ตามเพดาน MAX_DRAW_COUNT ของ schema) เสมอ — ไม่มีทางกว้างกว่าด่านนี้
     await saveStageResult(db, { uid, stage, exercises, results: session.results });
     const summary = summarize(session, stage.passThreshold);
     const coinsAwarded = summary.passed ? calculateStageClearCoins(summary.stars) : 0;
-    const streakRes = summary.passed ? recordStreakActivity(currentUserDoc?.streak) : { changed: false, bonusCoins: 0 };
+    const streakRes = summary.passed
+      ? recordStreakActivity(currentUserDoc?.streak)
+      : { changed: false, bonusCoins: 0 };
     const totalCoinsGained = coinsAwarded + (streakRes.bonusCoins || 0);
     if (totalCoinsGained > 0 || streakRes.changed) {
       const nextCoins = addCoinsCapped(currentUserDoc?.cafeCoins, totalCoinsGained);
@@ -678,7 +796,6 @@ async function save() {
 }
 
 document.getElementById('next').addEventListener('click', (event) => {
-  // ปิดปุ่มทันทีเป็นบรรทัดแรกแบบ sync กันแตะซ้ำเร็วๆ ทำให้ advance() ยิงสองที (ข้ามคำถามไปเฉยๆ)
   event.currentTarget.disabled = true;
   session = advance(session);
   if (session.finished) finish();
@@ -686,7 +803,9 @@ document.getElementById('next').addEventListener('click', (event) => {
 });
 
 document.getElementById('quit').addEventListener('click', () => {
-  if (window.confirm('ออกตอนนี้ความคืบหน้าจะหาย ออกเลยไหม?')) {
+  if (quitDialog && typeof quitDialog.showModal === 'function') {
+    quitDialog.showModal();
+  } else {
     midStage = false;
     window.location.href = backHref();
   }
@@ -702,8 +821,6 @@ document.getElementById('back-to-path').addEventListener('click', () => {
   window.location.href = backHref();
 });
 
-// กันปิดแท็บ/รีเฟรช/กดย้อนกลับเบราว์เซอร์กลางด่านโดยไม่เตือน — เสริมจากปุ่ม "ออก" ที่ถามยืนยันอยู่แล้ว
-// (ข้อความจริงที่เห็นเป็นข้อความมาตรฐานของเบราว์เซอร์ กำหนดเองไม่ได้แล้วในเบราว์เซอร์สมัยใหม่)
 window.addEventListener('beforeunload', (event) => {
   if (!midStage) return;
   event.preventDefault();
@@ -733,20 +850,20 @@ requireLogin(async (firebaseUser, userDoc) => {
     const clearedLevels = getClearedLevels(clearsByLevel, 20);
 
     if (!isLevelAllowed(userDoc, stage.level, clearedLevels)) {
-      showEmpty(`ระดับ ${stage.level} ยังไม่เปิดสำหรับบัญชีของคุณ ติดต่อผู้สอนเพื่อขอเปิดด่านได้เลยครับ`, backHref());
+      showEmpty(
+        `ระดับ ${stage.level} ยังไม่เปิดสำหรับบัญชีของคุณ ติดต่อผู้สอนเพื่อขอเปิดด่านได้เลยครับ`,
+        backHref(),
+      );
       return;
     }
     setupGrammarNote(stage.tags);
     const pool = await fetchStagePool(db, stage, readTier(userDoc), userDoc?.allowedLevels);
-    // กรองชนิดที่เล่นไม่ได้ทิ้งก่อนสุ่ม ไม่ใช่หลังสุ่ม ไม่งั้นรอบนั้นจะได้ข้อน้อยกว่า drawCount
-    // โดยไม่มีเหตุผล ทั้งที่คลังมีข้อที่เล่นได้เหลืออยู่
     const playable = pool.filter((item) => STAGE_ITEM_TYPES.includes(item.type));
     exercises = pickRound(playable, stage.drawCount ?? 1, Math.random, {
       minSentenceBuilders: stage.minSentenceBuilders,
       stageOrder: stage.order,
     });
 
-    // ด่านที่ยังไม่มีข้อเลย (คลังว่าง หรือคลังมีแต่ข้อชนิดที่เล่นไม่ได้) — เล่นไม่ได้จริง อย่าให้ session จบทันทีจนไปบันทึกผล 0/0
     if (exercises.length === 0) {
       if (isAdmin(userDoc)) {
         const hasTags = Array.isArray(stage.tags) && stage.tags.length > 0;
@@ -769,9 +886,6 @@ requireLogin(async (firebaseUser, userDoc) => {
     document.getElementById('play-view').hidden = false;
     renderQuestion();
   } catch (error) {
-    // คลังของด่านอ่านด้วย query ที่ล็อกเงื่อนไขสิทธิ์ (tier/isPreview) ไว้ในตัวมันเองแล้ว (ดู stagePoolConstraints)
-    // ถ้าบัญชีนี้อ่านไม่ได้จริงๆ Firestore จะปฏิเสธทั้ง query เด็กจึงต้องเห็นเหตุผลจริง
-    // ไม่ใช่ "โหลดไม่สำเร็จ กรุณาลองใหม่" ที่ชวนให้กดซ้ำไปเรื่อยๆ ทั้งที่ลองอีกกี่ครั้งก็ไม่ขึ้น
     if (error?.code === 'permission-denied') {
       showEmpty('ด่านนี้ยังไม่เปิดสำหรับบัญชีของคุณ ติดต่อผู้สอนเพื่อขอเปิดด่านได้ครับ', backHref());
     } else {

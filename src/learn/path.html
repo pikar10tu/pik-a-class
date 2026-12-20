@@ -18,17 +18,24 @@
   <link rel="stylesheet" href="../styles/learn.css" />
 </head>
 <body>
-  <main class="learn-main">
+  <main id="path-main" class="learn-main learn-main--path">
     <header class="path-header">
       <a id="back-link" class="btn-nav-back" href="#">← กลับเลือกบทเรียน</a>
-      <a id="handbook-pill-link" class="path-handbook-pill" href="#" hidden>📖 สรุปไวยากรณ์</a>
-      <span id="total-stars" class="stars path-total-stars"></span>
+      <div class="path-header-right">
+        <a id="handbook-pill-link" class="path-handbook-pill" href="#" hidden>📖 สรุปไวยากรณ์</a>
+        <span id="total-stars" class="stars path-total-stars"></span>
+      </div>
     </header>
-    <div id="path-banner-wrap" class="path-banner-wrap" hidden>
-      <img id="path-banner-img" class="path-banner-img" alt="ภาพเกาะลอยฟ้า" />
-    </div>
-    <h1 id="path-title" class="learn-title"></h1>
-    <p id="path-summary" class="hint path-summary"></p>
+
+    <section class="path-hero-card" aria-label="ข้อมูลเกาะบทเรียน">
+      <div id="path-banner-wrap" class="path-banner-wrap" hidden>
+        <img id="path-banner-img" class="path-banner-img" alt="ภาพเกาะลอยฟ้า" />
+      </div>
+      <div class="path-hero-meta">
+        <h1 id="path-title" class="learn-title path-title"></h1>
+        <p id="path-summary" class="hint path-summary"></p>
+      </div>
+    </section>
 
     <div id="loading-note" aria-hidden="true">
       <div class="skeleton skeleton-text" style="width: 60%; margin: 0 auto;"></div>
@@ -49,18 +56,24 @@
   </main>
 
   <button id="snap-active-btn" class="path-fab-active" type="button" title="ไปยังด่านปัจจุบัน" aria-label="ไปยังด่านปัจจุบัน" hidden>
-    <span>🎯 ด่านปัจจุบัน</span>
+    <span aria-hidden="true">🎯</span>
+    <span>ด่านปัจจุบัน</span>
   </button>
 
-  <div class="sheet-backdrop" id="sheet-backdrop" hidden>
+  <div class="sheet-backdrop" id="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
     <section class="sheet">
-      <p id="sheet-badge" class="hint"></p>
-      <h2 id="sheet-title"></h2>
-      <p id="sheet-meta" class="hint"></p>
+      <div class="sheet-header-row">
+        <p id="sheet-badge" class="sheet-badge-pill"></p>
+        <button type="button" id="sheet-close-x" class="btn-close-circle" aria-label="ปิดหน้าต่างด่าน">✕</button>
+      </div>
+      <h2 id="sheet-title" class="sheet-title"></h2>
+      <p id="sheet-meta" class="hint sheet-meta"></p>
       <div id="sheet-concept" class="sheet-concept-card" hidden></div>
-      <p id="sheet-best"></p>
-      <button type="button" id="sheet-start" class="btn-chunky">เริ่มเล่น</button>
-      <button type="button" id="sheet-close" class="btn-ghost" style="margin-top: var(--space-2);">ปิด</button>
+      <p id="sheet-best" class="sheet-best"></p>
+      <div class="sheet-actions">
+        <button type="button" id="sheet-start" class="btn-chunky">เริ่มเล่น 🚀</button>
+        <button type="button" id="sheet-close" class="btn-ghost">ปิด</button>
+      </div>
     </section>
   </div>
   <script type="module" src="./path.js"></script>

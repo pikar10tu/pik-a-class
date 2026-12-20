@@ -8,18 +8,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="icon" type="image/png" href="../favicon.png" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
-  <meta name="theme-color" content="#f59e0b" />
+  <meta name="theme-color" content="#ea580c" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600;700&display=swap" />
   <link rel="stylesheet" href="../styles/tokens.css" />
   <link rel="stylesheet" href="../styles/base.css" />
-  <link rel="stylesheet" href="../styles/vocab.css" />
+  <link rel="stylesheet" href="../styles/cafe.css" />
 </head>
 <body>
-  <header class="app-header">
+  <header class="app-header cafe-header">
     <div class="app-header-inner">
       <a class="app-brand" href="../dashboard.html">
-        <span class="app-brand-logo">☕</span>
-        <span>Animal Cafe Dash</span>
+        <span class="app-brand-logo cafe-brand-logo" aria-hidden="true">☕</span>
+        <span class="cafe-brand-text">Animal Cafe</span>
       </a>
       <div class="app-user-actions">
         <a href="../dashboard.html" class="btn-nav-back">← กลับหน้าหลัก</a>
@@ -31,19 +31,26 @@
 
   <main id="cafe-page" class="cafe-page dash-page" data-cafe-theme="cozy">
     <!-- Screen 1: Lobby & 12-Day Campaign Map -->
-    <section id="cafe-lobby" class="summary-card cafe-lobby-card dash-lobby-card" style="margin-top: var(--space-3);">
+    <section id="cafe-lobby" class="summary-card cafe-lobby-card dash-lobby-card">
       <div class="cafe-lobby-hero">
         <div id="lobby-avatar-frame" class="avatar-frame-wrap avatar-frame-none">
           <img id="lobby-avatar-img" class="cafe-lobby-avatar" src="../avatars/avatar-8.webp" width="84" height="84" alt="บาริสต้าน้องหยก" onerror="this.onerror=null; this.src='../avatars/avatar-8.png';" />
         </div>
         <div class="cafe-lobby-hero-text">
           <span id="lobby-title-badge" class="cafe-title-chip" hidden></span>
-          <h1 class="summary-title" style="margin: 0;">Animal Cafe Dash 🐾☕</h1>
-          <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
+          <h1 class="summary-title cafe-lobby-title">Animal Cafe Dash 🐾☕</h1>
+          <div class="cafe-lobby-pills">
             <p id="lobby-theme-label" class="cafe-theme-pill">☕ คาเฟ่ไม้ญี่ปุ่น</p>
             <span class="cafe-star-total-pill">⭐ <strong id="lobby-stars-total">0</strong> / 36</span>
           </div>
         </div>
+      </div>
+
+      <!-- 1-Tap Quick Resume Day CTA -->
+      <div class="cafe-quick-play-wrap">
+        <button type="button" id="btn-quick-play-day" class="btn-cafe-hero cafe-quick-play-btn">
+          🚀 เปิดร้านด่านถัดไป (Day 1)
+        </button>
       </div>
 
       <!-- Quick Action Bar: Shop & Album -->
@@ -56,56 +63,70 @@
         </button>
       </div>
 
-      <!-- Difficulty & CEFR Vocab Settings (changeable anytime) -->
-      <div class="dash-settings-box">
-        <div class="dash-difficulty-group" role="radiogroup" aria-label="เลือกระดับความยาก">
-          <button type="button" class="diff-btn" data-difficulty="easy" role="radio" aria-checked="false">
-            <span class="diff-title">🌱 ง่าย</span>
-            <span class="diff-sub">รอนาน สบายๆ</span>
-          </button>
-          <button type="button" class="diff-btn active" data-difficulty="medium" role="radio" aria-checked="true">
-            <span class="diff-title">⚡ กลาง</span>
-            <span class="diff-sub">สนุกกำลังดี</span>
-          </button>
-          <button type="button" class="diff-btn" data-difficulty="hard" role="radio" aria-checked="false">
-            <span class="diff-title">🔥 ยาก</span>
-            <span class="diff-sub">ทิป ×1.5!</span>
-          </button>
-        </div>
+      <!-- Segmented Lobby Tabs (Mobile + Desktop clean separation) -->
+      <div class="lobby-tabs" role="tablist" aria-label="เมนูร้านคาเฟ่">
+        <button type="button" id="tab-btn-map" class="lobby-tab active" data-lobby-tab="map" role="tab" aria-selected="true" aria-controls="panel-lobby-map">
+          🗺️ แผนที่ 12 วัน
+        </button>
+        <button type="button" id="tab-btn-missions" class="lobby-tab" data-lobby-tab="missions" role="tab" aria-selected="false" aria-controls="panel-lobby-missions">
+          📋 ภารกิจ & ตั้งค่า
+          <span id="daily-claimable-badge" class="daily-ready-badge" hidden>รางวัลรอรับ! 🎁</span>
+        </button>
+      </div>
 
-        <label class="dash-level-row">
-          <span>📚 คลังศัพท์ที่ใช้:</span>
-          <select id="select-level" class="dash-level-select">
-            <option value="all">ทุกระดับที่ปลดล็อก (A1–B2)</option>
-            <option value="A1">ระดับ A1 (เริ่มต้น)</option>
-            <option value="A2">ระดับ A2 (ประถมปลาย–ม.ต้น)</option>
-            <option value="B1">ระดับ B1 (ม.ต้น–ม.ปลาย)</option>
-            <option value="B2">ระดับ B2 (เตรียมสอบ)</option>
-          </select>
-        </label>
-
-        <div id="cafe-category-banner" class="cafe-category-banner" hidden>
-          <span id="cafe-category-label">📚 เสิร์ฟเฉพาะหมวด: ทั้งหมด</span>
-          <button type="button" id="btn-clear-category" class="btn-clear-cat">✕ ทุกหมวด</button>
+      <!-- Tab Panel 1: 12-Day Story Campaign Map -->
+      <div id="panel-lobby-map" class="lobby-tab-panel" role="tabpanel" aria-labelledby="tab-btn-map">
+        <div class="campaign-map-section">
+          <div class="campaign-map-header">
+            <h2 class="campaign-map-title">🗺️ เส้นทางเปิดร้าน 12 วัน</h2>
+            <span class="campaign-map-hint">แตะเลือกวันเพื่อเปิดร้านเก็บ 3 ดาว!</span>
+          </div>
+          <div id="campaign-map-container" class="campaign-chapters"></div>
         </div>
       </div>
 
-      <!-- Daily Orders (ภารกิจประจำวัน) -->
-      <div class="cafe-daily-box">
-        <div class="cafe-daily-header">
-          <h2 class="cafe-daily-title">📋 ภารกิจประจำวัน</h2>
-          <span id="daily-claimable-badge" class="daily-ready-badge" hidden>มีรางวัลรอรับ! 🎁</span>
+      <!-- Tab Panel 2: Daily Orders & Difficulty/Vocab Settings -->
+      <div id="panel-lobby-missions" class="lobby-tab-panel" role="tabpanel" aria-labelledby="tab-btn-missions" hidden>
+        <div class="cafe-daily-box">
+          <div class="cafe-daily-header">
+            <h2 class="cafe-daily-title">📋 ภารกิจประจำวัน</h2>
+            <span class="cafe-daily-sub">รับเหรียญโบนัสทุกวัน</span>
+          </div>
+          <div id="daily-orders-list" class="daily-orders-list"></div>
         </div>
-        <div id="daily-orders-list" class="daily-orders-list"></div>
-      </div>
 
-      <!-- 12-Day Story Campaign Map -->
-      <div class="campaign-map-section">
-        <div class="campaign-map-header">
-          <h2 class="campaign-map-title">🗺️ เส้นทางเปิดร้าน 12 วัน</h2>
-          <span class="campaign-map-hint">แตะเลือกวันเพื่อเปิดร้านเก็บ 3 ดาว!</span>
+        <div class="dash-settings-box">
+          <div class="dash-difficulty-group" role="radiogroup" aria-label="เลือกระดับความยาก">
+            <button type="button" class="diff-btn" data-difficulty="easy" role="radio" aria-checked="false">
+              <span class="diff-title">🌱 ง่าย</span>
+              <span class="diff-sub">รอนาน สบายๆ</span>
+            </button>
+            <button type="button" class="diff-btn active" data-difficulty="medium" role="radio" aria-checked="true">
+              <span class="diff-title">⚡ กลาง</span>
+              <span class="diff-sub">สนุกกำลังดี</span>
+            </button>
+            <button type="button" class="diff-btn" data-difficulty="hard" role="radio" aria-checked="false">
+              <span class="diff-title">🔥 ยาก</span>
+              <span class="diff-sub">ทิป ×1.5!</span>
+            </button>
+          </div>
+
+          <label class="dash-level-row" for="select-level">
+            <span>📚 คลังศัพท์ที่ใช้:</span>
+            <select id="select-level" class="dash-level-select">
+              <option value="all">ทุกระดับที่ปลดล็อก (A1–B2)</option>
+              <option value="A1">ระดับ A1 (เริ่มต้น)</option>
+              <option value="A2">ระดับ A2 (ประถมปลาย–ม.ต้น)</option>
+              <option value="B1">ระดับ B1 (ม.ต้น–ม.ปลาย)</option>
+              <option value="B2">ระดับ B2 (เตรียมสอบ)</option>
+            </select>
+          </label>
+
+          <div id="cafe-category-banner" class="cafe-category-banner" hidden>
+            <span id="cafe-category-label">📚 เสิร์ฟเฉพาะหมวด: ทั้งหมด</span>
+            <button type="button" id="btn-clear-category" class="btn-clear-cat">✕ ทุกหมวด</button>
+          </div>
         </div>
-        <div id="campaign-map-container" class="campaign-chapters"></div>
       </div>
     </section>
 
@@ -114,12 +135,15 @@
       <!-- Top Shift HUD -->
       <div class="dash-hud">
         <div class="dash-hud-left">
-          <button type="button" id="btn-quit-shift" class="dash-quit-btn" title="ออกจากรอบนี้">✕ ออก</button>
-          <button type="button" id="btn-pause-shift" class="dash-pause-btn" title="พักเกมชั่วคราว">⏸️ พัก</button>
+          <button type="button" id="btn-quit-shift" class="dash-quit-btn" aria-label="ออกจากรอบนี้">✕ ออก</button>
+          <button type="button" id="btn-pause-shift" class="dash-pause-btn" aria-label="พักเกมชั่วคราว">⏸️ พัก</button>
+          <button type="button" id="btn-shift-mute" class="dash-mute-btn" aria-pressed="false" aria-label="ปิดเสียงเกม">🔊</button>
         </div>
-        <div id="hud-day-pill" class="dash-day-pill">Day 1</div>
-        <div id="hud-clock" class="dash-clock">⏱️ 0:50</div>
-        <div id="hud-streak" class="cafe-streak-badge">⚡ 0x</div>
+        <div class="dash-hud-right">
+          <div id="hud-day-pill" class="dash-day-pill">Day 1</div>
+          <div id="hud-clock" class="dash-clock">⏱️ 0:50</div>
+          <div id="hud-streak" class="cafe-streak-badge">⚡ 0x</div>
+        </div>
       </div>
 
       <!-- 3-Star Revenue Goal Progress Bar -->
@@ -142,18 +166,20 @@
         <div class="cafe-awning" aria-hidden="true"></div>
         <div id="coin-pop" class="coin-pop" aria-live="polite" hidden>+5 🪙</div>
 
-        <!-- Pause Overlay (hides words while paused) -->
-        <div id="dash-pause-overlay" class="dash-pause-overlay" hidden>
+        <!-- Pause / Quit Confirmation Overlay (hides words while paused) -->
+        <div id="dash-pause-overlay" class="dash-pause-overlay" role="dialog" aria-modal="true" aria-labelledby="pause-overlay-title" hidden>
           <div class="dash-pause-card">
-            <div style="font-size: 2.5rem;">⏸️</div>
-            <h3 style="margin: 4px 0 6px; font-size: 1.25rem; color: #0f172a;">พักร้านชั่วคราว</h3>
-            <p style="margin: 0 0 14px; font-size: 0.875rem; color: #64748b;">เวลานับถอยหลังและอารมณ์ลูกค้าหยุดไว้ให้แล้วครับ</p>
-            <button type="button" id="btn-resume-shift" class="btn-cafe-hero" style="width: 100%; justify-content: center; margin-bottom: 8px;">
-              ▶️ เปิดร้านเล่นต่อ
-            </button>
-            <button type="button" id="btn-pause-quit" class="chip-btn" style="width: 100%; justify-content: center; min-height: 44px;">
-              ✕ ออกจากรอบนี้
-            </button>
+            <div id="pause-overlay-icon" class="pause-overlay-icon" aria-hidden="true">⏸️</div>
+            <h3 id="pause-overlay-title" class="pause-overlay-title">พักร้านชั่วคราว</h3>
+            <p id="pause-overlay-desc" class="pause-overlay-desc">เวลานับถอยหลังและอารมณ์ลูกค้าหยุดไว้ให้แล้วครับ</p>
+            <div id="pause-overlay-actions" class="pause-overlay-actions">
+              <button type="button" id="btn-resume-shift" class="btn-cafe-hero pause-resume-btn">
+                ▶️ เปิดร้านเล่นต่อ
+              </button>
+              <button type="button" id="btn-pause-quit" class="chip-btn pause-quit-btn">
+                ✕ ออกจากรอบนี้
+              </button>
+            </div>
           </div>
         </div>
 
@@ -163,8 +189,6 @@
 
         <!-- Barista Serving Dock -->
         <div class="dash-serving-dock">
-          <div id="dash-wrong-hint" class="dash-wrong-toast" role="status" aria-live="polite" hidden></div>
-
           <div class="dash-barista-row">
             <img id="dash-barista-img" class="dash-barista-img" src="../avatars/avatar-8.webp" width="44" height="44" alt="บาริสต้าน้องหยก" onerror="this.onerror=null; this.src='../avatars/avatar-8.png';" />
             <div class="dash-active-order-info">
@@ -174,12 +198,14 @@
               </div>
               <div class="dash-active-word-row">
                 <h2 id="order-word" class="dash-active-word">แตะโต๊ะลูกค้าเพื่อรับออเดอร์</h2>
-                <button type="button" id="btn-order-audio" class="btn-tts dash-audio-btn" title="ฟังเสียงอ่าน">
+                <button type="button" id="btn-order-audio" class="btn-tts dash-audio-btn" aria-label="ฟังเสียงอ่านคำศัพท์">
                   🔊 ฟัง
                 </button>
               </div>
             </div>
           </div>
+
+          <div id="dash-wrong-hint" class="dash-wrong-toast" role="status" aria-live="polite" hidden></div>
 
           <!-- 4 Dish Choices (2x2 on mobile) -->
           <div id="dishes-container" class="dishes-grid dash-dishes-grid"></div>
@@ -190,7 +216,7 @@
     <!-- Screen 3: Daily Receipt Summary -->
     <section id="cafe-summary" class="summary-card receipt-card" hidden>
       <div class="receipt-badge" id="receipt-day-badge">🧾 ใบเสร็จปิดร้าน · Day 1</div>
-      <div id="summary-icon" class="summary-hero-icon">🎉</div>
+      <div id="summary-icon" class="summary-hero-icon" aria-hidden="true">🎉</div>
       <div id="new-high-score-badge" class="high-score-banner" hidden>🏆 สถิติใหม่! NEW HIGH SCORE! 🏆</div>
       <h2 id="summary-title" class="summary-title">ปิดร้านสำเร็จ!</h2>
       <div id="summary-stars" class="summary-stars">⭐⭐⭐</div>
@@ -225,17 +251,17 @@
         <div id="missed-words-list"></div>
       </div>
 
-      <div class="summary-actions" style="flex-wrap: wrap;">
-        <button type="button" id="btn-next-day" class="btn-chunky" style="padding: 10px 18px;" hidden>
+      <div class="summary-actions">
+        <button type="button" id="btn-next-day" class="btn-chunky" hidden>
           ➡️ เปิดร้านวันถัดไป
         </button>
-        <button type="button" id="btn-replay" class="btn-cafe-hero" style="padding: 10px 18px;">
+        <button type="button" id="btn-replay" class="btn-cafe-hero">
           🔁 เล่นวันนี้ซ้ำ
         </button>
-        <button type="button" id="btn-summary-shop" class="btn-chunky btn-shop-open" style="padding: 10px 16px;">
+        <button type="button" id="btn-summary-shop" class="btn-chunky btn-shop-open">
           🛍️ อัปเกรดร้าน
         </button>
-        <button type="button" id="btn-back-map" class="chip-btn" style="padding: 10px 16px; font-weight: 600;">
+        <button type="button" id="btn-back-map" class="chip-btn summary-back-map-btn">
           🗺️ แผนที่ 12 วัน
         </button>
       </div>
@@ -266,7 +292,7 @@
 
       <p id="story-meta-line" class="story-meta-line">🪑 2 โต๊ะ · ⏱️ 55 วินาที · โหมดกลาง</p>
 
-      <button type="button" id="btn-start-day" class="btn-cafe-hero" style="width: 100%; justify-content: center; font-size: 1.0625rem; padding: 13px;">
+      <button type="button" id="btn-start-day" class="btn-cafe-hero story-start-btn" autofocus>
         🚀 เปิดร้านเลย!
       </button>
     </div>

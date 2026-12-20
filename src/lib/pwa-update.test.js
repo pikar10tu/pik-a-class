@@ -67,3 +67,25 @@ describe('initPwaUpdate', () => {
     expect(reload).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('isBusy', () => {
+  it('returns true only when active play/cafe views are visible or on /admin/ and /onboarding routes', async () => {
+    setup({ controller: {}, path: '/pik-a-class/dashboard.html', body: '<section id="play-view" hidden></section><section id="cafe-game-stage" hidden></section>' });
+    const { isBusy } = await import('./pwa-update.js');
+    expect(isBusy()).toBe(false);
+
+    document.getElementById('play-view').hidden = false;
+    expect(isBusy()).toBe(true);
+    document.getElementById('play-view').hidden = true;
+
+    document.getElementById('cafe-game-stage').hidden = false;
+    expect(isBusy()).toBe(true);
+    document.getElementById('cafe-game-stage').hidden = true;
+
+    setup({ controller: {}, path: '/pik-a-class/admin/index.html' });
+    expect((await import('./pwa-update.js')).isBusy()).toBe(true);
+
+    setup({ controller: {}, path: '/pik-a-class/onboarding.html' });
+    expect((await import('./pwa-update.js')).isBusy()).toBe(true);
+  });
+});

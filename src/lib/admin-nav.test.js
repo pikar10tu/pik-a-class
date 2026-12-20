@@ -15,11 +15,19 @@ describe('renderAdminNav', () => {
     expect(links).toHaveLength(ADMIN_PAGES.length);
     expect(links.map((a) => a.getAttribute('href'))).toContain('/pik-a-class/admin/users.html');
     expect(links.map((a) => a.getAttribute('href'))).toContain('/pik-a-class/admin/stages.html');
+    expect(links.map((a) => a.getAttribute('href'))).toContain('/pik-a-class/dashboard.html');
   });
 
   it('marks the current page for screen readers', () => {
     renderAdminNav(document.getElementById('nav'), 'admin/users.html', '/pik-a-class/');
     const current = document.querySelector('#nav a[aria-current="page"]');
     expect(current.getAttribute('href')).toBe('/pik-a-class/admin/users.html');
+  });
+
+  it('handles missing container safely and normalizes base url', () => {
+    expect(() => renderAdminNav(null, 'admin/index.html', '/pik-a-class')).not.toThrow();
+    renderAdminNav(document.getElementById('nav'), 'admin/index.html', '/pik-a-class');
+    const homeLink = document.querySelector('#nav a.admin-nav-home');
+    expect(homeLink?.getAttribute('href')).toBe('/pik-a-class/dashboard.html');
   });
 });

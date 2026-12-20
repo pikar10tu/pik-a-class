@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/png" href="../favicon.png" />
   <title>รายงานพัฒนาการผู้เรียน — Admin Pik a Class</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600;700&display=swap" />
@@ -14,21 +15,21 @@
   <div id="admin-nav" class="no-print"></div>
 
   <main class="report-page-wrapper">
-    <div id="loading-state" style="text-align: center; padding: var(--space-6);">
-      <p style="font-size: 1.125rem; color: var(--color-muted);">กำลังโหลดข้อมูลรายงานพัฒนาการ...</p>
+    <div id="loading-state" class="report-loading-state">
+      <p class="report-loading-text">กำลังโหลดข้อมูลรายงานพัฒนาการ...</p>
     </div>
 
-    <div id="error-state" hidden style="text-align: center; padding: var(--space-6); color: var(--color-danger);">
+    <div id="error-state" hidden class="report-error-state">
       <p id="error-message"></p>
-      <a href="./users.html" class="report-btn" style="margin-top: var(--space-3);">กลับหน้ารายชื่อผู้ใช้</a>
+      <a href="./users.html" class="report-btn" style="margin-top: var(--space-3);">← กลับหน้ารายชื่อผู้ใช้</a>
     </div>
 
     <div id="report-content" hidden>
       <!-- Action Toolbar -->
       <aside class="report-toolbar no-print" aria-label="เครื่องมือส่งออกรายงาน">
         <div class="report-toolbar-left">
-          <a href="./users.html" class="report-btn">⬅️ หน้ารายชื่อ</a>
-          <span style="font-size: 0.875rem; color: var(--color-muted);">ใบรายงานผลผู้เรียน</span>
+          <a href="./users.html" class="btn-nav-back">← หน้ารายชื่อ</a>
+          <span class="report-toolbar-label">ใบรายงานผลผู้เรียน</span>
         </div>
         <div class="report-toolbar-right">
           <button type="button" id="btn-save-image" class="report-btn report-btn-primary">
@@ -41,26 +42,51 @@
             🖨️ พิมพ์ / PDF
           </button>
         </div>
+        <div id="report-toolbar-feedback" class="report-toolbar-feedback" role="status" aria-live="polite" hidden></div>
       </aside>
 
       <!-- Printable & Screenshot Report Card -->
       <article id="report-card" class="report-card">
-        <!-- Header -->
+        <!-- Certificate Header -->
         <header class="report-header">
           <div class="report-brand">
-            <div class="report-logo-badge">P</div>
+            <div class="report-logo-badge">
+              <img
+                id="report-brand-mascot"
+                src="../mascot/normal.png"
+                alt="น้องหยก Pik a Class"
+                class="report-brand-mascot"
+                width="44"
+                height="54"
+              />
+            </div>
             <div class="report-brand-text">
+              <span class="report-cert-eyebrow">Official Progress Certificate</span>
               <h1>Pik a Class</h1>
-              <p>Personalized English Learning & Progress Report</p>
+              <p>Personalized English Learning &amp; Progress Report</p>
             </div>
           </div>
+
           <div class="report-student-meta">
-            <div id="report-callname" class="student-callname-tag">
-              <span id="student-name-text">—</span>
-              <span id="student-grade-badge" style="font-size: 0.8125rem; font-weight: 500; color: #0284c7;"></span>
+            <div id="student-avatar-frame" class="avatar-frame-wrap avatar-frame-none report-avatar-wrap">
+              <img
+                id="student-avatar-img"
+                src="../avatars/avatar-1.png"
+                alt="อวาตาร์ผู้เรียน"
+                class="report-avatar-img"
+                width="54"
+                height="54"
+              />
             </div>
-            <div class="student-submeta">
-              <span id="report-date-text"></span> • รหัสผู้เรียน: <span id="student-uid-text"></span>
+            <div class="report-student-info">
+              <div id="report-callname" class="student-callname-tag">
+                <span id="student-name-text">—</span>
+                <span id="student-grade-badge" class="student-grade-pill"></span>
+              </div>
+              <span id="student-title-chip" class="report-student-title-chip" hidden></span>
+              <div class="student-submeta">
+                <span id="report-date-text"></span> • รหัสผู้เรียน: <span id="student-uid-text"></span>
+              </div>
             </div>
           </div>
         </header>
@@ -95,17 +121,13 @@
             <!-- Skill Breakdown -->
             <div class="section-box">
               <h2 class="report-section-title">📊 สรุปความแม่นยำรายทักษะ</h2>
-              <div id="skill-rows-container">
-                <!-- Dynamically generated -->
-              </div>
+              <div id="skill-rows-container"></div>
             </div>
 
             <!-- Vocab by Level -->
             <div class="section-box">
               <h2 class="report-section-title">📚 คลังคำศัพท์ที่ซ้อม (แยกตามระดับ)</h2>
-              <div id="vocab-levels-container" class="vocab-levels-list">
-                <!-- Dynamically generated -->
-              </div>
+              <div id="vocab-levels-container" class="vocab-levels-list"></div>
             </div>
           </div>
         </section>
@@ -113,13 +135,11 @@
         <!-- Favorited Vocabulary Section -->
         <section class="report-section" aria-label="คำศัพท์ที่ผู้เรียนบันทึกไว้">
           <div class="section-box">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-2);">
+            <div class="report-section-header">
               <h2 class="report-section-title" style="margin-bottom: 0;">⭐ คำศัพท์ที่ผู้เรียนบันทึกไว้ (Favorited Words)</h2>
-              <span id="report-fav-count" style="font-size: 0.875rem; font-weight: 600; color: #d97706;">0 คำ</span>
+              <span id="report-fav-count" style="font-size: 0.875rem; font-weight: 700; color: #b45309;">0 คำ</span>
             </div>
-            <div id="report-fav-container" class="report-fav-container">
-              <!-- Dynamically generated list of favorited words -->
-            </div>
+            <div id="report-fav-container" class="report-fav-container"></div>
           </div>
         </section>
 
@@ -139,7 +159,7 @@
 
         <!-- Stage Repetition Table -->
         <section class="report-section" aria-label="ประวัติการทำซ้ำแต่ละด่าน">
-          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: var(--space-2);">
+          <div class="report-section-header">
             <h2 class="report-section-title" style="margin-bottom: 0;">🎮 ประวัติการตะลุยด่านและการทำซ้ำ</h2>
             <div class="stages-filter-bar no-print" id="stages-filter-bar">
               <button type="button" class="filter-btn active" data-filter="all">ทั้งหมด</button>
@@ -152,21 +172,19 @@
               <button type="button" class="filter-btn" data-level="B2">B2</button>
             </div>
           </div>
-          <div class="stage-table-wrapper">
+          <div class="stage-table-wrapper" tabindex="0" role="region" aria-label="ตารางประวัติการตะลุยด่านและการทำซ้ำ">
             <table class="stage-table">
               <thead>
                 <tr>
-                  <th>ด่าน</th>
-                  <th>ทักษะ / ระดับ</th>
-                  <th style="text-align: center;">ทำซ้ำ (Played)</th>
-                  <th style="text-align: center;">ผ่าน (Cleared)</th>
-                  <th style="text-align: center;">คะแนนสูงสุด</th>
-                  <th>สถานะ</th>
+                  <th scope="col">ด่าน</th>
+                  <th scope="col">ทักษะ / ระดับ</th>
+                  <th scope="col" style="text-align: center;">ทำซ้ำ (Played)</th>
+                  <th scope="col" style="text-align: center;">ผ่าน (Cleared)</th>
+                  <th scope="col" style="text-align: center;">คะแนนสูงสุด</th>
+                  <th scope="col">สถานะ</th>
                 </tr>
               </thead>
-              <tbody id="stage-rows-tbody">
-                <!-- Dynamically generated -->
-              </tbody>
+              <tbody id="stage-rows-tbody"></tbody>
             </table>
           </div>
         </section>
@@ -186,7 +204,7 @@
 
         <!-- Footer -->
         <footer class="report-footer">
-          <p style="margin: 0; font-weight: 500;">Pik a Class — ห้องเรียนภาษาอังกฤษตะลุยด่าน เก่งขึ้นได้ทุกวัน</p>
+          <p style="margin: 0; font-weight: 600;">Pik a Class — ห้องเรียนภาษาอังกฤษตะลุยด่าน เก่งขึ้นได้ทุกวัน</p>
           <p style="margin: 4px 0 0; font-size: 0.75rem;">รายงานนี้สร้างขึ้นโดยระบบติดตามการเรียนรู้อัตโนมัติ • www.pikaclass.com</p>
         </footer>
       </article>

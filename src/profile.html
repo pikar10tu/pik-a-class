@@ -18,7 +18,7 @@
   <header class="app-header">
     <div class="app-header-inner">
       <a class="app-brand" href="./dashboard.html">
-        <span class="app-brand-logo">🌱</span>
+        <span class="app-brand-logo" aria-hidden="true">🌱</span>
         <span>Pik a Class</span>
       </a>
       <div class="app-user-actions">
@@ -29,182 +29,314 @@
   </header>
 
   <main class="profile-main">
-    <!-- 1. Hero Summary -->
-    <section class="profile-hero">
+    <!-- 1. Hero Summary (Full Width) -->
+    <section class="profile-hero" aria-labelledby="hero-display-name">
       <div class="profile-hero-avatar-wrap">
-        <button type="button" id="open-avatar-picker-btn" class="profile-avatar-trigger avatar-frame-wrap avatar-frame-none" aria-label="เปลี่ยนรูปอวตาร" title="คลิกเพื่อเปลี่ยนรูปอวตาร">
-          <img id="hero-avatar-img" class="profile-hero-avatar-img" src="./avatars/avatar-1.webp" alt="อวตารน้องหยก" width="84" height="84" onerror="this.onerror=null; this.src='./avatars/avatar-1.png';" />
+        <button
+          type="button"
+          id="open-avatar-picker-btn"
+          class="profile-avatar-trigger avatar-frame-wrap avatar-frame-none"
+          aria-label="เปลี่ยนรูปอวตารและกรอบ"
+          title="คลิกเพื่อแต่งตัวโปรไฟล์"
+        >
+          <img
+            id="hero-avatar-img"
+            class="profile-hero-avatar-img"
+            src="./avatars/avatar-1.webp"
+            alt="อวตารน้องหยก"
+            width="84"
+            height="84"
+            onerror="this.onerror=null; this.src='./avatars/avatar-1.png';"
+          />
           <span class="avatar-edit-badge" aria-hidden="true">✏️</span>
         </button>
       </div>
+
       <div class="profile-hero-info">
         <div class="profile-hero-name-row">
-          <h1 id="hero-display-name" class="profile-hero-name"><span class="skeleton skeleton-text" style="width: 160px;" aria-hidden="true"></span></h1>
+          <h1 id="hero-display-name" class="profile-hero-name">
+            <span class="skeleton skeleton-text profile-skeleton-name" aria-hidden="true"></span>
+          </h1>
           <button type="button" id="btn-change-avatar-text" class="btn-change-avatar-text">แต่งตัวโปรไฟล์ 🎨</button>
         </div>
-        <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px;">
+
+        <div class="profile-hero-pills">
           <span id="hero-title-badge" class="cafe-title-chip" hidden></span>
-          <span id="hero-streak-pill" class="streak-pill">🔥 <strong id="hero-streak">0</strong> วันติด</span>
-          <span id="hero-coins-pill" class="coin-pill" style="padding: 2px 10px; font-size: 0.75rem;">🪙 <strong id="hero-coins">0</strong> เหรียญ</span>
+          <span id="hero-streak-pill" class="streak-pill">
+            <span aria-hidden="true">🔥</span> <strong id="hero-streak">0</strong> วันติด
+          </span>
+          <span id="hero-coins-pill" class="coin-pill profile-hero-coins-pill">
+            <span aria-hidden="true">🪙</span> <strong id="hero-coins">0</strong> เหรียญ
+          </span>
         </div>
+
         <p id="hero-email" class="profile-hero-sub">-</p>
-        <span id="hero-tier-badge" class="profile-tier-badge">🌱 Free Tier</span>
+        <span id="hero-tier-badge" class="profile-tier-badge">🌱 สมาชิกเริ่มต้น (เรียนฟรี)</span>
       </div>
     </section>
 
-    <!-- 2. แบบฟอร์มข้อมูลส่วนตัว -->
-    <section class="profile-card">
-      <div class="profile-card-header">
-        <h2 class="profile-card-title">✏️ ข้อมูลส่วนตัวผู้เรียน</h2>
-        <p class="profile-card-desc">คุณสามารถอัปเดตชื่อเล่น ระดับชั้น และช่องทางติดต่อได้ตลอดเวลา</p>
-      </div>
+    <!-- 2. Achievement-First Primary Column -->
+    <div class="profile-col-achievements">
+      <!-- 2a. Daily Goal Customizer -->
+      <section id="daily-goal-card" class="profile-card daily-goal-card" aria-labelledby="daily-goal-heading">
+        <div class="daily-goal-card-top">
+          <div>
+            <h2 id="daily-goal-heading" class="profile-card-title">🎯 ตั้งเป้าหมายการฝึกต่อวัน</h2>
+            <p id="profile-goal-desc" class="profile-card-desc">เลือกจำนวนข้อที่อยากฝึกเป็นประจำทุกวัน</p>
+          </div>
+          <span id="profile-goal-status" class="daily-goal-status-pill">วันนี้ 0 / 20 ข้อ</span>
+        </div>
 
-      <form id="profile-form" class="profile-form" novalidate>
-        <div class="form-grid-2">
-          <div class="form-group">
-            <label class="form-label">คำนำหน้าชื่อ <span class="form-label-required">*</span></label>
-            <div class="prefix-choice-row" role="radiogroup" aria-label="เลือกคำนำหน้าชื่อ">
-              <label class="prefix-choice-label">
-                <input type="radio" name="profile-prefix" id="profile-prefix-nong" value="น้อง" checked class="prefix-radio" />
-                <span class="prefix-btn">🌱 น้อง</span>
+        <div class="daily-goal-progress-wrap">
+          <div class="daily-goal-progress-track" aria-hidden="true">
+            <div id="profile-goal-bar" class="daily-goal-progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="daily-goal-options" role="group" aria-label="เลือกเป้าหมายการฝึกต่อวัน">
+          <button type="button" class="goal-option-btn" data-goal-target="10" aria-pressed="false">
+            <strong>10 ข้อ/วัน</strong>
+            <span>สายชิลสม่ำเสมอ</span>
+          </button>
+          <button type="button" class="goal-option-btn" data-goal-target="20" aria-pressed="true">
+            <strong>20 ข้อ/วัน</strong>
+            <span>กำลังพอดีแนะนำ</span>
+          </button>
+          <button type="button" class="goal-option-btn" data-goal-target="30" aria-pressed="false">
+            <strong>30 ข้อ/วัน</strong>
+            <span>สายฟิตเตรียมสอบ</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2b. Stats Summary -->
+      <section class="profile-card" aria-labelledby="stats-heading">
+        <div class="profile-card-header">
+          <h2 id="stats-heading" class="profile-card-title">📊 สถิติความก้าวหน้าสะสม</h2>
+          <p class="profile-card-desc">วัดผลความพยายามและผลงานในการฝึกฝนของคุณ</p>
+        </div>
+
+        <div class="stats-summary-grid">
+          <div class="stat-metric-card">
+            <span class="stat-metric-icon" aria-hidden="true">⭐</span>
+            <span id="stat-total-stars" class="stat-metric-val">0</span>
+            <span class="stat-metric-label">ดาวสะสมทั้งหมด</span>
+          </div>
+          <div class="stat-metric-card">
+            <span class="stat-metric-icon" aria-hidden="true">⛳</span>
+            <span id="stat-total-clears" class="stat-metric-val">0</span>
+            <span class="stat-metric-label">ด่านที่พิชิตแล้ว</span>
+          </div>
+          <div class="stat-metric-card">
+            <span class="stat-metric-icon" aria-hidden="true">🔁</span>
+            <span id="stat-total-attempts" class="stat-metric-val">0</span>
+            <span class="stat-metric-label">ข้อที่ฝึกสะสม</span>
+          </div>
+          <div class="stat-metric-card">
+            <span class="stat-metric-icon" aria-hidden="true">☕</span>
+            <span id="stat-cafe-score" class="stat-metric-val">0</span>
+            <span class="stat-metric-label">คะแนนสูงสุด Animal Cafe</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2c. ห้องถ้วยรางวัล (Trophy Room) -->
+      <section id="trophies" class="trophy-section profile-trophy-section" aria-labelledby="trophy-heading">
+        <div class="trophy-header">
+          <div class="trophy-header-title">
+            <span class="trophy-badge-icon" aria-hidden="true">🏆</span>
+            <div>
+              <h2 id="trophy-heading" class="trophy-title">ห้องถ้วยรางวัล</h2>
+              <p class="trophy-subtitle">สะสมเหรียญตราความสำเร็จ 12 ชนิดจากการฝึกฝนและพิชิตบอสใหญ่</p>
+            </div>
+          </div>
+          <div class="trophy-counter">
+            ปลดล็อกแล้ว <strong id="unlocked-count" class="trophy-unlocked-val">0</strong> / 12 เหรียญ
+          </div>
+        </div>
+        <div class="trophy-grid" id="trophy-grid">
+          <p class="hint trophy-loading-hint">กำลังโหลดเหรียญรางวัล…</p>
+        </div>
+      </section>
+
+      <!-- 2d. คำศัพท์ที่บันทึกไว้ (Favorite Vocabulary) -->
+      <section id="fav-vocab-section" class="profile-card fav-vocab-section" aria-labelledby="fav-vocab-heading">
+        <div class="profile-card-header fav-section-header">
+          <div class="fav-header-titles">
+            <h2 id="fav-vocab-heading" class="profile-card-title">⭐ คำศัพท์ที่บันทึกไว้</h2>
+            <p class="profile-card-desc">คำศัพท์ที่คุณชื่นชอบหรือบันทึกไว้เพื่อทบทวนซ้ำเป็นพิเศษ</p>
+          </div>
+          <div class="fav-header-actions">
+            <span id="fav-words-counter" class="trophy-counter fav-words-counter">0 คำ</span>
+            <a href="./vocab/index.html" class="btn-chunky btn-vocab fav-go-hub-link">ท่องคำศัพท์ 3D 🗂️</a>
+          </div>
+        </div>
+
+        <search class="fav-filter-bar" aria-label="ค้นหาคำศัพท์ที่บันทึกไว้">
+          <label for="fav-search-input" class="visually-hidden">ค้นหาคำศัพท์หรือคำแปล</label>
+          <input
+            id="fav-search-input"
+            class="fav-search-input"
+            type="search"
+            placeholder="🔍 ค้นหาคำศัพท์ คำแปล หรือตัวอย่างประโยค…"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+          />
+          <div class="fav-level-pills" role="group" aria-label="กรองตามระดับ CEFR">
+            <button type="button" class="fav-lvl-pill" data-fav-level="all" aria-pressed="true">ทั้งหมด</button>
+            <button type="button" class="fav-lvl-pill" data-fav-level="A1" aria-pressed="false">A1</button>
+            <button type="button" class="fav-lvl-pill" data-fav-level="A2" aria-pressed="false">A2</button>
+            <button type="button" class="fav-lvl-pill" data-fav-level="B1" aria-pressed="false">B1</button>
+            <button type="button" class="fav-lvl-pill" data-fav-level="B2" aria-pressed="false">B2</button>
+          </div>
+        </search>
+
+        <div id="fav-vocab-empty" class="fav-empty-state" hidden>
+          <span class="fav-empty-icon" aria-hidden="true">📖</span>
+          <p class="fav-empty-text">ยังไม่มีคำศัพท์ที่บันทึกไว้</p>
+          <p class="fav-empty-sub">ลองกดดาว ⭐ บนการ์ดคำศัพท์ในคลัง หรือหลังเล่นเกม Animal Cafe เพื่อบันทึกคำที่จำยากดูนะ!</p>
+          <a href="./vocab/index.html" class="btn-primary fav-empty-cta">ไปท่องศัพท์ 🚀</a>
+        </div>
+
+        <div id="fav-filter-empty" class="fav-empty-state" hidden>
+          <span class="fav-empty-icon" aria-hidden="true">🔎</span>
+          <p class="fav-empty-text">ไม่พบคำศัพท์ที่ตรงกับคำค้นหา</p>
+          <p class="fav-empty-sub">ลองเปลี่ยนคำค้นหา หรือเลือกระดับ "ทั้งหมด" เพื่อดูคำศัพท์ที่บันทึกไว้ทั้งหมดครับ</p>
+        </div>
+
+        <div id="fav-vocab-grid" class="fav-vocab-grid">
+          <p class="hint trophy-loading-hint">กำลังโหลดคำศัพท์ที่บันทึกไว้…</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- 3. Personal Info Column -->
+    <div class="profile-col-form">
+      <section class="profile-card" aria-labelledby="profile-form-heading">
+        <div class="profile-card-header">
+          <h2 id="profile-form-heading" class="profile-card-title">✏️ ข้อมูลส่วนตัวผู้เรียน</h2>
+          <p class="profile-card-desc">คุณสามารถอัปเดตชื่อเล่น ระดับชั้น และช่องทางติดต่อได้ตลอดเวลา</p>
+        </div>
+
+        <form id="profile-form" class="profile-form" novalidate>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <span id="prefix-group-label" class="form-label">
+                คำนำหน้าชื่อ <span class="form-label-required">*</span>
+              </span>
+              <div class="prefix-choice-row" role="radiogroup" aria-labelledby="prefix-group-label">
+                <label class="prefix-choice-label">
+                  <input type="radio" name="profile-prefix" id="profile-prefix-nong" value="น้อง" checked class="prefix-radio" />
+                  <span class="prefix-btn">🌱 น้อง</span>
+                </label>
+                <label class="prefix-choice-label">
+                  <input type="radio" name="profile-prefix" id="profile-prefix-pee" value="พี่" class="prefix-radio" />
+                  <span class="prefix-btn">⭐ พี่</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="input-nickname" class="form-label">
+                ชื่อเล่น <span class="form-label-required">*</span>
               </label>
-              <label class="prefix-choice-label">
-                <input type="radio" name="profile-prefix" id="profile-prefix-pee" value="พี่" class="prefix-radio" />
-                <span class="prefix-btn">⭐ พี่</span>
-              </label>
+              <input
+                id="input-nickname"
+                name="nickname"
+                class="form-input"
+                type="text"
+                placeholder="เช่น กานต์, กัส"
+                autocomplete="nickname"
+                required
+                maxlength="30"
+                aria-describedby="err-nickname"
+              />
+              <span id="err-nickname" class="form-error" role="alert" hidden></span>
             </div>
           </div>
 
           <div class="form-group">
-            <label for="input-nickname" class="form-label">
-              ชื่อเล่น <span class="form-label-required">*</span>
-            </label>
-            <input id="input-nickname" class="form-input" type="text" placeholder="เช่น กานต์, กัส" required maxlength="30" />
-            <span id="err-nickname" class="form-error" hidden></span>
-          </div>
-        </div>
-
-        <div class="form-group" style="margin-bottom: var(--space-3);">
-          <label for="input-fullname" class="form-label">ชื่อ - นามสกุลจริง</label>
-          <input id="input-fullname" class="form-input" type="text" placeholder="เช่น สุวิชชา ใจดี" maxlength="80" />
-        </div>
-
-        <div class="form-grid-2">
-          <div class="form-group">
-            <label for="input-grade" class="form-label">ระดับชั้นปัจจุบัน</label>
-            <select id="input-grade" class="form-select">
-              <option value="">-- เลือกระดับชั้น --</option>
-              <option value="ประถมปลาย (ป.4–ป.6)">ประถมปลาย (ป.4–ป.6)</option>
-              <option value="ม.1">มัธยมศึกษาปีที่ 1 (ม.1)</option>
-              <option value="ม.2">มัธยมศึกษาปีที่ 2 (ม.2)</option>
-              <option value="ม.3">มัธยมศึกษาปีที่ 3 (ม.3)</option>
-              <option value="ม.4">มัธยมศึกษาปีที่ 4 (ม.4)</option>
-              <option value="ม.5">มัธยมศึกษาปีที่ 5 (ม.5)</option>
-              <option value="ม.6">มัธยมศึกษาปีที่ 6 (ม.6)</option>
-              <option value="วัยทำงาน/บุคคลทั่วไป">วัยทำงาน/บุคคลทั่วไป</option>
-            </select>
+            <label for="input-fullname" class="form-label">ชื่อ - นามสกุลจริง</label>
+            <input
+              id="input-fullname"
+              name="fullName"
+              class="form-input"
+              type="text"
+              placeholder="เช่น สุวิชชา ใจดี"
+              autocomplete="name"
+              maxlength="80"
+            />
           </div>
 
-          <div class="form-group">
-            <label for="input-school" class="form-label">โรงเรียน / สถาบัน</label>
-            <input id="input-school" class="form-input" type="text" placeholder="เช่น สาธิตปทุมวัน, สวนกุหลาบ" maxlength="100" />
+          <div class="form-grid-2 form-grid-2--grade">
+            <div class="form-group">
+              <label for="input-grade" class="form-label">ระดับชั้นปัจจุบัน</label>
+              <select id="input-grade" name="grade" class="form-select">
+                <option value="">-- เลือกระดับชั้น --</option>
+                <option value="ประถมปลาย (ป.4–ป.6)">ประถมปลาย (ป.4–ป.6)</option>
+                <option value="ม.1">มัธยมศึกษาปีที่ 1 (ม.1)</option>
+                <option value="ม.2">มัธยมศึกษาปีที่ 2 (ม.2)</option>
+                <option value="ม.3">มัธยมศึกษาปีที่ 3 (ม.3)</option>
+                <option value="ม.4">มัธยมศึกษาปีที่ 4 (ม.4)</option>
+                <option value="ม.5">มัธยมศึกษาปีที่ 5 (ม.5)</option>
+                <option value="ม.6">มัธยมศึกษาปีที่ 6 (ม.6)</option>
+                <option value="วัยทำงาน/บุคคลทั่วไป">วัยทำงาน/บุคคลทั่วไป</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="input-school" class="form-label">โรงเรียน / สถาบัน</label>
+              <input
+                id="input-school"
+                name="school"
+                class="form-input"
+                type="text"
+                placeholder="เช่น สาธิตปทุมวัน, สวนกุหลาบ"
+                maxlength="100"
+              />
+            </div>
           </div>
-        </div>
 
-        <div class="form-grid-2">
-          <div class="form-group">
-            <label for="input-phone" class="form-label">เบอร์โทรศัพท์ (สำหรับติดต่อผู้ปกครอง/นักเรียน)</label>
-            <input id="input-phone" class="form-input" type="tel" placeholder="เช่น 0812345678" maxlength="20" />
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="input-phone" class="form-label">เบอร์โทรศัพท์ (ติดต่อผู้ปกครอง/ผู้เรียน)</label>
+              <input
+                id="input-phone"
+                name="phone"
+                class="form-input"
+                type="tel"
+                inputmode="tel"
+                autocomplete="tel"
+                placeholder="เช่น 0812345678"
+                maxlength="20"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="input-lineid" class="form-label">LINE ID</label>
+              <input
+                id="input-lineid"
+                name="lineId"
+                class="form-input"
+                type="text"
+                placeholder="เช่น pik_student"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                maxlength="50"
+              />
+            </div>
           </div>
 
-          <div class="form-group">
-            <label for="input-lineid" class="form-label">LINE ID</label>
-            <input id="input-lineid" class="form-input" type="text" placeholder="เช่น pik_student" maxlength="50" />
+          <div class="form-actions">
+            <button id="save-profile-btn" class="btn-chunky profile-save-btn" type="submit">
+              บันทึกข้อมูล ✨
+            </button>
           </div>
-        </div>
-
-        <div class="form-actions">
-          <button id="save-profile-btn" class="btn-chunky profile-save-btn" type="submit">
-            บันทึกข้อมูล ✨
-          </button>
-        </div>
-      </form>
-    </section>
-
-    <!-- 4. สรุปสถิติการเรียนรู้สะสม -->
-    <section class="profile-card">
-      <div class="profile-card-header">
-        <h2 class="profile-card-title">📊 สถิติความก้าวหน้าสะสม</h2>
-        <p class="profile-card-desc">วัดผลความพยายามและผลงานในการฝึกฝนของคุณ</p>
-      </div>
-
-      <div class="stats-summary-grid">
-        <div class="stat-metric-card">
-          <span class="stat-metric-icon">⭐</span>
-          <span id="stat-total-stars" class="stat-metric-val">0</span>
-          <span class="stat-metric-label">ดาวสะสมทั้งหมด</span>
-        </div>
-        <div class="stat-metric-card">
-          <span class="stat-metric-icon">⛳</span>
-          <span id="stat-total-clears" class="stat-metric-val">0</span>
-          <span class="stat-metric-label">ด่านที่พิชิตแล้ว</span>
-        </div>
-        <div class="stat-metric-card">
-          <span class="stat-metric-icon">🔁</span>
-          <span id="stat-total-attempts" class="stat-metric-val">0</span>
-          <span class="stat-metric-label">ข้อที่ฝึกสะสม</span>
-        </div>
-        <div class="stat-metric-card">
-          <span class="stat-metric-icon">☕</span>
-          <span id="stat-cafe-score" class="stat-metric-val">0</span>
-          <span class="stat-metric-label">คะแนนสูงสุด Animal Cafe</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. ตู้โชว์เหรียญรางวัล (Trophy Room) -->
-    <section id="trophies" class="trophy-section" style="margin-top: 0;">
-      <div class="trophy-header">
-        <div class="trophy-header-title">
-          <span class="trophy-badge-icon">🏆</span>
-          <div>
-            <h2 class="trophy-title">ตู้โชว์เหรียญรางวัล (Trophy Room)</h2>
-            <p class="trophy-subtitle">สะสมเหรียญตราความสำเร็จ 12 ชนิดจากการฝึกฝนและพิชิตบอสใหญ่</p>
-          </div>
-        </div>
-        <div class="trophy-counter">
-          ปลดล็อกแล้ว <strong id="unlocked-count" style="color: #d97706;">0</strong> / 12 เหรียญ
-        </div>
-      </div>
-      <div class="trophy-grid" id="trophy-grid">
-        <p class="hint" style="grid-column: 1 / -1; text-align: center; padding: 20px 0;">กำลังโหลดเหรียญรางวัล…</p>
-      </div>
-    </section>
-
-    <!-- 6. คำศัพท์ที่บันทึกไว้ (Favorite Vocabulary) -->
-    <section id="fav-vocab-section" class="profile-card fav-vocab-section">
-      <div class="profile-card-header fav-section-header">
-        <div class="fav-header-titles">
-          <h2 class="profile-card-title">⭐ คำศัพท์ที่บันทึกไว้ (My Favorites)</h2>
-          <p class="profile-card-desc">คำศัพท์ที่คุณชื่นชอบหรือบันทึกไว้เพื่อทบทวนซ้ำเป็นพิเศษ</p>
-        </div>
-        <div class="fav-header-actions">
-          <span id="fav-words-counter" class="trophy-counter" style="margin: 0;">0 คำ</span>
-          <a href="./vocab/index.html" class="btn-ghost fav-go-hub-link">เปิดคลังคำศัพท์ 🗂️</a>
-        </div>
-      </div>
-
-      <div id="fav-vocab-empty" class="fav-empty-state" hidden>
-        <span class="fav-empty-icon">📖</span>
-        <p class="fav-empty-text">ยังไม่มีคำศัพท์ที่บันทึกไว้</p>
-        <p class="fav-empty-sub">ลองกดดาว ⭐ บนการ์ดคำศัพท์ในคลัง หรือหลังเล่นเกม Animal Cafe เพื่อบันทึกคำที่จำยากดูนะ!</p>
-        <a href="./vocab/index.html" class="btn-primary" style="text-decoration: none; margin-top: var(--space-2); display: inline-block;">ไปท่องศัพท์ 🚀</a>
-      </div>
-
-      <div id="fav-vocab-grid" class="fav-vocab-grid">
-        <p class="hint" style="grid-column: 1 / -1; text-align: center; padding: 20px 0;">กำลังโหลดคำศัพท์ที่บันทึกไว้…</p>
-      </div>
-    </section>
+        </form>
+      </section>
+    </div>
   </main>
 
   <!-- Modal สำหรับแต่งตัวโปรไฟล์ (อวตาร + กรอบอวตาร + ฉายา) -->
@@ -220,7 +352,15 @@
 
       <div class="dressup-preview-strip">
         <div id="dressup-preview-frame" class="avatar-frame-wrap avatar-frame-none">
-          <img id="dressup-preview-img" class="dressup-preview-img" src="./avatars/avatar-1.webp" alt="ตัวอย่างอวตาร" width="64" height="64" onerror="this.onerror=null; this.src='./avatars/avatar-1.png';" />
+          <img
+            id="dressup-preview-img"
+            class="dressup-preview-img"
+            src="./avatars/avatar-1.webp"
+            alt="ตัวอย่างอวตาร"
+            width="64"
+            height="64"
+            onerror="this.onerror=null; this.src='./avatars/avatar-1.png';"
+          />
         </div>
         <div class="dressup-preview-meta">
           <span id="dressup-preview-title" class="cafe-title-chip" hidden></span>
@@ -253,7 +393,7 @@
         <span id="badge-dialog-rarity" class="badge-dialog-rarity">COMMON</span>
         <button id="badge-dialog-close-x" type="button" class="btn-close-circle" aria-label="ปิด">✕</button>
       </div>
-      <div id="badge-dialog-icon" class="badge-dialog-icon">⭐</div>
+      <div id="badge-dialog-icon" class="badge-dialog-icon" aria-hidden="true">⭐</div>
       <h2 id="badge-dialog-title" class="badge-dialog-title">ชื่อเหรียญ</h2>
       <p id="badge-dialog-desc" class="badge-dialog-desc">คำอธิบาย</p>
       <div class="badge-dialog-progress-wrap">
@@ -261,11 +401,11 @@
           <span id="badge-dialog-status-text">ความคืบหน้า</span>
           <span id="badge-dialog-progress-val">0/15</span>
         </div>
-        <div class="island-progress-track">
-          <div id="badge-dialog-progress-bar" class="island-progress-bar" style="width: 0%; background: #f59e0b;"></div>
+        <div class="badge-dialog-progress-track">
+          <div id="badge-dialog-progress-bar" class="badge-dialog-progress-fill"></div>
         </div>
       </div>
-      <button id="badge-dialog-close" type="button" class="btn-primary" style="margin-top: var(--space-3); width: 100%;">เข้าใจแล้ว ✨</button>
+      <button id="badge-dialog-close" type="button" class="btn-primary badge-dialog-close-btn">เข้าใจแล้ว ✨</button>
     </div>
   </dialog>
 

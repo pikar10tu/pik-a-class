@@ -1,13 +1,37 @@
-/* Student Progress Report Stylesheet */
+/* ==========================================================================
+   Student Progress Report (Parent Report Card) Stylesheet
+   IMPORTANT: No backdrop-filter and no conic-gradient inside #report-card
+   so html2canvas PNG exports render cleanly across all browsers.
+   ========================================================================== */
 
 .report-page-wrapper {
-  max-width: 920px;
+  max-width: 940px;
   margin: 0 auto;
-  padding: var(--space-4) var(--space-3) var(--space-6);
+  padding: clamp(14px, 3vw, 24px) clamp(12px, 3vw, 18px) var(--space-6);
   color: var(--color-text);
 }
 
-/* Toolbar */
+.report-loading-state,
+.report-error-state {
+  text-align: center;
+  padding: var(--space-6) var(--space-4);
+  background: var(--surface-card, #ffffff);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.report-loading-text {
+  font-size: 1.0625rem;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.report-error-state {
+  color: var(--color-error, #dc2626);
+}
+
+/* Action Toolbar */
 .report-toolbar {
   display: flex;
   justify-content: space-between;
@@ -15,10 +39,10 @@
   flex-wrap: wrap;
   gap: var(--space-2);
   margin-bottom: var(--space-4);
-  padding: var(--space-3);
-  background: white;
-  border-radius: var(--radius-lg, 16px);
-  border: 1px solid var(--color-border);
+  padding: 12px 14px;
+  background: var(--surface-card, #ffffff);
+  border-radius: var(--radius-lg);
+  border: 1.5px solid var(--color-border);
   box-shadow: var(--shadow-sm);
 }
 
@@ -30,62 +54,112 @@
   flex-wrap: wrap;
 }
 
+.report-toolbar-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
 .report-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  font-family: inherit;
-  font-size: 0.9375rem;
-  font-weight: 500;
+  min-height: 44px;
+  min-width: 44px;
+  font-family: var(--font-base);
+  font-size: 0.875rem;
+  font-weight: 600;
   padding: 8px 16px;
-  border-radius: 999px;
-  border: 1px solid var(--color-border);
-  background: white;
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--color-border-strong);
+  border-bottom: 3px solid #94a3b8;
+  background: #ffffff;
   color: var(--color-text);
   cursor: pointer;
   text-decoration: none;
-  transition: all 0.15s ease;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition: transform 0.08s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
 
-.report-btn:hover {
-  background: var(--color-surface, #f8fafc);
-  border-color: #cbd5e1;
+@media (hover: hover) and (pointer: fine) {
+  .report-btn:hover:not(:disabled) {
+    background: var(--surface-subtle);
+    border-color: #94a3b8;
+  }
+}
+
+.report-btn:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+.report-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
 }
 
 .report-btn-primary {
-  background: var(--color-primary, #37c871);
-  color: white;
-  border-color: transparent;
-  font-weight: 600;
-  box-shadow: 0 2px 8px rgba(55, 200, 113, 0.25);
+  background: var(--zone-learn, #37c871);
+  color: #ffffff;
+  border-color: var(--zone-learn-shadow, #229e54);
+  border-bottom-color: var(--zone-learn-shadow, #229e54);
 }
 
-.report-btn-primary:hover {
-  background: var(--color-primary-hover, #2eb362);
-  color: white;
+@media (hover: hover) and (pointer: fine) {
+  .report-btn-primary:hover:not(:disabled) {
+    background: #2eb864;
+    color: #ffffff;
+  }
 }
 
 .report-btn-line {
   background: #06c755;
-  color: white;
-  border-color: transparent;
+  color: #ffffff;
+  border-color: #059642;
+  border-bottom-color: #059642;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .report-btn-line:hover:not(:disabled) {
+    background: #05b04b;
+    color: #ffffff;
+  }
+}
+
+.report-toolbar-feedback {
+  width: 100%;
+  font-size: 0.8125rem;
   font-weight: 600;
+  color: var(--zone-learn-text);
+  background: var(--zone-learn-bg);
+  border: 1px solid var(--zone-learn-border);
+  border-radius: var(--radius);
+  padding: 8px 12px;
 }
 
-.report-btn-line:hover {
-  background: #05b04b;
-  color: white;
-}
+/* ==========================================================================
+   Certificate-Grade Printable / Exportable Report Card
+   ========================================================================== */
 
-/* The Printable / Screenshot Report Card */
 .report-card {
-  background: white;
-  border-radius: 20px;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  background: #ffffff;
+  border-radius: 22px;
+  border: 2px solid #cbd5e1;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
   overflow: hidden;
-  padding: var(--space-5) var(--space-6);
+  padding: clamp(18px, 4vw, 34px) clamp(16px, 4vw, 36px);
   position: relative;
+}
+
+.report-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: linear-gradient(90deg, #37c871 0%, #0ea5e9 50%, #f59e0b 100%);
 }
 
 /* Report Header */
@@ -94,8 +168,9 @@
   justify-content: space-between;
   align-items: center;
   gap: var(--space-4);
+  padding-top: 6px;
   padding-bottom: var(--space-4);
-  border-bottom: 2px dashed #e2e8f0;
+  border-bottom: 2px dashed #cbd5e1;
   margin-bottom: var(--space-5);
 }
 
@@ -103,80 +178,158 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
+  min-width: 0;
 }
 
 .report-logo-badge {
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #37c871 0%, #10b981 100%);
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background: #ecfdf5;
+  border: 2px solid #a7f3d0;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
-  font-size: 1.75rem;
+  flex-shrink: 0;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(55, 200, 113, 0.18);
+}
+
+.report-brand-mascot {
+  width: 44px;
+  height: 54px;
+  object-fit: contain;
+  display: block;
+}
+
+.report-brand-text {
+  min-width: 0;
+}
+
+.report-cert-eyebrow {
+  display: inline-block;
+  font-size: 0.6875rem;
   font-weight: 700;
-  box-shadow: 0 4px 12px rgba(55, 200, 113, 0.3);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #065f46;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 4px;
 }
 
 .report-brand-text h1 {
-  font-size: 1.375rem;
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
   font-weight: 700;
   margin: 0;
-  color: #1e293b;
+  color: #0f172a;
   line-height: 1.2;
 }
 
 .report-brand-text p {
-  margin: 4px 0 0;
-  font-size: 0.875rem;
-  color: #64748b;
+  margin: 3px 0 0;
+  font-size: 0.8125rem;
+  color: #475569;
 }
 
 .report-student-meta {
-  text-align: right;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 10px 14px;
+  max-width: 100%;
+}
+
+.report-avatar-wrap {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+}
+
+.report-avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #ffffff;
+  border: 2px solid #ffffff;
+  display: block;
+}
+
+/* Override conic-gradient from base.css inside #report-card for html2canvas safety */
+.report-card .avatar-frame-rainbow {
+  background: linear-gradient(135deg, #f43f5e, #f97316, #eab308, #22c55e, #3b82f6, #a855f7);
+}
+
+.report-student-info {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: 4px;
+  min-width: 0;
 }
 
 .student-callname-tag {
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   font-weight: 700;
   color: #0f172a;
-  background: #f1f5f9;
-  padding: 4px 14px;
-  border-radius: 999px;
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
+.student-grade-pill {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #0369a1;
+  background: #e0f2fe;
+  border: 1px solid #bae6fd;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.report-student-title-chip {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #9a3412;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+
 .student-submeta {
-  font-size: 0.8125rem;
-  color: #64748b;
+  font-size: 0.75rem;
+  color: #475569;
+  line-height: 1.35;
 }
 
 /* Hero KPI Grid */
 .report-kpi-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-3);
   margin-bottom: var(--space-5);
 }
 
 .kpi-card {
   background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  border: 1.5px solid #e2e8f0;
   border-radius: 16px;
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-3);
   text-align: center;
   display: flex;
   flex-direction: column;
   justify-content: center;
   position: relative;
   overflow: hidden;
+  min-width: 0;
 }
 
 .kpi-card::before {
@@ -194,23 +347,23 @@
 .kpi-card-accuracy::before { background: #10b981; }
 
 .kpi-value {
-  font-size: 1.875rem;
+  font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.15;
   color: #0f172a;
   margin-top: 4px;
 }
 
 .kpi-label {
   font-size: 0.8125rem;
-  color: #64748b;
-  font-weight: 500;
+  color: #475569;
+  font-weight: 600;
   margin-top: 4px;
 }
 
 .kpi-subtext {
   font-size: 0.75rem;
-  color: #94a3b8;
+  color: #64748b;
   margin-top: 2px;
 }
 
@@ -219,10 +372,19 @@
   margin-bottom: var(--space-5);
 }
 
+.report-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: var(--space-2);
+}
+
 .report-section-title {
   font-size: 1.0625rem;
-  font-weight: 600;
-  color: #1e293b;
+  font-weight: 700;
+  color: #0f172a;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -232,77 +394,138 @@
 /* Skills & Vocab Grid */
 .skills-vocab-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-4);
 }
 
 .section-box {
   background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  border: 1.5px solid #e2e8f0;
   border-radius: 16px;
   padding: var(--space-4);
+  min-width: 0;
 }
 
 .skill-row {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 8px 0;
-  border-bottom: 1px solid #eef2f6;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .skill-row:last-child {
   border-bottom: none;
+  padding-bottom: 0;
+}
+
+.skill-row:first-child {
+  padding-top: 0;
+}
+
+.skill-row-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 .skill-info {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .skill-name {
-  font-weight: 500;
+  font-weight: 600;
   font-size: 0.875rem;
-  color: #334155;
+  color: #0f172a;
 }
 
 .skill-stats {
   font-size: 0.75rem;
-  color: #64748b;
+  color: #475569;
 }
 
 .skill-pill {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  padding: 2px 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 10px;
   border-radius: 999px;
   background: #e0f2fe;
   color: #0369a1;
+  white-space: nowrap;
 }
 
 .skill-pill.good {
   background: #ecfdf5;
-  color: #047857;
+  color: #065f46;
 }
+
+.skill-bar-track {
+  width: 100%;
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.skill-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  width: 0%;
+}
+
+.skill-bar-fill--vocab { background: #7c3aed; }
+.skill-bar-fill--grammar { background: #2563eb; }
+.skill-bar-fill--dialogue { background: #10b981; }
 
 /* Vocab Levels */
 .vocab-levels-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   margin-top: 4px;
 }
 
 .vocab-level-item {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
 }
 
 .vocab-level-header {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
   font-size: 0.8125rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.vocab-level-label-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.vocab-level-tag {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.vocab-level-tag[data-lvl='A1'] { background: #dcfce7; color: #166534; }
+.vocab-level-tag[data-lvl='A2'] { background: #dbeafe; color: #1d4ed8; }
+.vocab-level-tag[data-lvl='B1'] { background: #ffedd5; color: #9a3412; }
+.vocab-level-tag[data-lvl='B2'] { background: #f3e8ff; color: #6b21a8; }
+
+.vocab-level-stats {
+  color: #475569;
   font-weight: 500;
 }
 
@@ -317,21 +540,26 @@
 .vocab-bar-fill {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #37c871, #10b981);
-  transition: width 0.3s ease;
+  background: #10b981;
 }
+
+.vocab-bar-fill--a1 { background: #10b981; }
+.vocab-bar-fill--a2 { background: #0ea5e9; }
+.vocab-bar-fill--b1 { background: #f59e0b; }
+.vocab-bar-fill--b2 { background: #8b5cf6; }
 
 /* Insights: Strengths vs Weaknesses */
 .insights-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-4);
 }
 
 .insight-card {
   border-radius: 16px;
   padding: var(--space-4);
-  border: 1px solid;
+  border: 1.5px solid;
+  min-width: 0;
 }
 
 .insight-card-strength {
@@ -346,7 +574,7 @@
 
 .insight-title {
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: 700;
   margin: 0 0 10px;
   display: flex;
   align-items: center;
@@ -364,21 +592,26 @@
 
 .insight-tag {
   font-size: 0.8125rem;
-  font-weight: 500;
+  font-weight: 600;
   padding: 3px 10px;
   border-radius: 999px;
 }
 
 .insight-card-strength .insight-tag {
   background: #dcfce7;
-  color: #15803d;
+  color: #166534;
   border: 1px solid #86efac;
 }
 
 .insight-card-weakness .insight-tag {
   background: #fef3c7;
-  color: #b45309;
+  color: #92400e;
   border: 1px solid #fcd34d;
+}
+
+.insight-empty {
+  font-size: 0.8125rem;
+  color: #475569;
 }
 
 /* Stage Repetitions Table */
@@ -392,26 +625,31 @@
 .filter-btn {
   font-family: inherit;
   font-size: 0.8125rem;
-  font-weight: 500;
+  font-weight: 600;
+  min-height: 36px;
   padding: 4px 12px;
   border-radius: 999px;
-  border: 1px solid var(--color-border);
-  background: white;
-  color: #64748b;
+  border: 1.5px solid var(--color-border);
+  background: #ffffff;
+  color: #475569;
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 .filter-btn.active {
   background: #0f172a;
-  color: white;
+  color: #ffffff;
   border-color: #0f172a;
 }
 
 .stage-table-wrapper {
   max-height: 380px;
-  overflow-y: auto;
-  border: 1px solid #e2e8f0;
+  overflow: auto;
+  max-inline-size: 100%;
+  -webkit-overflow-scrolling: touch;
+  border: 1.5px solid #e2e8f0;
   border-radius: 14px;
+  background: #ffffff;
 }
 
 .stage-table {
@@ -424,67 +662,82 @@
 .stage-table th {
   background: #f8fafc;
   padding: 10px 14px;
-  font-weight: 600;
-  color: #475569;
-  border-bottom: 1px solid #e2e8f0;
+  font-weight: 700;
+  color: #334155;
+  border-bottom: 1.5px solid #e2e8f0;
   position: sticky;
   top: 0;
   z-index: 2;
+  white-space: nowrap;
 }
 
 .stage-table td {
   padding: 10px 14px;
   border-bottom: 1px solid #f1f5f9;
-  color: #334155;
+  color: #1e293b;
 }
 
 .stage-table tr:last-child td {
   border-bottom: none;
 }
 
+.stage-skill-pill {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #f1f5f9;
+  color: #334155;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 .stage-badge-mastered {
   display: inline-block;
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 700;
   padding: 2px 8px;
   border-radius: 999px;
   background: #fef3c7;
-  color: #b45309;
+  color: #92400e;
   border: 1px solid #fde68a;
+  white-space: nowrap;
 }
 
 .stage-badge-passed {
   display: inline-block;
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 700;
   padding: 2px 8px;
   border-radius: 999px;
   background: #ecfdf5;
-  color: #047857;
+  color: #065f46;
   border: 1px solid #a7f3d0;
+  white-space: nowrap;
 }
 
 .stage-badge-practicing {
   display: inline-block;
   font-size: 0.75rem;
-  font-weight: 500;
+  font-weight: 600;
   padding: 2px 8px;
   border-radius: 999px;
   background: #eff6ff;
   color: #1d4ed8;
+  white-space: nowrap;
 }
 
 .stage-badge-unplayed {
   display: inline-block;
   font-size: 0.75rem;
-  font-weight: 400;
-  color: #94a3b8;
+  font-weight: 500;
+  color: #64748b;
+  white-space: nowrap;
 }
 
 /* Teacher Note Box */
 .teacher-note-box {
   background: #f8fafc;
-  border: 1px solid #cbd5e1;
+  border: 1.5px solid #cbd5e1;
   border-radius: 16px;
   padding: var(--space-4);
   position: relative;
@@ -494,36 +747,40 @@
   display: flex;
   gap: 6px;
   flex-wrap: wrap;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .preset-chip {
   font-family: inherit;
   font-size: 0.75rem;
-  padding: 3px 10px;
+  font-weight: 600;
+  min-height: 36px;
+  padding: 4px 12px;
   border-radius: 999px;
   border: 1px solid #cbd5e1;
-  background: white;
-  color: #475569;
+  background: #ffffff;
+  color: #334155;
   cursor: pointer;
 }
 
-.preset-chip:hover {
-  background: #e2e8f0;
+@media (hover: hover) and (pointer: fine) {
+  .preset-chip:hover {
+    background: #e2e8f0;
+  }
 }
 
 .teacher-note-textarea {
   width: 100%;
   font-family: inherit;
   font-size: 0.9375rem;
-  line-height: 1.5;
-  color: #1e293b;
+  line-height: 1.55;
+  color: #0f172a;
+  background: #ffffff;
   padding: 10px 12px;
-  border: 1px solid #cbd5e1;
+  border: 1.5px solid #cbd5e1;
   border-radius: 10px;
   resize: vertical;
-  min-height: 80px;
-  box-sizing: border-box;
+  min-height: 84px;
 }
 
 /* Report Footer */
@@ -533,7 +790,7 @@
   margin-top: var(--space-4);
   border-top: 1px solid #e2e8f0;
   font-size: 0.8125rem;
-  color: #94a3b8;
+  color: #64748b;
 }
 
 /* Favorited Words in Report */
@@ -551,15 +808,15 @@
   align-items: center;
   gap: 6px;
   font-size: 0.8125rem;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
   border-radius: 8px;
   padding: 4px 10px;
-  color: #1e293b;
+  color: #0f172a;
 }
 
 .admin-fav-thai {
-  color: #059669;
+  color: #047857;
   font-weight: 500;
 }
 
@@ -570,53 +827,109 @@
   border-radius: 4px;
 }
 
-.admin-fav-lvl[data-lvl="A1"] { background: #dcfce7; color: #15803d; }
-.admin-fav-lvl[data-lvl="A2"] { background: #dbeafe; color: #1d4ed8; }
-.admin-fav-lvl[data-lvl="B1"] { background: #ffedd5; color: #c2410c; }
-.admin-fav-lvl[data-lvl="B2"] { background: #fce7f3; color: #be185d; }
+.admin-fav-lvl[data-lvl='A1'] { background: #dcfce7; color: #166534; }
+.admin-fav-lvl[data-lvl='A2'] { background: #dbeafe; color: #1d4ed8; }
+.admin-fav-lvl[data-lvl='B1'] { background: #ffedd5; color: #9a3412; }
+.admin-fav-lvl[data-lvl='B2'] { background: #f3e8ff; color: #6b21a8; }
 
-/* Responsive */
+/* Responsive (Mobile 390x844) */
 @media (max-width: 768px) {
   .report-header {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
   }
+
   .report-student-meta {
-    text-align: left;
-    align-items: flex-start;
+    width: 100%;
   }
+
   .report-kpi-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
   .skills-vocab-grid,
   .insights-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
-/* Print Optimization */
+@media (max-width: 600px) {
+  .report-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .report-toolbar-left {
+    justify-content: space-between;
+  }
+
+  .report-toolbar-right {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .report-toolbar-right .report-btn {
+    width: 100%;
+  }
+
+  .stage-table th,
+  .stage-table td {
+    padding: 8px 10px;
+    font-size: 0.8125rem;
+  }
+}
+
+/* A4 Print Optimization */
 @media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
   body {
-    background: white !important;
+    background: #ffffff !important;
     padding: 0 !important;
   }
+
   .report-page-wrapper {
     max-width: 100% !important;
     padding: 0 !important;
+    margin: 0 !important;
   }
+
   .report-toolbar,
-  .no-print {
+  .no-print,
+  #admin-nav,
+  .stages-filter-bar,
+  .teacher-presets {
     display: none !important;
   }
+
   .report-card {
-    border: none !important;
+    border: 1.5px solid #cbd5e1 !important;
     box-shadow: none !important;
-    padding: 0 !important;
+    padding: 14px 16px !important;
+    border-radius: 12px !important;
   }
-  .stage-table-wrapper {
+
+  .report-header,
+  .kpi-card,
+  .section-box,
+  .insight-card,
+  .teacher-note-box,
+  .report-footer,
+  .admin-fav-word-chip,
+  .stage-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .stage-table-wrapper,
+  .report-fav-container {
     max-height: none !important;
     overflow: visible !important;
   }
+
   * {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;

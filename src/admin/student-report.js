@@ -12,6 +12,9 @@ import {
   formatLineSummary,
 } from '../lib/student-analytics.js';
 import { getFavoriteVocabItems } from '../lib/vocab-favorites.js';
+import { getAvatarSrc } from '../lib/user-profile.js';
+import { getFrameKey, getTitleLabel } from '../lib/cafe-meta.js';
+import { mascotSrc } from '../lib/mascot.js';
 
 renderAdminNav(document.getElementById('admin-nav'), 'admin/users.html', import.meta.env.BASE_URL);
 
@@ -19,7 +22,12 @@ const loadingEl = document.getElementById('loading-state');
 const errorEl = document.getElementById('error-state');
 const errorMessageEl = document.getElementById('error-message');
 const contentEl = document.getElementById('report-content');
+const toolbarFeedbackEl = document.getElementById('report-toolbar-feedback');
 
+const brandMascotImg = document.getElementById('report-brand-mascot');
+const studentAvatarFrame = document.getElementById('student-avatar-frame');
+const studentAvatarImg = document.getElementById('student-avatar-img');
+const studentTitleChip = document.getElementById('student-title-chip');
 const studentNameText = document.getElementById('student-name-text');
 const studentGradeBadge = document.getElementById('student-grade-badge');
 const reportDateText = document.getElementById('report-date-text');
@@ -51,6 +59,7 @@ let currentVocabStats = null;
 let currentStrengthsAndWeaknesses = null;
 let allStageRepetitions = [];
 let activeFilter = 'all';
+let feedbackTimer = null;
 
 function formatThaiDate(date) {
   const months = [
@@ -61,6 +70,16 @@ function formatThaiDate(date) {
   const m = months[date.getMonth()];
   const y = date.getFullYear() + 543;
   return `${d} ${m} ${y}`;
+}
+
+function showToolbarFeedback(message) {
+  if (!toolbarFeedbackEl) return;
+  toolbarFeedbackEl.textContent = message;
+  toolbarFeedbackEl.hidden = false;
+  clearTimeout(feedbackTimer);
+  feedbackTimer = setTimeout(() => {
+    toolbarFeedbackEl.hidden = true;
+  }, 3500);
 }
 
 requireAdmin(async () => {
@@ -93,15 +112,45 @@ function renderReport({ student, stageClears, submissions, stages }) {
   loadingEl.hidden = true;
   contentEl.hidden = false;
 
+  const base = import.meta.env.BASE_URL;
+  if (brandMascotImg) {
+    brandMascotImg.src = mascotSrc('normal', base, 'png');
+  }
+
   const displayName = student.callName || student.nickname || student.fullName || 'ผู้เรียน';
   studentNameText.textContent = displayName;
   if (student.grade) {
+    studentGradeBadge.hidden = false;
     studentGradeBadge.textContent = student.grade;
   } else {
     studentGradeBadge.hidden = true;
   }
+
+  const frameKey = getFrameKey(student.cafeEquipped);
+  if (studentAvatarFrame) {
+    studentAvatarFrame.className = `avatar-frame-wrap avatar-frame-${frameKey} report-avatar-wrap`;
+  }
+  if (studentAvatarImg) {
+    studentAvatarImg.src = getAvatarSrc(student.avatarId, base, 'png');
+    studentAvatarImg.alt = `อวาตาร์ของ ${displayName}`;
+    studentAvatarImg.onerror = () => {
+      studentAvatarImg.onerror = null;
+      studentAvatarImg.src = mascotSrc('normal', base, 'png');
+    };
+  }
+
+  const titleLabel = getTitleLabel(student.cafeEquipped?.title);
+  if (studentTitleChip) {
+    if (titleLabel) {
+      studentTitleChip.textContent = titleLabel;
+      studentTitleChip.hidden = false;
+    } else {
+      studentTitleChip.hidden = true;
+    }
+  }
+
   reportDateText.textContent = `วันที่ออกรายงาน: ${formatThaiDate(new Date())}`;
-  studentUidText.textContent = student.uid.slice(0, 8);
+  studentUidText.textContent = String(student.uid || '').slice(0, 8);
 
   // 1. Calculate Analytics
   currentOverview = calculateStudentOverview({ submissions, stageClears, stages });
@@ -112,35 +161,54 @@ function renderReport({ student, stageClears, submissions, stages }) {
 
   // 2. Render KPIs
   kpiTotalQuestions.textContent = currentOverview.totalQuestionsAnswered.toLocaleString();
-  kpiRepIndex.textContent = currentOverview.averageRepetitionsPerStage;
-  kpiStars.textContent = currentOverview.totalStars;
+  kpiRepIndex.textContent = String(currentOverview.averageRepetitionsPerStage);
+  kpiStars.textContent = String(currentOverview.totalStars);
   kpiStarsSub.textContent = `จาก ${currentOverview.maxPossibleStars} ดาว (สะสมจริง)`;
   kpiAccuracy.textContent = `${currentOverview.overallAccuracy}%`;
 
-  // 3. Render Skill Breakdown
+  // 3. Render Skill Breakdown with Visual Accuracy Progress Bars (XSS-safe DOM)
   skillRowsContainer.replaceChildren();
   for (const key of ['vocab', 'grammar', 'dialogue']) {
     const s = skills[key];
     const row = document.createElement('div');
     row.className = 'skill-row';
 
+    const topRow = document.createElement('div');
+    topRow.className = 'skill-row-top';
+
     const info = document.createElement('div');
     info.className = 'skill-info';
-    info.innerHTML = `
-      <span class="skill-name">${s.label}</span>
-      <span class="skill-stats">ฝึก ${s.practicedCount} ครั้ง (จากคลัง ${s.uniqueCount} ข้อ)</span>
-    `;
+
+    const nameEl = document.createElement('span');
+    nameEl.className = 'skill-name';
+    nameEl.textContent = s.label;
+
+    const statsEl = document.createElement('span');
+    statsEl.className = 'skill-stats';
+    statsEl.textContent = `ฝึก ${s.practicedCount} ครั้ง (จากคลัง ${s.uniqueCount} ข้อ)`;
+
+    info.append(nameEl, statsEl);
 
     const pill = document.createElement('span');
     pill.className = `skill-pill ${s.accuracy >= 75 ? 'good' : ''}`;
     pill.textContent = `${s.accuracy}% ความแม่นยำ`;
 
-    row.appendChild(info);
-    row.appendChild(pill);
+    topRow.append(info, pill);
+
+    const track = document.createElement('div');
+    track.className = 'skill-bar-track';
+    track.setAttribute('aria-hidden', 'true');
+
+    const fill = document.createElement('div');
+    fill.className = `skill-bar-fill skill-bar-fill--${key}`;
+    fill.style.width = `${Math.max(0, Math.min(100, s.accuracy))}%`;
+    track.appendChild(fill);
+
+    row.append(topRow, track);
     skillRowsContainer.appendChild(row);
   }
 
-  // 4. Render Vocab by Level
+  // 4. Render Vocab by Level (XSS-safe DOM)
   vocabLevelsContainer.replaceChildren();
   const maxVocabAttempts = Math.max(
     1,
@@ -153,19 +221,43 @@ function renderReport({ student, stageClears, submissions, stages }) {
     item.className = 'vocab-level-item';
 
     const percentOfMax = Math.round((lvl.practicedCount / maxVocabAttempts) * 100);
-    item.innerHTML = `
-      <div class="vocab-level-header">
-        <span>${lvl.label}</span>
-        <span style="color: #64748b;">${lvl.practicedCount} ข้อ (แม่นยำ ${lvl.accuracy}%)</span>
-      </div>
-      <div class="vocab-bar-track">
-        <div class="vocab-bar-fill" style="width: ${percentOfMax}%;"></div>
-      </div>
-    `;
+
+    const header = document.createElement('div');
+    header.className = 'vocab-level-header';
+
+    const labelGroup = document.createElement('span');
+    labelGroup.className = 'vocab-level-label-group';
+
+    const lvlTag = document.createElement('span');
+    lvlTag.className = 'vocab-level-tag';
+    lvlTag.setAttribute('data-lvl', lvlKey);
+    lvlTag.textContent = lvlKey;
+
+    const lvlText = document.createElement('span');
+    lvlText.textContent = lvl.label;
+
+    labelGroup.append(lvlTag, lvlText);
+
+    const statsText = document.createElement('span');
+    statsText.className = 'vocab-level-stats';
+    statsText.textContent = `${lvl.practicedCount} ข้อ (แม่นยำ ${lvl.accuracy}%)`;
+
+    header.append(labelGroup, statsText);
+
+    const track = document.createElement('div');
+    track.className = 'vocab-bar-track';
+    track.setAttribute('aria-hidden', 'true');
+
+    const fill = document.createElement('div');
+    fill.className = `vocab-bar-fill vocab-bar-fill--${lvlKey.toLowerCase()}`;
+    fill.style.width = `${percentOfMax}%`;
+    track.appendChild(fill);
+
+    item.append(header, track);
     vocabLevelsContainer.appendChild(item);
   }
 
-  // 4.1 Render Favorited Words
+  // 4.1 Render Favorited Words (XSS-safe DOM)
   if (reportFavContainer && reportFavCount) {
     const favIds = student.favoriteVocab || [];
     const favItems = getFavoriteVocabItems(favIds);
@@ -173,24 +265,41 @@ function renderReport({ student, stageClears, submissions, stages }) {
     reportFavContainer.replaceChildren();
 
     if (favItems.length === 0) {
-      reportFavContainer.innerHTML = '<span style="font-size: 0.8125rem; color: #64748b;">ผู้เรียนยังไม่ได้กดบันทึกคำศัพท์ใดเป็นพิเศษ</span>';
+      const emptyEl = document.createElement('span');
+      emptyEl.className = 'insight-empty';
+      emptyEl.textContent = 'ผู้เรียนยังไม่ได้กดบันทึกคำศัพท์ใดเป็นพิเศษ';
+      reportFavContainer.appendChild(emptyEl);
     } else {
       for (const item of favItems) {
         const chip = document.createElement('span');
         chip.className = 'admin-fav-word-chip';
-        chip.innerHTML = `
-          <strong>${item.word}</strong> <span class="admin-fav-thai">(${item.thai})</span>
-          <span class="admin-fav-lvl" data-lvl="${item.level}">${item.level}</span>
-        `;
+
+        const wordStrong = document.createElement('strong');
+        wordStrong.textContent = item.word || '';
+
+        const thaiSpan = document.createElement('span');
+        thaiSpan.className = 'admin-fav-thai';
+        thaiSpan.textContent = `(${item.thai || ''})`;
+
+        const lvlSpan = document.createElement('span');
+        lvlSpan.className = 'admin-fav-lvl';
+        lvlSpan.setAttribute('data-lvl', item.level || '');
+        lvlSpan.textContent = item.level || '';
+
+        chip.append(wordStrong, thaiSpan, lvlSpan);
         reportFavContainer.appendChild(chip);
       }
     }
   }
 
-  // 5. Render Strengths & Weaknesses
+  // 5. Render Strengths & Weaknesses (XSS-safe DOM)
   strengthTagsContainer.replaceChildren();
   if (currentStrengthsAndWeaknesses.strengths.length === 0) {
-    strengthTagsContainer.innerHTML = '<span style="font-size: 0.8125rem; color: #15803d;">ยังไม่มีข้อมูลจุดเด่น (ฝึกฝนเพิ่มขึ้นเพื่อปลดล็อก)</span>';
+    const emptyStrength = document.createElement('span');
+    emptyStrength.className = 'insight-empty';
+    emptyStrength.style.color = '#166534';
+    emptyStrength.textContent = 'ยังไม่มีข้อมูลจุดเด่น (ฝึกฝนเพิ่มขึ้นเพื่อปลดล็อก)';
+    strengthTagsContainer.appendChild(emptyStrength);
   } else {
     for (const item of currentStrengthsAndWeaknesses.strengths) {
       const tag = document.createElement('span');
@@ -202,7 +311,11 @@ function renderReport({ student, stageClears, submissions, stages }) {
 
   weaknessTagsContainer.replaceChildren();
   if (currentStrengthsAndWeaknesses.weaknesses.length === 0) {
-    weaknessTagsContainer.innerHTML = '<span style="font-size: 0.8125rem; color: #b45309;">ยอดเยี่ยมมาก! ไม่มีหัวข้อที่ทำผิดซ้ำ</span>';
+    const emptyWeakness = document.createElement('span');
+    emptyWeakness.className = 'insight-empty';
+    emptyWeakness.style.color = '#92400e';
+    emptyWeakness.textContent = 'ยอดเยี่ยมมาก! ไม่มีหัวข้อที่ทำผิดซ้ำ';
+    weaknessTagsContainer.appendChild(emptyWeakness);
   } else {
     for (const item of currentStrengthsAndWeaknesses.weaknesses) {
       const tag = document.createElement('span');
@@ -219,7 +332,7 @@ function renderReport({ student, stageClears, submissions, stages }) {
   const chips = document.querySelectorAll('.preset-chip');
   chips.forEach((chip) => {
     chip.addEventListener('click', () => {
-      const text = chip.getAttribute('data-preset');
+      const text = chip.getAttribute('data-preset') || '';
       teacherNoteInput.value = text;
       teacherNoteInput.focus();
     });
@@ -242,7 +355,13 @@ function renderStageTable() {
 
   if (filtered.length === 0) {
     const tr = document.createElement('tr');
-    tr.innerHTML = '<td colspan="6" style="text-align: center; color: var(--color-muted); padding: 20px;">ไม่มีข้อมูลด่านในหมวดหมู่นี้</td>';
+    const td = document.createElement('td');
+    td.colSpan = 6;
+    td.style.textAlign = 'center';
+    td.style.color = 'var(--color-muted)';
+    td.style.padding = '20px';
+    td.textContent = 'ไม่มีข้อมูลด่านในหมวดหมู่นี้';
+    tr.appendChild(td);
     stageRowsTbody.appendChild(tr);
     return;
   }
@@ -260,29 +379,46 @@ function renderStageTable() {
     const starsDisplay = '⭐'.repeat(item.bestStars) || '—';
     const scoreDisplay = item.bestScore > 0 ? `${Math.round(item.bestScore * 100)}%` : '0%';
 
-    tr.innerHTML = `
-      <td>
-        <strong style="color: #0f172a;">${item.title}</strong>
-      </td>
-      <td>
-        <span style="font-size: 0.75rem; padding: 2px 6px; border-radius: 4px; background: #f1f5f9; color: #475569; font-weight: 500;">
-          ${item.skill} • ${item.level}
-        </span>
-      </td>
-      <td style="text-align: center; font-weight: 600;">
-        ${item.attemptCount > 0 ? `${item.attemptCount} ครั้ง` : '—'}
-      </td>
-      <td style="text-align: center; color: #059669; font-weight: 600;">
-        ${item.clearCount > 0 ? `${item.clearCount} ครั้ง` : '—'}
-      </td>
-      <td style="text-align: center;">
-        <span>${scoreDisplay}</span>
-        <span style="margin-left: 4px; font-size: 0.8125rem;">${starsDisplay}</span>
-      </td>
-      <td>
-        <span class="${badgeClass}">${item.statusLabel}</span>
-      </td>
-    `;
+    const tdTitle = document.createElement('td');
+    const titleStrong = document.createElement('strong');
+    titleStrong.style.color = '#0f172a';
+    titleStrong.textContent = item.title || '';
+    tdTitle.appendChild(titleStrong);
+
+    const tdSkill = document.createElement('td');
+    const skillPill = document.createElement('span');
+    skillPill.className = 'stage-skill-pill';
+    skillPill.textContent = `${item.skill || ''} • ${item.level || ''}`;
+    tdSkill.appendChild(skillPill);
+
+    const tdPlayed = document.createElement('td');
+    tdPlayed.style.textAlign = 'center';
+    tdPlayed.style.fontWeight = '600';
+    tdPlayed.textContent = item.attemptCount > 0 ? `${item.attemptCount} ครั้ง` : '—';
+
+    const tdCleared = document.createElement('td');
+    tdCleared.style.textAlign = 'center';
+    tdCleared.style.color = '#059669';
+    tdCleared.style.fontWeight = '600';
+    tdCleared.textContent = item.clearCount > 0 ? `${item.clearCount} ครั้ง` : '—';
+
+    const tdScore = document.createElement('td');
+    tdScore.style.textAlign = 'center';
+    const scoreSpan = document.createElement('span');
+    scoreSpan.textContent = scoreDisplay;
+    const starsSpan = document.createElement('span');
+    starsSpan.style.marginLeft = '4px';
+    starsSpan.style.fontSize = '0.8125rem';
+    starsSpan.textContent = starsDisplay;
+    tdScore.append(scoreSpan, starsSpan);
+
+    const tdStatus = document.createElement('td');
+    const statusBadge = document.createElement('span');
+    statusBadge.className = badgeClass;
+    statusBadge.textContent = item.statusLabel || '';
+    tdStatus.appendChild(statusBadge);
+
+    tr.append(tdTitle, tdSkill, tdPlayed, tdCleared, tdScore, tdStatus);
     stageRowsTbody.appendChild(tr);
   }
 }
@@ -319,9 +455,10 @@ btnSaveImage?.addEventListener('click', async () => {
     link.download = `pik-a-class-report-${name}.png`;
     link.href = canvas.toDataURL('image/png');
     link.click();
+    showToolbarFeedback('✅ บันทึกรูปภาพรายงานผลเรียบร้อยแล้ว');
   } catch (err) {
     console.error('Error generating image:', err);
-    alert('เกิดข้อผิดพลาดในการสร้างรูปภาพ กรุณาลองใช้ฟังก์ชันพิมพ์ หรือถ่ายภาพหน้าจอ');
+    showToolbarFeedback('⚠️ ไม่สามารถสร้างรูปภาพอัตโนมัติได้ กรุณาลองกด พิมพ์ / PDF แทน');
   } finally {
     btnSaveImage.disabled = false;
     btnSaveImage.textContent = originalText;
@@ -344,12 +481,13 @@ btnCopyLine?.addEventListener('click', async () => {
     await navigator.clipboard.writeText(text);
     const originalText = btnCopyLine.textContent;
     btnCopyLine.textContent = '✅ คัดลอกสำเร็จ!';
+    showToolbarFeedback('✅ คัดลอกสรุปรายงานสำหรับส่ง LINE เรียบร้อยแล้ว');
     setTimeout(() => {
       btnCopyLine.textContent = originalText;
     }, 2000);
   } catch (err) {
     console.error('Clipboard write failed:', err);
-    alert(text);
+    showToolbarFeedback('⚠️ เบราว์เซอร์ไม่อนุญาตคัดลอกอัตโนมัติ กรุณาตรวจสอบสิทธิ์ Clipboard');
   }
 });
 

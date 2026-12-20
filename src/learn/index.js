@@ -23,7 +23,7 @@ export const ISLAND_METADATA = {
     btnShadow: '#059669',
     image: 'islands/island-a1.jpg',
     imageWebp: 'islands/island-a1.webp',
-    topics: 'Present Simple, Articles, Pronouns, Nouns, can/can\'t',
+    topics: "Present Simple, Articles, Pronouns, Nouns, can/can't",
     description: 'ปูพื้นฐานไวยากรณ์ คำนาม คำสรรพนาม และประโยคถาม-ตอบพื้นฐาน เข้าใจโครงสร้างภาษาอังกฤษอย่างมั่นใจ',
   },
   A2: {
@@ -92,73 +92,321 @@ const lockCloseX = document.getElementById('lock-dialog-close-x');
 if (lockClose) lockClose.addEventListener('click', () => lockDialog?.close());
 if (lockCloseX) lockCloseX.addEventListener('click', () => lockDialog?.close());
 
-function openLockDialog(level, { userDoc, clearedLevels = [], clearedStages = 0, totalStages = 20, prevLevel = '', prevCleared = 0, prevTotal = 20 } = {}) {
-  if (!lockDialog) return;
+function attachLightDismissFallback(dialog, cardSelector) {
+  if (!dialog || 'closedBy' in HTMLDialogElement.prototype) return;
+  let pressedOutside = false;
+  const isOutsideCard = (e) => {
+    const card = dialog.querySelector(cardSelector) || dialog;
+    const rect = card.getBoundingClientRect();
+    return (
+      e.clientX < rect.left ||
+      e.clientX > rect.right ||
+      e.clientY < rect.top ||
+      e.clientY > rect.bottom
+    );
+  };
+  dialog.addEventListener('pointerdown', (e) => {
+    pressedOutside = isOutsideCard(e);
+  });
+  dialog.addEventListener('pointerup', (e) => {
+    if (pressedOutside && isOutsideCard(e)) dialog.close();
+  });
+}
+
+attachLightDismissFallback(lockDialog, '.lock-dialog-card');
+
+function el(tag, className, textContent) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (textContent !== undefined) node.textContent = textContent;
+  return node;
+}
+
+function appendStrongParagraph(parent, parts) {
+  const p = document.createElement('p');
+  for (const part of parts) {
+    if (typeof part === 'string') {
+      p.appendChild(document.createTextNode(part));
+    } else if (part && part.strong) {
+      const strong = document.createElement('strong');
+      strong.textContent = part.strong;
+      p.appendChild(strong);
+    } else if (part && part.br) {
+      p.appendChild(document.createElement('br'));
+    }
+  }
+  parent.appendChild(p);
+  return p;
+}
+
+function openLockDialog(
+  level,
+  { userDoc, clearedLevels = [], prevLevel = '', prevCleared = 0, prevTotal = 20 } = {},
+) {
+  if (!lockDialog || !lockTitle || !lockBody) return;
 
   const isFull = userDoc?.tier === 'full';
   const isA1Cleared = clearedLevels.includes('A1');
   const isA2Cleared = clearedLevels.includes('A2');
 
+  lockBody.replaceChildren();
+
   if (level === 'A2' && isA1Cleared && !isFull) {
-    // Free tier cleared A1: Prompts to screenshot and contact teacher for free A2 unlock!
     lockTitle.textContent = '🎉 ยินดีด้วยที่พิชิตเกาะ A1 ครบ 20 ด่าน!';
-    lockBody.innerHTML = `
-      <div style="text-align: center; margin-bottom: 0.75rem;">
-        <span style="font-size: 2.75rem;">🏆📸</span>
-      </div>
-      <p>คุณเก่งมากที่ผ่านด่านปูพื้นฐาน A1 ครบทั้ง <strong>20 ด่าน</strong> แล้วครับ! 👏</p>
-      <div style="background: #ecfdf5; border: 2px dashed #10b981; border-radius: 12px; padding: 12px 16px; margin: 12px 0;">
-        <p style="margin: 0; font-weight: 700; color: #065f46; font-size: 0.95rem;">
-          🎁 สิทธิ์พิเศษ: ปลดล็อกระดับ A2 ให้เรียนฟรีต่อทันที!
-        </p>
-        <p style="margin: 6px 0 0; font-size: 0.875rem; color: #047857; line-height: 1.5;">
-          1. แคปภาพหน้าจอนี้ (ที่มีสถิติผ่าน A1 ครบ 20 ด่าน)<br/>
-          2. ส่งรูปให้พี่ปิ๊กทาง LINE หรือช่องทางที่ติดต่อเรียน<br/>
-          3. พี่ปิ๊กจะตรวจสอบและกดเปิดระดับ A2 ในระบบให้ฟรีทันทีครับ!
-        </p>
-      </div>
-    `;
+
+    const iconWrap = el('div', 'lock-dialog-emoji-center');
+    const iconSpan = el('span', 'lock-dialog-emoji-big', '🏆📸');
+    iconSpan.setAttribute('aria-hidden', 'true');
+    iconWrap.appendChild(iconSpan);
+    lockBody.appendChild(iconWrap);
+
+    appendStrongParagraph(lockBody, [
+      'คุณเก่งมากที่ผ่านด่านปูพื้นฐาน A1 ครบทั้ง ',
+      { strong: '20 ด่าน' },
+      ' แล้วครับ! 👏',
+    ]);
+
+    const box = el('div', 'lock-highlight-box lock-highlight-box--emerald');
+    const heading = el(
+      'p',
+      'lock-highlight-title',
+      '🎁 สิทธิ์พิเศษ: ปลดล็อกระดับ A2 ให้เรียนฟรีต่อทันที!',
+    );
+    const steps = el('p', 'lock-highlight-steps');
+    steps.append(
+      document.createTextNode('1. แคปภาพหน้าจอนี้ (ที่มีสถิติผ่าน A1 ครบ 20 ด่าน)'),
+      document.createElement('br'),
+      document.createTextNode('2. ส่งรูปให้พี่ปิ๊กทาง LINE หรือช่องทางที่ติดต่อเรียน'),
+      document.createElement('br'),
+      document.createTextNode('3. พี่ปิ๊กจะตรวจสอบและกดเปิดระดับ A2 ในระบบให้ฟรีทันทีครับ!'),
+    );
+    box.append(heading, steps);
+    lockBody.appendChild(box);
   } else if ((level === 'B1' || level === 'B2') && isA2Cleared && !isFull) {
-    // Free tier finished A2: Pitch Full Tier for high-school & university entrance (Option 1)
-    lockTitle.textContent = '🎓 ก้าวสู่ระดับ B1 & B2 กับ Full Tier';
-    lockBody.innerHTML = `
-      <div style="text-align: center; margin-bottom: 0.75rem;">
-        <span style="font-size: 2.75rem;">🌟💎</span>
-      </div>
-      <p>คุณพิชิตหลักสูตรพื้นฐาน (A1 + A2) ครบถ้วน <strong>40 ด่าน</strong> แล้ว พื้นฐานภาษาอังกฤษของคุณแน่นระดับสื่อสารคล่องแล้วครับ! 👏</p>
-      <div style="background: #fdf4ff; border: 2px solid #d946ef; border-radius: 12px; padding: 12px 16px; margin: 12px 0;">
-        <p style="margin: 0; font-weight: 700; color: #86198f; font-size: 0.95rem;">
-          ⭐ สมัครเรียนต่อระดับ B1 & B2 (Full Tier)
-        </p>
-        <p style="margin: 6px 0 0; font-size: 0.875rem; color: #701a75; line-height: 1.5;">
-          • ตะลุยโจทย์เตรียมสอบแข่งขัน ม.ปลาย, TCAS, TGAT 1, A-Level<br/>
-          • สรุปเทคนิคไวยากรณ์เชิงลึกและข้อสอบวิเคราะห์ 40 ด่านจัดเต็ม<br/>
-          • ปลดล็อกคำศัพท์ระดับสูงสำหรับเตรียมสอบเข้ามหาวิทยาลัย
-        </p>
-      </div>
-      <p style="font-size: 0.875rem; color: #64748b; margin-top: 8px;">
-        👉 สนใจสมัครเรียนติวเข้มต่อกับพี่ปิ๊ก ทัก LINE เพื่อสอบถามคอร์สเรียนหรืออัปเกรดเป็น Full Tier ได้เลยครับ!
-      </p>
-    `;
+    lockTitle.textContent = '🎓 ก้าวสู่ระดับ B1 & B2 กับสมาชิกเต็มรูปแบบ';
+
+    const iconWrap = el('div', 'lock-dialog-emoji-center');
+    const iconSpan = el('span', 'lock-dialog-emoji-big', '🌟💎');
+    iconSpan.setAttribute('aria-hidden', 'true');
+    iconWrap.appendChild(iconSpan);
+    lockBody.appendChild(iconWrap);
+
+    appendStrongParagraph(lockBody, [
+      'คุณพิชิตหลักสูตรพื้นฐาน (A1 + A2) ครบถ้วน ',
+      { strong: '40 ด่าน' },
+      ' แล้ว พื้นฐานภาษาอังกฤษของคุณแน่นระดับสื่อสารคล่องแล้วครับ! 👏',
+    ]);
+
+    const box = el('div', 'lock-highlight-box lock-highlight-box--violet');
+    const heading = el(
+      'p',
+      'lock-highlight-title',
+      '⭐ สมัครเรียนต่อระดับ B1 & B2 (สมาชิกเต็มรูปแบบ)',
+    );
+    const bullets = el('p', 'lock-highlight-steps');
+    bullets.append(
+      document.createTextNode('• ตะลุยโจทย์เตรียมสอบแข่งขัน ม.ปลาย, TCAS, TGAT 1, A-Level'),
+      document.createElement('br'),
+      document.createTextNode('• สรุปเทคนิคไวยากรณ์เชิงลึกและข้อสอบวิเคราะห์ 40 ด่านจัดเต็ม'),
+      document.createElement('br'),
+      document.createTextNode('• ปลดล็อกคำศัพท์ระดับสูงสำหรับเตรียมสอบเข้ามหาวิทยาลัย'),
+    );
+    box.append(heading, bullets);
+    lockBody.appendChild(box);
+
+    const note = el(
+      'p',
+      'lock-note-muted',
+      '👉 สนใจสมัครเรียนติวเข้มต่อกับพี่ปิ๊ก ทัก LINE เพื่อสอบถามคอร์สเรียนหรือปลดล็อกครบทุกระดับได้เลยครับ!',
+    );
+    lockBody.appendChild(note);
   } else if (isFull && prevLevel) {
-    // Full tier but sequential progression requires prior level
     lockTitle.textContent = `ระดับ ${level} แนะนำให้พิชิตระดับ ${prevLevel} ก่อนครับ`;
-    lockBody.innerHTML = `
-      <p>คุณเป็นสมาชิกระดับ <strong>Full Tier</strong> แล้วครับ เพื่อให้การเรียนรู้ไวยากรณ์ต่อเนื่องและเห็นผลสูงสุด แนะนำลุยด่านในระดับ <strong>${prevLevel}</strong> ให้ครบก่อนนะ (ตอนนี้ผ่านแล้ว ${prevCleared}/${prevTotal} ด่าน)</p>
-      <p style="font-size: 0.875rem; color: #64748b; margin-top: 8px;">
-        💡 หากต้องการข้ามระดับเพื่อติวสอบทันที สามารถแจ้งพี่ปิ๊กให้ติ๊กเปิดในโปรไฟล์ได้ตลอดเวลาครับ
-      </p>
-    `;
+    appendStrongParagraph(lockBody, [
+      'คุณเป็น ',
+      { strong: 'สมาชิกเต็มรูปแบบ (ครบทุกระดับ)' },
+      ' แล้วครับ เพื่อให้การเรียนรู้ไวยากรณ์ต่อเนื่องและเห็นผลสูงสุด แนะนำลุยด่านในระดับ ',
+      { strong: prevLevel },
+      ` ให้ครบก่อนนะ (ตอนนี้ผ่านแล้ว ${prevCleared}/${prevTotal} ด่าน)`,
+    ]);
+    const tip = el(
+      'p',
+      'lock-note-muted',
+      '💡 หากต้องการข้ามระดับเพื่อติวสอบทันที สามารถแจ้งพี่ปิ๊กให้เปิดล่วงหน้าได้ตลอดเวลาครับ',
+    );
+    lockBody.appendChild(tip);
   } else {
-    // General locked
     lockTitle.textContent = `ระดับ ${level} ยังล็อกอยู่ครับ`;
-    lockBody.innerHTML = `
-      <p>ต้องพิชิตระดับ <strong>${prevLevel || 'ก่อนหน้า'}</strong> ให้ครบทุกด่านก่อนนะครับ ถึงจะสามารถปลดล็อกเข้าสู่ระดับนี้ได้ (ตอนนี้ระดับ ${prevLevel} ผ่านแล้ว ${prevCleared}/${prevTotal} ด่าน) สู้ๆ นะครับ! ✨</p>
-      <p style="font-size: 0.875rem; color: #64748b;">(หรือสามารถทักหาพี่ปิ๊กเพื่อสอบถามข้อมูลเพิ่มเติมได้ตลอดเวลาครับ)</p>
-    `;
+    appendStrongParagraph(lockBody, [
+      'ต้องพิชิตระดับ ',
+      { strong: prevLevel || 'ก่อนหน้า' },
+      ` ให้ครบทุกด่านก่อนนะครับ ถึงจะสามารถปลดล็อกเข้าสู่ระดับนี้ได้ (ตอนนี้ระดับ ${prevLevel || 'ก่อนหน้า'} ผ่านแล้ว ${prevCleared}/${prevTotal} ด่าน) สู้ๆ นะครับ! ✨`,
+    ]);
+    const tip = el(
+      'p',
+      'lock-note-muted',
+      '(หรือสามารถทักหาพี่ปิ๊กเพื่อสอบถามข้อมูลเพิ่มเติมได้ตลอดเวลาครับ)',
+    );
+    lockBody.appendChild(tip);
   }
 
   lockDialog.showModal();
+}
+
+function updateJourneySummary({
+  totalAllStages,
+  totalAllCleared,
+  totalAllStars,
+  totalMaxStars,
+  resumeLevel,
+  userDoc,
+}) {
+  const card = document.getElementById('journey-summary');
+  const clearedEl = document.getElementById('journey-cleared-count');
+  const starsEl = document.getElementById('journey-stars-count');
+  const fillEl = document.getElementById('journey-progress-fill');
+  const tierPill = document.getElementById('journey-tier-pill');
+  const resumeBtn = document.getElementById('journey-resume-btn');
+  if (!card) return;
+
+  const isFull = userDoc?.tier === 'full' || userDoc?.role === 'admin';
+  if (tierPill) {
+    tierPill.textContent = isFull ? '💎 สมาชิกเต็มรูปแบบ (ครบทุกระดับ)' : '🌱 สมาชิกเริ่มต้น (เรียนฟรี)';
+    tierPill.classList.toggle('journey-tier-pill--full', isFull);
+  }
+  if (clearedEl) clearedEl.textContent = `${totalAllCleared}/${totalAllStages}`;
+  if (starsEl) starsEl.textContent = `${totalAllStars}/${totalMaxStars}`;
+  if (fillEl) {
+    const pct = totalAllStages > 0 ? Math.min(100, Math.round((totalAllCleared / totalAllStages) * 100)) : 0;
+    fillEl.style.width = `${pct}%`;
+  }
+  if (resumeBtn && resumeLevel) {
+    resumeBtn.href = `${base}learn/path.html?skill=grammar&level=${resumeLevel}`;
+    resumeBtn.textContent = `🚀 ลุยด่านถัดไป (ระดับ ${resumeLevel})`;
+    resumeBtn.hidden = false;
+  } else if (resumeBtn) {
+    resumeBtn.hidden = true;
+  }
+  card.hidden = false;
+}
+
+function buildIslandCard({
+  level,
+  meta,
+  allowed,
+  isFree,
+  clearedLevels,
+  totalStages,
+  clearedStages,
+  stars,
+  maxStars,
+  progressPct,
+  onEnter,
+  onLocked,
+}) {
+  const card = document.createElement('article');
+  card.className = `island-card${allowed ? '' : ' island-card--locked'}`;
+  card.style.setProperty('--island-border', meta.borderColor);
+
+  // Banner
+  const bannerWrap = el('div', 'island-banner-wrap');
+  const picture = document.createElement('picture');
+  const sourceWebp = document.createElement('source');
+  sourceWebp.srcset = `${base}${meta.imageWebp}`;
+  sourceWebp.type = 'image/webp';
+  const img = el('img', 'island-banner-img');
+  img.src = `${base}${meta.image}`;
+  img.alt = meta.name;
+  img.loading = 'lazy';
+  picture.append(sourceWebp, img);
+  bannerWrap.appendChild(picture);
+
+  const overlayBadge = el('span', 'island-overlay-badge', `🏝️ ${meta.badge}`);
+  overlayBadge.style.color = meta.themeColor;
+  bannerWrap.appendChild(overlayBadge);
+
+  if (allowed && level === 'A1' && isFree) {
+    bannerWrap.appendChild(el('span', 'island-free-pill', 'ทดลองเล่นฟรี ✨'));
+  } else if (!allowed && level === 'A2' && clearedLevels.includes('A1') && isFree) {
+    bannerWrap.appendChild(el('span', 'island-free-pill island-free-pill--gift', '🎁 แคปส่งครูปลดฟรี!'));
+  } else if (!allowed && (level === 'B1' || level === 'B2') && clearedLevels.includes('A2') && isFree) {
+    bannerWrap.appendChild(el('span', 'island-free-pill island-free-pill--full', '⭐ สมาชิกเต็มรูปแบบ'));
+  }
+
+  if (!allowed) {
+    const lockOverlay = el('div', 'island-lock-overlay');
+    lockOverlay.appendChild(el('span', 'island-lock-icon', '🔒 ล็อกไว้'));
+    bannerWrap.appendChild(lockOverlay);
+  }
+
+  // Body
+  const body = el('div', 'island-body');
+
+  const header = el('div', 'island-header');
+  const title = el('h2', 'island-title', meta.name);
+  const subname = el('span', 'island-subname', meta.englishName);
+  header.append(title, subname);
+
+  const targetBox = el('div', 'island-target-box');
+  targetBox.append(
+    el('span', 'island-target-badge', '🎯 เหมาะสำหรับ'),
+    el('span', 'island-target-text', meta.target),
+  );
+
+  const desc = el('p', 'island-desc', meta.description);
+
+  const topicsBox = el('div', 'island-topics-box');
+  const topicsIcon = el('span', 'island-topics-icon', '📖');
+  topicsIcon.setAttribute('aria-hidden', 'true');
+  const topicsText = el('span', 'island-topics-text');
+  const topicsStrong = document.createElement('strong');
+  topicsStrong.textContent = 'ไวยากรณ์หลัก: ';
+  topicsText.append(topicsStrong, document.createTextNode(meta.topics));
+  topicsBox.append(topicsIcon, topicsText);
+
+  // Progress & CTA
+  const progressSection = el('div', 'island-progress-section');
+  const statsRow = el('div', 'island-stats-row');
+  statsRow.append(
+    el('span', '', `⛳ ผ่านแล้ว ${clearedStages}/${totalStages} ด่าน`),
+    el('span', 'island-stars-val', `⭐ ${stars}/${maxStars}`),
+  );
+
+  const track = el('div', 'island-progress-track');
+  const bar = el('div', 'island-progress-bar');
+  bar.style.width = `${progressPct}%`;
+  bar.style.background = meta.themeColor;
+  track.appendChild(bar);
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  if (allowed) {
+    btn.className = 'btn-chunky island-btn';
+    btn.style.background = meta.btnColor;
+    btn.style.borderBottomColor = meta.btnShadow;
+    btn.textContent =
+      clearedStages > 0 && clearedStages < totalStages
+        ? `ลุยต่อบทเรียน ${level} (${clearedStages}/${totalStages}) 🚀`
+        : `เข้าสู่บทเรียน ${level} ✨`;
+    btn.addEventListener('click', onEnter);
+  } else if (level === 'A2' && clearedLevels.includes('A1') && isFree) {
+    btn.className = 'btn-chunky island-btn island-btn--gift';
+    btn.textContent = '🎁 แคปหน้าจอปลดล็อก A2 ฟรี';
+    btn.addEventListener('click', onLocked);
+  } else if ((level === 'B1' || level === 'B2') && clearedLevels.includes('A2') && isFree) {
+    btn.className = 'btn-chunky island-btn island-btn--upgrade';
+    btn.textContent = `⭐ สมัครเรียนต่อระดับ ${level}`;
+    btn.addEventListener('click', onLocked);
+  } else {
+    btn.className = 'btn-ghost island-btn island-btn--locked';
+    btn.textContent = '🔒 ติดต่อผู้สอนเพื่อปลดล็อก';
+    btn.addEventListener('click', onLocked);
+  }
+
+  progressSection.append(statsRow, track, btn);
+  body.append(header, targetBox, desc, topicsBox, progressSection);
+  card.append(bannerWrap, body);
+  return card;
 }
 
 function render(stages, tier, isUserAdmin, userDoc, myClears = []) {
@@ -181,12 +429,23 @@ function render(stages, tier, isUserAdmin, userDoc, myClears = []) {
   }
 
   const container = document.getElementById('choices');
+  const emptyBox = document.getElementById('empty-box');
+  const adminDraftHint = document.getElementById('admin-draft-hint');
+  const goAdminStages = document.getElementById('go-admin-stages');
+
   container.replaceChildren();
+
+  if (stages.length === 0) {
+    if (emptyBox) emptyBox.hidden = false;
+    if (adminDraftHint) adminDraftHint.hidden = !isUserAdmin;
+    if (goAdminStages) goAdminStages.href = `${base}admin/stages.html`;
+    return;
+  }
+  if (emptyBox) emptyBox.hidden = true;
 
   const LEVEL_ORDER = ['A1', 'A2', 'B1', 'B2'];
   const skill = 'grammar';
 
-  // คำนวณระดับที่ผู้เรียนผ่านสมบูรณ์ครบทุกด่าน
   const clearedLevels = [];
   for (const lvl of LEVEL_ORDER) {
     const key = `${skill}|${lvl}`;
@@ -197,95 +456,56 @@ function render(stages, tier, isUserAdmin, userDoc, myClears = []) {
     }
   }
 
+  let totalAllStages = 0;
+  let totalAllCleared = 0;
+  let totalAllStars = 0;
+  let totalMaxStars = 0;
+  let resumeLevel = '';
+  let firstAllowedLevel = '';
+
   for (let i = 0; i < LEVEL_ORDER.length; i += 1) {
     const level = LEVEL_ORDER[i];
     const prevLevel = i > 0 ? LEVEL_ORDER[i - 1] : null;
     const meta = ISLAND_METADATA[level];
     const key = `${skill}|${level}`;
     const totalStages = groups.get(key) || 20;
-    const clearedStages = clearsByLevel.get(level) ?? 0;
+    const clearedStages = Math.min(totalStages, clearsByLevel.get(level) ?? 0);
     const stars = starsByLevel.get(level) ?? 0;
     const maxStars = totalStages * 3;
     const progressPct = Math.min(100, Math.round((clearedStages / totalStages) * 100));
 
+    totalAllStages += totalStages;
+    totalAllCleared += clearedStages;
+    totalAllStars += stars;
+    totalMaxStars += maxStars;
+
     const prevKey = prevLevel ? `${skill}|${prevLevel}` : '';
-    const prevTotal = prevLevel ? (groups.get(prevKey) || 20) : 0;
-    const prevCleared = prevLevel ? (clearsByLevel.get(prevLevel) ?? 0) : 0;
+    const prevTotal = prevLevel ? groups.get(prevKey) || 20 : 0;
+    const prevCleared = prevLevel ? clearsByLevel.get(prevLevel) ?? 0 : 0;
 
     const allowed = isLevelAllowed(userDoc, level, clearedLevels);
     const isFree = userDoc?.tier !== 'full' && userDoc?.role !== 'admin';
 
-    let pillMarkup = '';
     if (allowed) {
-      if (level === 'A1' && isFree) {
-        pillMarkup = '<span class="island-free-pill">ทดลองเล่นฟรี ✨</span>';
-      }
-    } else {
-      if (level === 'A2' && clearedLevels.includes('A1') && isFree) {
-        pillMarkup = '<span class="island-free-pill" style="background: #fef08a; color: #854d0e; border: 1px solid #facc15;">🎁 แคปส่งครูปลดฟรี!</span>';
-      } else if ((level === 'B1' || level === 'B2') && clearedLevels.includes('A2') && isFree) {
-        pillMarkup = '<span class="island-free-pill" style="background: #f3e8ff; color: #7e22ce; border: 1px solid #d8b4fe;">⭐ Full Tier สมัครเรียน</span>';
-      }
+      if (!firstAllowedLevel) firstAllowedLevel = level;
+      if (!resumeLevel && clearedStages < totalStages) resumeLevel = level;
     }
 
-    const card = document.createElement('article');
-    card.className = `island-card${allowed ? '' : ' island-card--locked'}`;
-    card.style.setProperty('--island-border', meta.borderColor);
-
-    card.innerHTML = `
-      <div class="island-banner-wrap">
-        <picture>
-          <source srcset="${base}${meta.imageWebp}" type="image/webp">
-          <img class="island-banner-img" src="${base}${meta.image}" alt="${meta.name}" loading="lazy" />
-        </picture>
-        <span class="island-overlay-badge" style="color: ${meta.themeColor};">
-          🏝️ ${meta.badge}
-        </span>
-        ${pillMarkup}
-        ${!allowed ? '<div class="island-lock-overlay"><span class="island-lock-icon">🔒 ล็อกไว้</span></div>' : ''}
-      </div>
-      <div class="island-body">
-        <div class="island-header">
-          <h2 class="island-title">${meta.name}</h2>
-          <span class="island-subname">${meta.englishName}</span>
-        </div>
-        <div class="island-target-box">
-          <span class="island-target-badge">🎯 เหมาะสำหรับ</span>
-          <span class="island-target-text">${meta.target}</span>
-        </div>
-        <p class="island-desc">${meta.description}</p>
-        <div class="island-topics-box">
-          <span class="island-topics-icon">📖</span>
-          <span class="island-topics-text"><strong>ไวยากรณ์หลัก:</strong> ${meta.topics}</span>
-        </div>
-        <div class="island-progress-section">
-          <div class="island-stats-row">
-            <span>⛳ ผ่านแล้ว ${clearedStages}/${totalStages} ด่าน</span>
-            <span class="island-stars-val">⭐ ${stars}/${maxStars}</span>
-          </div>
-          <div class="island-progress-track">
-            <div class="island-progress-bar" style="width: ${progressPct}%; background: ${meta.themeColor};"></div>
-          </div>
-          ${
-            allowed
-              ? `<button type="button" class="btn-chunky island-btn" style="background: ${meta.btnColor}; border-bottom-color: ${meta.btnShadow};">เข้าสู่บทเรียน ${level} ✨</button>`
-              : (level === 'A2' && clearedLevels.includes('A1') && isFree)
-                ? `<button type="button" class="btn-chunky island-btn" style="background: #eab308; border-bottom-color: #ca8a04;">🎁 แคปหน้าจอปลดล็อก A2 ฟรี</button>`
-                : (level === 'B1' && clearedLevels.includes('A2') && isFree)
-                  ? `<button type="button" class="btn-chunky island-btn" style="background: #9333ea; border-bottom-color: #7e22ce;">⭐ สมัคร Full Tier ลุยต่อ</button>`
-                  : `<button type="button" class="btn-ghost island-btn island-btn--locked">🔒 ติดต่อผู้สอนเพื่อปลดล็อก</button>`
-          }
-        </div>
-      </div>
-    `;
-
-    const actionBtn = card.querySelector('button');
-    if (allowed) {
-      actionBtn.addEventListener('click', () => {
+    const card = buildIslandCard({
+      level,
+      meta,
+      allowed,
+      isFree,
+      clearedLevels,
+      totalStages,
+      clearedStages,
+      stars,
+      maxStars,
+      progressPct,
+      onEnter: () => {
         window.location.href = `${base}learn/path.html?skill=${skill}&level=${level}`;
-      });
-    } else {
-      actionBtn.addEventListener('click', () => {
+      },
+      onLocked: () => {
         openLockDialog(level, {
           userDoc,
           clearedLevels,
@@ -295,11 +515,20 @@ function render(stages, tier, isUserAdmin, userDoc, myClears = []) {
           prevCleared,
           prevTotal,
         });
-      });
-    }
+      },
+    });
 
     container.appendChild(card);
   }
+
+  updateJourneySummary({
+    totalAllStages,
+    totalAllCleared,
+    totalAllStars,
+    totalMaxStars,
+    resumeLevel: resumeLevel || firstAllowedLevel || 'A1',
+    userDoc,
+  });
 }
 
 function stagesCacheName(tier, isUserAdmin) {
@@ -312,7 +541,8 @@ async function loadStages(tier, isUserAdmin, allowedLevels) {
   }
   const perLevel = await Promise.all(
     ['A1', 'A2', 'B1', 'B2'].map((level) =>
-      fetchStages(db, { skill: 'grammar', level, tier: 'free', allowedLevels })),
+      fetchStages(db, { skill: 'grammar', level, tier: 'free', allowedLevels }),
+    ),
   );
   return perLevel.flat();
 }
@@ -331,31 +561,33 @@ function show(model, userDoc) {
   shownModel = model;
 }
 
-requireLogin(async (firebaseUser, userDoc) => {
-  const isUserAdmin = isAdmin(userDoc);
-  const tier = readTier(userDoc);
-  try {
-    const [stages, clears] = await Promise.all([
-      loadStages(tier, isUserAdmin, userDoc?.allowedLevels),
-      fetchMyClears(db, firebaseUser.uid).catch(() => null),
-    ]);
-    // clears โหลดไม่ได้ → ใช้ของเดิมใน cache ดีกว่าแสดงว่ายังไม่ผ่านอะไรเลย
-    const safeClears = clears ?? readCache(firebaseUser.uid, 'clears') ?? [];
-    const model = { stages, clears: safeClears, userDoc };
-    if (!isSameData(model, shownModel)) show(model, userDoc);
-    writeCache(firebaseUser.uid, stagesCacheName(tier, isUserAdmin), stages);
-    if (clears) writeCache(firebaseUser.uid, 'clears', clears);
-  } catch (error) {
-    console.error(error);
-    if (shownModel) return; // แสดงจาก cache อยู่แล้ว คงไว้
-    document.getElementById('loading-note').hidden = true;
-    showPageError('โหลดบทเรียนไม่สำเร็จ กรุณาลองใหม่');
-  }
-}, {
-  onCached(user, userDoc) {
-    const stages = readCache(user.uid, stagesCacheName(readTier(userDoc), isAdmin(userDoc)));
-    if (!stages) return;
-    const clears = readCache(user.uid, 'clears') ?? [];
-    show({ stages, clears, userDoc }, userDoc);
+requireLogin(
+  async (firebaseUser, userDoc) => {
+    const isUserAdmin = isAdmin(userDoc);
+    const tier = readTier(userDoc);
+    try {
+      const [stages, clears] = await Promise.all([
+        loadStages(tier, isUserAdmin, userDoc?.allowedLevels),
+        fetchMyClears(db, firebaseUser.uid).catch(() => null),
+      ]);
+      const safeClears = clears ?? readCache(firebaseUser.uid, 'clears') ?? [];
+      const model = { stages, clears: safeClears, userDoc };
+      if (!isSameData(model, shownModel)) show(model, userDoc);
+      writeCache(firebaseUser.uid, stagesCacheName(tier, isUserAdmin), stages);
+      if (clears) writeCache(firebaseUser.uid, 'clears', clears);
+    } catch (error) {
+      console.error(error);
+      if (shownModel) return;
+      document.getElementById('loading-note').hidden = true;
+      showPageError('โหลดบทเรียนไม่สำเร็จ กรุณาลองใหม่');
+    }
   },
-});
+  {
+    onCached(user, userDoc) {
+      const stages = readCache(user.uid, stagesCacheName(readTier(userDoc), isAdmin(userDoc)));
+      if (!stages) return;
+      const clears = readCache(user.uid, 'clears') ?? [];
+      show({ stages, clears, userDoc }, userDoc);
+    },
+  },
+);

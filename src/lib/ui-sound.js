@@ -3,6 +3,8 @@ import { loadMuted } from './sound-prefs.js';
 import { initPwaUpdate, initInstantNavigation } from './pwa-update.js';
 import { initBottomNav } from './bottom-nav.js';
 
+const attachedDocs = new WeakSet();
+
 export function triggerMascotReaction(mascot) {
   if (!mascot) return;
   playMascotSound();
@@ -37,9 +39,13 @@ export function attachUiSounds() {
   initInstantNavigation();
   initBottomNav();
 
+  if (attachedDocs.has(document)) return;
+  attachedDocs.add(document);
+
   document.addEventListener('click', (event) => {
     try {
       if (loadMuted(window.localStorage)) return;
+      if (!(event.target instanceof Element)) return;
 
       const mascot = event.target.closest('.learn-mascot, .dashboard-mascot, .login-mascot');
       if (mascot) {
@@ -48,7 +54,7 @@ export function attachUiSounds() {
       }
 
       const interactive = event.target.closest(
-        'button, .btn-primary, .btn-chunky, .btn-google, .btn-ghost, .dashboard-card, .stage-node, .admin-nav a, .app-nav-link'
+        'button, .btn-primary, .btn-chunky, .btn-nav-back, .btn-google, .btn-ghost, .dashboard-card, .stage-node, .admin-nav a, .app-nav-link, .bottom-nav-item'
       );
       if (!interactive) return;
 

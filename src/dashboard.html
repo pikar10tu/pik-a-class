@@ -12,13 +12,13 @@
   <meta name="theme-color" content="#37c871" />
   <link rel="stylesheet" href="./styles/tokens.css" />
   <link rel="stylesheet" href="./styles/base.css" />
-  <link rel="stylesheet" href="./styles/learn.css" />
+  <link rel="stylesheet" href="./styles/dashboard.css" />
 </head>
 <body>
   <header class="app-header">
     <div class="app-header-inner">
       <a class="app-brand" href="./dashboard.html">
-        <span class="app-brand-logo">🌱</span>
+        <span class="app-brand-logo" aria-hidden="true">🌱</span>
         <span>Pik a Class</span>
       </a>
       <div class="app-user-actions">
@@ -32,105 +32,182 @@
   </header>
 
   <main class="dashboard-main">
-    <section class="dashboard-hero">
-      <div id="dashboard-mascot-frame" class="avatar-frame-wrap avatar-frame-none">
-        <img id="dashboard-mascot" class="dashboard-mascot" src="./avatars/avatar-1.webp" width="100" height="143" alt="น้องหยกทักทาย" onerror="this.onerror=null; this.src='./avatars/avatar-1.png';" />
+    <!-- 1. Welcome Hero + Interactive Mascot -->
+    <section class="dashboard-hero" aria-labelledby="welcome-message">
+      <div class="dashboard-mascot-col">
+        <button
+          type="button"
+          id="dashboard-mascot-btn"
+          class="dashboard-mascot-btn"
+          aria-label="แตะน้องหยกเพื่อรับคำแนะนำการเรียน"
+        >
+          <span id="dashboard-mascot-bubble" class="dashboard-mascot-bubble" aria-live="polite">
+            แตะน้องหยกเพื่อรับเคล็ดลับนะ! 🌱
+          </span>
+          <div id="dashboard-mascot-frame" class="avatar-frame-wrap avatar-frame-none">
+            <img
+              id="dashboard-mascot"
+              class="dashboard-mascot"
+              src="./avatars/avatar-1.webp"
+              width="96"
+              height="137"
+              alt="น้องหยกทักทาย"
+              onerror="this.onerror=null; this.src='./avatars/avatar-1.png';"
+            />
+          </div>
+        </button>
       </div>
+
       <div class="dashboard-hero-text">
-        <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+        <div class="hero-badge-row">
           <span class="hero-badge">ยินดีต้อนรับ 👋</span>
           <span id="dashboard-title-chip" class="cafe-title-chip" hidden></span>
         </div>
         <h1 id="welcome-message" class="dashboard-title">สวัสดีครับ!</h1>
         <p class="dashboard-subtitle">พร้อมฝึกภาษาอังกฤษให้เก่งขึ้นไปอีกขั้นแล้วหรือยัง?</p>
+
         <div id="hero-stats" class="hero-stats-row" hidden>
-          <span id="stat-streak-pill" class="hero-stat-pill">🔥 <strong id="stat-streak">0</strong> วันติด</span>
-          <span class="hero-stat-pill">⭐ <strong id="stat-stars">0</strong> ดาว</span>
-          <span class="hero-stat-pill">⛳ <strong id="stat-stages">0</strong> ด่านที่ผ่าน</span>
-          <span class="hero-stat-pill">🪙 <strong id="stat-coins">0</strong> เหรียญ</span>
+          <span id="stat-streak-pill" class="hero-stat-pill hero-stat-pill--streak">
+            <span aria-hidden="true">🔥</span> <strong id="stat-streak">0</strong> วันติด
+          </span>
+          <span class="hero-stat-pill">
+            <span aria-hidden="true">⭐</span> <strong id="stat-stars">0</strong> ดาว
+          </span>
+          <span class="hero-stat-pill">
+            <span aria-hidden="true">⛳</span> <strong id="stat-stages">0</strong> ด่านที่ผ่าน
+          </span>
+          <span class="hero-stat-pill hero-stat-pill--coins">
+            <span aria-hidden="true">🪙</span> <strong id="stat-coins">0</strong> เหรียญ
+          </span>
         </div>
         <div id="hero-stats-skeleton" class="hero-stats-row skeleton-row" aria-hidden="true">
           <span class="skeleton skeleton-pill"></span>
           <span class="skeleton skeleton-pill"></span>
           <span class="skeleton skeleton-pill"></span>
+          <span class="skeleton skeleton-pill"></span>
         </div>
       </div>
     </section>
 
-    <!-- Today's Goal & Streak Banner -->
-    <section id="today-goal-card" class="today-goal-card">
+    <!-- 2. Daily Goal Progress Ring + Smart "Continue Learning" Hero CTA -->
+    <section id="today-goal-card" class="today-goal-card" aria-labelledby="today-goal-title">
       <div class="today-goal-left">
-        <span id="today-goal-icon" class="today-goal-icon">🎯</span>
-        <div>
-          <h2 id="today-goal-title" class="today-goal-title">เป้าหมายวันนี้: รักษาไฟ Streak ให้ติด!</h2>
-          <p id="today-goal-sub" class="today-goal-sub">ผ่าน 1 ด่าน, เปิดร้านคาเฟ่ 1 วัน หรือท่องศัพท์ 10 คำ เพื่อต่อไฟ Streak และรับเหรียญ 🪙</p>
+        <div class="goal-ring-wrap">
+          <svg class="goal-ring-svg" viewBox="0 0 64 64" aria-hidden="true">
+            <circle class="goal-ring-track" cx="32" cy="32" r="26" />
+            <circle
+              id="daily-goal-ring-circle"
+              class="goal-ring-fill"
+              cx="32"
+              cy="32"
+              r="26"
+              stroke-dasharray="163.36"
+              stroke-dashoffset="163.36"
+            />
+          </svg>
+          <div class="goal-ring-center">
+            <span id="today-goal-icon" class="today-goal-icon" aria-hidden="true">🎯</span>
+            <span id="daily-goal-fraction" class="goal-ring-fraction">0/20</span>
+          </div>
+        </div>
+
+        <div class="today-goal-copy">
+          <div class="today-goal-title-row">
+            <h2 id="today-goal-title" class="today-goal-title">เป้าหมายวันนี้: ฝึกให้ครบ 20 ข้อ!</h2>
+            <span id="daily-goal-badge" class="today-goal-pill">0% วันนี้</span>
+          </div>
+          <p id="today-goal-sub" class="today-goal-sub">
+            ตะลุยด่าน เสริมศัพท์ หรือเสิร์ฟเมนูใน Animal Cafe เพื่อต่อไฟ Streak และสะสมเหรียญ 🪙
+          </p>
         </div>
       </div>
+
       <div class="today-goal-actions">
-        <a id="today-goal-cta" class="btn-chunky btn-cafe" href="./vocab/cafe.html" style="padding: 8px 14px; font-size: 0.875rem; text-decoration: none;">
-          ☕ เปิดร้านคาเฟ่เลย
+        <a id="today-goal-cafe-bonus" class="btn-ghost today-goal-bonus-link" href="./vocab/cafe.html" hidden>
+          🎁 รับรางวัลคาเฟ่
+        </a>
+        <a id="today-goal-cta" class="btn-chunky today-goal-cta" href="./learn/index.html">
+          🚀 เริ่มตะลุยด่านต่อเลย
         </a>
       </div>
     </section>
 
-    <section class="dashboard-grid">
-      <!-- 1. Adventure Stages -->
-      <div class="dashboard-card card-learn">
-        <div class="card-icon">🚀</div>
-        <div class="card-content">
-          <span class="card-tag">โหมดหลัก</span>
-          <h2>ตะลุยด่านภาษาอังกฤษ</h2>
-          <p>ฝึกทำโจทย์ไวยากรณ์และคำศัพท์ตามระดับ CEFR สุ่มรอบละ 6–10 ข้อ พร้อมสะสมดาว ปลดล็อกด่าน และประลองบอส</p>
-          <a id="learn-link" class="btn-chunky card-btn" href="#">เริ่มตะลุยด่านเลย ✨</a>
-        </div>
+    <!-- 3. 4-Zone Activity Hub (Strict AGENTS.md Order) -->
+    <section aria-labelledby="hub-zones-title">
+      <div class="hub-section-header">
+        <h2 id="hub-zones-title" class="hub-section-title">เลือกโซนฝึกฝนภาษาอังกฤษ</h2>
+        <p class="hub-section-sub">4 โหมดครบเครื่องทั้งไวยากรณ์ คำศัพท์ และเกมฝึกความไว</p>
       </div>
 
-      <!-- 2. Animal Cafe (Minigame) -->
-      <div class="dashboard-card card-cafe">
-        <div class="card-icon">☕</div>
-        <div class="card-content">
-          <span class="card-tag card-tag-cafe">เกมเปิดร้าน 12 วัน 🐾</span>
-          <h2>Animal Cafe Dash</h2>
-          <p>เปิดร้านคาเฟ่เสิร์ฟคำศัพท์ให้เพื่อนสัตว์ เก็บเหรียญทิป อัปเกรดอุปกรณ์ และปลดล็อกธีม-อวตารสุดน่ารัก!</p>
-          <a id="cafe-link" class="btn-chunky btn-cafe card-btn" href="#">เปิดร้าน Animal Cafe ☕</a>
-        </div>
-      </div>
+      <div class="dashboard-grid">
+        <!-- 1. Adventure Stages (#37c871) -->
+        <article class="dashboard-card card-learn">
+          <div class="dashboard-card-top">
+            <div class="card-icon" aria-hidden="true">🚀</div>
+            <span class="card-tag">โหมดหลัก</span>
+          </div>
+          <div class="card-content">
+            <h2>ตะลุยด่านภาษาอังกฤษ</h2>
+            <p>ฝึกทำโจทย์ไวยากรณ์และคำศัพท์ตามระดับ CEFR สุ่มรอบละ 6–10 ข้อ พร้อมสะสมดาว ปลดล็อกด่าน และประลองบอส</p>
+            <a id="learn-link" class="btn-chunky card-btn" href="./learn/index.html">เริ่มตะลุยด่านเลย ✨</a>
+          </div>
+        </article>
 
-      <!-- 3. Grammar Handbook -->
-      <div class="dashboard-card card-handbook">
-        <div class="card-icon">📖</div>
-        <div class="card-content">
-          <span class="card-tag card-tag-handbook">คลังความรู้</span>
-          <h2>คู่มือสรุปไวยากรณ์ (Handbook)</h2>
-          <p>เปิดอ่านสูตร เทคนิคจำ และตัวอย่างประโยคไวยากรณ์ 40 หัวข้อครบตั้งแต่ A1 ถึง B2 ได้ตลอดเวลา</p>
-          <a id="handbook-link" class="btn-chunky btn-handbook card-btn" href="#">เปิดอ่านคู่มือไวยากรณ์ 📖</a>
-        </div>
-      </div>
+        <!-- 2. Animal Cafe (#ea580c) -->
+        <article class="dashboard-card card-cafe">
+          <div class="dashboard-card-top">
+            <div class="card-icon" aria-hidden="true">☕</div>
+            <span class="card-tag card-tag-cafe">เกมเปิดร้าน 12 วัน 🐾</span>
+          </div>
+          <div class="card-content">
+            <h2>Animal Cafe</h2>
+            <p>เปิดร้านคาเฟ่เสิร์ฟคำศัพท์ให้เพื่อนสัตว์ เก็บเหรียญทิป อัปเกรดอุปกรณ์ และปลดล็อกธีม-อวตารสุดน่ารัก!</p>
+            <a id="cafe-link" class="btn-chunky btn-cafe card-btn" href="./vocab/cafe.html">เปิดร้าน Animal Cafe ☕</a>
+          </div>
+        </article>
 
-      <!-- 4. Vocab Hub -->
-      <div class="dashboard-card card-vocab">
-        <div class="card-icon">🗂️</div>
-        <div class="card-content">
-          <span class="card-tag card-tag-vocab">ท่องศัพท์ 3D</span>
-          <h2>คลังคำศัพท์</h2>
-          <p>ท่องศัพท์ A1–B2 และคำศัพท์ชีวิตประจำวัน พร้อมการ์ดจำศัพท์ 3D พลิกดูความหมาย ตัวอย่างประโยค และฟังเสียงอ่าน</p>
-          <a id="vocab-link" class="btn-chunky btn-vocab card-btn" href="#">เข้าสู่คลังคำศัพท์ 🗂️</a>
-        </div>
-      </div>
+        <!-- 3. Grammar Handbook (#2563eb) -->
+        <article class="dashboard-card card-handbook">
+          <div class="dashboard-card-top">
+            <div class="card-icon" aria-hidden="true">📖</div>
+            <span class="card-tag card-tag-handbook">คลังบทเรียน</span>
+          </div>
+          <div class="card-content">
+            <h2>คู่มือสรุปไวยากรณ์</h2>
+            <p>เปิดอ่านสูตร เทคนิคจำ และตัวอย่างประโยคไวยากรณ์ 40 หัวข้อครบตั้งแต่ A1 ถึง B2 ได้ตลอดเวลา</p>
+            <a id="handbook-link" class="btn-chunky btn-handbook card-btn" href="./handbook.html">เปิดอ่านคู่มือไวยากรณ์ 📖</a>
+          </div>
+        </article>
 
-      <!-- Admin Entry (Conditional) -->
-      <div id="admin-entry" class="dashboard-card card-admin" hidden>
-        <div class="card-icon">🛠️</div>
-        <div class="card-content">
-          <span class="card-tag card-tag-admin">สำหรับผู้ดูแลระบบ (Admin)</span>
-          <h2>ระบบจัดการบทเรียน</h2>
-          <p>จัดการผู้เรียน, สร้างและแก้ด่าน, อนุมัติโจทย์ในคลัง, และนำเข้าไฟล์ข้อสอบ JSON</p>
-          <a id="admin-link" class="btn-primary card-btn" href="#">เข้าสู่เมนูผู้ดูแลระบบ ⚙️</a>
-        </div>
+        <!-- 4. Vocab Hub (#7c3aed) -->
+        <article class="dashboard-card card-vocab">
+          <div class="dashboard-card-top">
+            <div class="card-icon" aria-hidden="true">🗂️</div>
+            <span class="card-tag card-tag-vocab">คลังคำศัพท์ 3D</span>
+          </div>
+          <div class="card-content">
+            <h2>คลังคำศัพท์</h2>
+            <p>ท่องศัพท์ A1–B2 และคำศัพท์ชีวิตประจำวัน พร้อมการ์ดจำศัพท์ 3D พลิกดูความหมาย ตัวอย่างประโยค และฟังเสียงอ่าน</p>
+            <a id="vocab-link" class="btn-chunky btn-vocab card-btn" href="./vocab/index.html">เข้าสู่คลังคำศัพท์ 🗂️</a>
+          </div>
+        </article>
+
+        <!-- Admin Entry (Conditional) -->
+        <article id="admin-entry" class="dashboard-card card-admin" hidden>
+          <div class="dashboard-card-top">
+            <div class="card-icon" aria-hidden="true">🛠️</div>
+            <span class="card-tag card-tag-admin">สำหรับผู้สอน / ผู้ดูแลระบบ</span>
+          </div>
+          <div class="card-content">
+            <h2>ระบบจัดการบทเรียน</h2>
+            <p>จัดการผู้เรียน, สร้างและแก้ด่าน, อนุมัติโจทย์ในคลัง, ดูรายงานพัฒนาการ และนำเข้าไฟล์ข้อสอบ JSON</p>
+            <a id="admin-link" class="btn-chunky btn-admin-entry card-btn" href="./admin/index.html">เข้าสู่เมนูผู้ดูแลระบบ ⚙️</a>
+          </div>
+        </article>
       </div>
     </section>
-
   </main>
+
   <script type="module" src="./dashboard.js"></script>
 </body>
 </html>

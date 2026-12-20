@@ -27,7 +27,6 @@ import {
   ALL_CUSTOMERS,
   ALL_SHOP_ITEMS,
   CAFE_THEMES,
-  MAX_CAFE_COINS,
   normalizeCafeState,
   isItemOwned,
   getTitleLabel,
@@ -39,6 +38,7 @@ import {
   toFirestoreCafePatch,
 } from '../lib/cafe-meta.js';
 import { playAnswerSound, playStarSound, playStageClearSound, playStageFailedSound } from '../lib/answer-audio.js';
+import { loadMuted, saveMuted } from '../lib/sound-prefs.js';
 import { attachUiSounds } from '../lib/ui-sound.js';
 import { recordStreakActivity, addCoinsCapped } from '../lib/streak.js';
 import { saveVocabSessionResults } from '../lib/vocab-session-io.js';
@@ -53,6 +53,7 @@ import { fetchMyClears } from '../lib/stage-io.js';
 import { clearedLevelsFromClears, getUnlockedLevels, getAvatarSrc, DEFAULT_AVATAR } from '../lib/user-profile.js';
 import { readCache, writeCache, isSameData } from '../lib/local-cache.js';
 import { patchSessionUserDoc, invalidateOverview } from '../lib/cache-writes.js';
+import { recordDailyGoalActivity } from '../lib/daily-goal.js';
 
 // DOM Elements
 const cafePage = document.getElementById('cafe-page');
@@ -70,6 +71,13 @@ const lobbyThemeLabel = document.getElementById('lobby-theme-label');
 const dailyOrdersList = document.getElementById('daily-orders-list');
 const dailyClaimableBadge = document.getElementById('daily-claimable-badge');
 const campaignMapContainer = document.getElementById('campaign-map-container');
+const btnQuickPlayDay = document.getElementById('btn-quick-play-day');
+
+// Lobby Tabs
+const tabBtnMap = document.getElementById('tab-btn-map');
+const tabBtnMissions = document.getElementById('tab-btn-missions');
+const panelLobbyMap = document.getElementById('panel-lobby-map');
+const panelLobbyMissions = document.getElementById('panel-lobby-missions');
 
 const lobbyScreen = document.getElementById('cafe-lobby');
 const gameStageScreen = document.getElementById('cafe-game-stage');
@@ -100,9 +108,13 @@ const btnStartDay = document.getElementById('btn-start-day');
 // Dash Game HUD & Floor
 const btnQuitShift = document.getElementById('btn-quit-shift');
 const btnPauseShift = document.getElementById('btn-pause-shift');
+const btnShiftMute = document.getElementById('btn-shift-mute');
 const btnResumeShift = document.getElementById('btn-resume-shift');
 const btnPauseQuit = document.getElementById('btn-pause-quit');
 const dashPauseOverlay = document.getElementById('dash-pause-overlay');
+const pauseOverlayIcon = document.getElementById('pause-overlay-icon');
+const pauseOverlayTitle = document.getElementById('pause-overlay-title');
+const pauseOverlayDesc = document.getElementById('pause-overlay-desc');
 const hudDayPill = document.getElementById('hud-day-pill');
 const hudClock = document.getElementById('hud-clock');
 const hudStreak = document.getElementById('hud-streak');
@@ -162,6 +174,7 @@ let cafeCampaign = normalizeCampaign({});
 let cafeUpgrades = normalizeUpgrades({});
 let selectedDifficulty = loadDifficulty();
 let pendingDayNumber = 1;
+let nextPlayableDayNumber = 1;
 let lastPlayedDay = 1;
 let activeShopTab = 'upgrade';
 let hasLocalMetaMutation = false;
@@ -183,6 +196,30 @@ let clearedLevels = [];
 let activeCategoryFilter = 'all';
 let eventsBound = false;
 let deepLinkHandled = false;
+
+function safeLocalStorage() {
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
+  }
+}
+
+let soundMuted = loadMuted(safeLocalStorage());
+
+function renderShiftMuteButton() {
+  if (!btnShiftMute) return;
+  btnShiftMute.textContent = soundMuted ? '🔇' : '🔊';
+  btnShiftMute.setAttribute('aria-pressed', String(soundMuted));
+  btnShiftMute.setAttribute('aria-label', soundMuted ? 'เปิดเสียงเกม' : 'ปิดเสียงเกม');
+  btnShiftMute.classList.toggle('is-muted', soundMuted);
+}
+
+renderShiftMuteButton();
+
+function playSoundIfUnmuted(fn, ...args) {
+  if (!soundMuted) fn(...args);
+}
 
 function loadDifficulty() {
   try {
@@ -208,7 +245,8 @@ function cancelSpeech() {
   }
 }
 
-function speak(text, { immediate = false } = {}) {
+function speak(text, { immediate = false, force = false } = {}) {
+  if (soundMuted && !force) return;
   if (!('speechSynthesis' in window) || !text) return;
   clearTimeout(speakTimer);
   const run = () => {
@@ -224,17 +262,24 @@ function speak(text, { immediate = false } = {}) {
   else speakTimer = setTimeout(run, 140);
 }
 
-function attachLightDismissFallback(dialog) {
+function attachLightDismissFallback(dialog, cardSelector = '.cafe-sheet-card') {
   if (!dialog || 'closedBy' in HTMLDialogElement.prototype) return;
-  dialog.addEventListener('click', (event) => {
-    if (event.target !== dialog) return;
-    const rect = dialog.getBoundingClientRect();
-    const isContent =
-      rect.top <= event.clientY &&
-      event.clientY <= rect.top + rect.height &&
-      rect.left <= event.clientX &&
-      event.clientX <= rect.left + rect.width;
-    if (!isContent) dialog.close();
+  let pressedOutside = false;
+  const isOutsideCard = (event) => {
+    const card = dialog.querySelector(cardSelector) || dialog;
+    const rect = card.getBoundingClientRect();
+    return (
+      event.clientX < rect.left ||
+      event.clientX > rect.right ||
+      event.clientY < rect.top ||
+      event.clientY > rect.bottom
+    );
+  };
+  dialog.addEventListener('pointerdown', (event) => {
+    pressedOutside = isOutsideCard(event);
+  });
+  dialog.addEventListener('pointerup', (event) => {
+    if (pressedOutside && isOutsideCard(event)) dialog.close();
   });
 }
 
@@ -246,6 +291,16 @@ function setAvatarImage(imgEl, avatarId) {
     imgEl.src = getAvatarSrc(id, '../', 'png');
   };
   imgEl.src = getAvatarSrc(id, '../', 'webp');
+}
+
+function selectLobbyTab(tabName) {
+  const isMap = tabName !== 'missions';
+  tabBtnMap?.classList.toggle('active', isMap);
+  tabBtnMap?.setAttribute('aria-selected', String(isMap));
+  tabBtnMissions?.classList.toggle('active', !isMap);
+  tabBtnMissions?.setAttribute('aria-selected', String(!isMap));
+  if (panelLobbyMap) panelLobbyMap.hidden = !isMap;
+  if (panelLobbyMissions) panelLobbyMissions.hidden = isMap;
 }
 
 async function persistCafePatch(extraFields = {}) {
@@ -322,6 +377,15 @@ function renderCampaignMap() {
       nextPlayableDay = d.day;
       if ((cafeCampaign[d.id] || 0) === 0) break;
     }
+  }
+  nextPlayableDayNumber = nextPlayableDay;
+
+  if (btnQuickPlayDay) {
+    const nextCfg = getDayConfig(nextPlayableDay);
+    const hasPlayedAny = Object.values(cafeCampaign).some((s) => s > 0);
+    btnQuickPlayDay.textContent = hasPlayedAny
+      ? `🚀 เปิดร้านต่อ Day ${nextCfg.day}: ${nextCfg.title}`
+      : `🚀 เปิดร้าน Day 1: ${nextCfg.title}`;
   }
 
   for (const chapter of CAMPAIGN_CHAPTERS) {
@@ -451,7 +515,7 @@ function renderDailyOrders() {
         cafeState = res.state;
         const ok = await persistCafePatch();
         if (ok) {
-          playStageClearSound();
+          playSoundIfUnmuted(playStageClearSound);
         } else {
           cafeState = prevState;
         }
@@ -530,7 +594,7 @@ function renderShopItems() {
           cafeUpgrades = res.upgrades;
           const ok = await persistCafePatch();
           if (ok) {
-            playStageClearSound();
+            playSoundIfUnmuted(playStageClearSound);
             showShopFeedback(`🎉 อัปเกรด ${upg.name} เป็น Lv.${res.newLevel} แล้ว!`);
           } else {
             cafeState = prevState;
@@ -623,7 +687,7 @@ function renderShopItems() {
         if (res.avatarId && currentStudent) currentStudent.avatarId = res.avatarId;
         const ok = await persistCafePatch(extra);
         if (ok) {
-          playAnswerSound('correct');
+          playSoundIfUnmuted(playAnswerSound, 'correct');
           showShopFeedback(`ใช้งาน "${item.name}" แล้ว!`);
         } else {
           cafeState = prevState;
@@ -656,7 +720,7 @@ function renderShopItems() {
         if (eq.avatarId && currentStudent) currentStudent.avatarId = eq.avatarId;
         const ok = await persistCafePatch(extra);
         if (ok) {
-          playStageClearSound();
+          playSoundIfUnmuted(playStageClearSound);
           showShopFeedback(`🎉 ปลดล็อกและใช้งาน "${item.name}" เรียบร้อย!`);
         } else {
           cafeState = prevState;
@@ -769,7 +833,10 @@ requireLogin(
       console.warn('Could not fetch clears for cafe level unlock:', err);
       clears = readCache(firebaseUser.uid, 'clears');
     }
-    const state = { userDoc, levels: getUnlockedLevels(userDoc, clearedLevelsFromClears(clears ?? [])) };
+    const state = {
+      userDoc,
+      levels: getUnlockedLevels(userDoc, clearedLevelsFromClears(clears ?? [])),
+    };
     if (!isSameData(state, shownState) && !isGameRunning()) applyUser(firebaseUser, userDoc, clears);
     shownState = state;
   },
@@ -777,13 +844,19 @@ requireLogin(
     onCached(user, userDoc) {
       const clears = readCache(user.uid, 'clears');
       applyUser(user, userDoc, clears);
-      shownState = { userDoc, levels: getUnlockedLevels(userDoc, clearedLevelsFromClears(clears ?? [])) };
+      shownState = {
+        userDoc,
+        levels: getUnlockedLevels(userDoc, clearedLevelsFromClears(clears ?? [])),
+      };
     },
   },
 );
 
 function isGameRunning() {
-  return Boolean(gameStageScreen && !gameStageScreen.hidden) || Boolean(summaryScreen && !summaryScreen.hidden);
+  return (
+    Boolean(gameStageScreen && !gameStageScreen.hidden) ||
+    Boolean(summaryScreen && !summaryScreen.hidden)
+  );
 }
 
 function updateLevelSelectOptions() {
@@ -827,7 +900,7 @@ function openAlbumModal() {
 }
 
 // =========================================================================
-// Persistent Table & Dish DOM (Create Once per Shift -> 0ms In-Place Patch)
+// Persistent Table & Dish DOM
 // =========================================================================
 
 function initDashTables(count) {
@@ -892,7 +965,6 @@ function initDashTables(count) {
 
     const pWrap = document.createElement('div');
     pWrap.className = 'patience-bar-wrapper';
-    pWrap.style.height = '7px';
     const pFill = document.createElement('div');
     pFill.className = 'patience-bar-fill';
     pWrap.appendChild(pFill);
@@ -943,16 +1015,17 @@ function patchDashTables() {
         v.tipAmt.textContent = `🪙 +${t.tipAmount}`;
         v.prevTip = t.tipAmount;
       }
+      v.card.setAttribute('aria-label', `โต๊ะ ${i + 1} มีทิป +${t.tipAmount} เหรียญ แตะเพื่อเก็บ`);
       v.card.classList.remove('selected', 'vip', 'urgent', 'angry');
       continue;
     }
 
     if (t.status === 'empty') {
+      v.card.setAttribute('aria-label', `โต๊ะ ${i + 1} ว่าง`);
       v.card.classList.remove('selected', 'vip', 'urgent', 'angry');
       continue;
     }
 
-    // status === 'waiting'
     const ratio = Math.max(0, Math.min(1, t.patienceMs / t.maxPatienceMs));
     const isSelected = session.selectedTable === i;
     const isUrgent = ratio <= 0.25;
@@ -972,6 +1045,10 @@ function patchDashTables() {
     v.moodBadge.textContent = ratio > 0.5 ? '😊' : ratio > 0.25 ? '😓' : '💢';
     v.pFill.style.transform = `scaleX(${ratio})`;
     v.pFill.style.backgroundColor = ratio > 0.5 ? '#10b981' : ratio > 0.25 ? '#f59e0b' : '#ef4444';
+    v.card.setAttribute(
+      'aria-label',
+      `โต๊ะ ${i + 1} สั่งคำว่า ${t.word?.word || ''} ${isUrgent ? 'ลูกค้าใกล้หมดความอดทน' : ''}`.trim(),
+    );
 
     v.card.classList.toggle('selected', isSelected);
     v.card.classList.toggle('vip', isVip);
@@ -1002,7 +1079,7 @@ function handleTableInteract(tableIndex) {
   if (t.status === 'tip') {
     const res = collectTip(session, tableIndex);
     if (res.ok) {
-      playAnswerSound('correct');
+      playSoundIfUnmuted(playAnswerSound, 'correct');
       triggerCoinPop(res.speedy ? `✨ เก็บไว! +${res.amount} 🪙` : `+${res.amount} 🪙 เก็บแล้ว!`);
       renderDashHUD();
       patchDashTables();
@@ -1026,7 +1103,10 @@ function handleDishInteract(btn) {
   if (!res.ok) return;
 
   if (res.correct) {
-    playAnswerSound('correct');
+    if (currentStudent?.uid) {
+      recordDailyGoalActivity(currentStudent.uid, 1);
+    }
+    playSoundIfUnmuted(playAnswerSound, 'correct');
     bounceBarista();
     const comboText = res.comboBonus > 0 ? ` (+${res.comboBonus} คอมโบ)` : '';
     triggerCoinPop(
@@ -1039,7 +1119,7 @@ function handleDishInteract(btn) {
     patchDashTables();
     renderServingDock(true);
   } else {
-    playAnswerSound('wrong');
+    playSoundIfUnmuted(playAnswerSound, 'wrong');
     btn.classList.add('wrong');
     btn.disabled = true;
     showWrongHint();
@@ -1062,11 +1142,35 @@ function cleanupShift() {
   if (hudRushHour) hudRushHour.hidden = true;
 }
 
-function pauseShift() {
-  if (!session || session.state !== 'playing' || session.paused) return;
-  setPaused(session, true);
-  cancelSpeech();
-  if (dashPauseOverlay) dashPauseOverlay.hidden = false;
+function pauseShift(mode = 'pause') {
+  if (!session || session.state !== 'playing') return;
+  if (!session.paused) {
+    setPaused(session, true);
+    cancelSpeech();
+  }
+
+  const isQuitMode = mode === 'quit';
+  if (pauseOverlayIcon) pauseOverlayIcon.textContent = isQuitMode ? '🚪' : '⏸️';
+  if (pauseOverlayTitle) {
+    pauseOverlayTitle.textContent = isQuitMode ? 'ยืนยันออกจากรอบนี้?' : 'พักร้านชั่วคราว';
+  }
+  if (pauseOverlayDesc) {
+    pauseOverlayDesc.textContent = isQuitMode
+      ? 'หากออกตอนนี้ ยอดขายและดาวในรอบนี้จะยังไม่ถูกบันทึกนะ'
+      : 'เวลานับถอยหลังและอารมณ์ลูกค้าหยุดไว้ให้แล้วครับ';
+  }
+  if (btnResumeShift) {
+    btnResumeShift.textContent = isQuitMode ? '▶️ เล่นต่อ' : '▶️ เปิดร้านเล่นต่อ';
+  }
+  if (btnPauseQuit) {
+    btnPauseQuit.textContent = isQuitMode ? '✕ ยืนยันออกจากรอบนี้' : '✕ ออกจากรอบนี้';
+    btnPauseQuit.classList.toggle('is-danger', isQuitMode);
+  }
+
+  if (dashPauseOverlay) {
+    dashPauseOverlay.hidden = false;
+    requestAnimationFrame(() => btnResumeShift?.focus());
+  }
 }
 
 function resumeShift() {
@@ -1085,9 +1189,16 @@ function quitShiftToLobby() {
 }
 
 function setupEvents() {
-  attachLightDismissFallback(shopDialog);
-  attachLightDismissFallback(albumDialog);
-  attachLightDismissFallback(storyDialog);
+  attachLightDismissFallback(shopDialog, '.cafe-sheet-card');
+  attachLightDismissFallback(albumDialog, '.cafe-sheet-card');
+  attachLightDismissFallback(storyDialog, '.cafe-sheet-card');
+
+  tabBtnMap?.addEventListener('click', () => selectLobbyTab('map'));
+  tabBtnMissions?.addEventListener('click', () => selectLobbyTab('missions'));
+
+  btnQuickPlayDay?.addEventListener('click', () => {
+    openDayStory(nextPlayableDayNumber);
+  });
 
   btnOpenShop?.addEventListener('click', openShopModal);
   btnSummaryShop?.addEventListener('click', openShopModal);
@@ -1101,7 +1212,6 @@ function setupEvents() {
     renderCategoryBanner();
   });
 
-  // 0ms pointerdown delegation on tables (fixes tip-collect & table-switch completely!)
   dashTablesGrid?.addEventListener('pointerdown', (e) => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     const card = e.target.closest('.dash-table-card');
@@ -1110,7 +1220,6 @@ function setupEvents() {
     handleTableInteract(Number(card.dataset.tableIndex));
   });
 
-  // Keyboard accessibility fallback
   dashTablesGrid?.addEventListener('click', (e) => {
     if (e.detail !== 0) return;
     const card = e.target.closest('.dash-table-card');
@@ -1118,7 +1227,6 @@ function setupEvents() {
     handleTableInteract(Number(card.dataset.tableIndex));
   });
 
-  // 0ms pointerdown delegation on 4 dish choices
   dishesContainer?.addEventListener('pointerdown', (e) => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     const btn = e.target.closest('.dish-btn');
@@ -1155,20 +1263,28 @@ function setupEvents() {
     startDayShift(pendingDayNumber);
   });
 
-  btnPauseShift?.addEventListener('click', pauseShift);
+  btnPauseShift?.addEventListener('click', () => pauseShift('pause'));
+  btnQuitShift?.addEventListener('click', () => pauseShift('quit'));
   btnResumeShift?.addEventListener('click', resumeShift);
   btnPauseQuit?.addEventListener('click', quitShiftToLobby);
-  btnQuitShift?.addEventListener('click', pauseShift);
+
+  btnShiftMute?.addEventListener('click', () => {
+    soundMuted = !soundMuted;
+    saveMuted(safeLocalStorage(), soundMuted);
+    if (soundMuted) cancelSpeech();
+    renderShiftMuteButton();
+  });
 
   btnOrderAudio?.addEventListener('click', () => {
     const active = session?.tables?.[session.selectedTable];
-    if (active?.word?.word) speak(active.word.word, { immediate: true });
+    if (active?.word?.word) speak(active.word.word, { immediate: true, force: true });
   });
 
   btnNextDay?.addEventListener('click', () => {
     const nextDay = Math.min(12, lastPlayedDay + 1);
     summaryScreen.hidden = true;
     lobbyScreen.hidden = false;
+    selectLobbyTab('map');
     renderCafeMetaUI();
     openDayStory(nextDay);
   });
@@ -1181,13 +1297,21 @@ function setupEvents() {
     summaryScreen.hidden = true;
     gameStageScreen.hidden = true;
     lobbyScreen.hidden = false;
+    selectLobbyTab('map');
     renderCafeMetaUI();
   });
 
-  // Auto-pause when switching apps / tabs; cleanup on page leave
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && session?.state === 'playing') {
+      e.preventDefault();
+      if (session.paused) resumeShift();
+      else pauseShift('pause');
+    }
+  });
+
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden' && session?.state === 'playing') {
-      pauseShift();
+      pauseShift('pause');
     }
   });
   window.addEventListener('pagehide', cleanupShift);
@@ -1245,7 +1369,9 @@ function renderCategoryBanner() {
 }
 
 function launchCafeConfetti() {
-  if (typeof document === 'undefined') return;
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  if (window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) return;
+
   const existing = document.getElementById('cafe-confetti-canvas');
   if (existing) existing.remove();
   const canvas = document.createElement('canvas');
@@ -1299,7 +1425,9 @@ function buildSmartWordPool(level) {
     if (favItems.length >= 4) return favItems;
   } else if (activeCategoryFilter !== 'all') {
     const catItems = VOCAB_ITEMS.filter(
-      (w) => w.category === activeCategoryFilter && (level === 'all' ? unlockedLevels.includes(w.level) : w.level === level),
+      (w) =>
+        w.category === activeCategoryFilter &&
+        (level === 'all' ? unlockedLevels.includes(w.level) : w.level === level),
     );
     if (catItems.length >= 4) return catItems;
   }
@@ -1307,11 +1435,9 @@ function buildSmartWordPool(level) {
   const baseWords = getRandomWords(100, { level, allowedLevels: unlockedLevels });
   if (favoriteIds.length === 0) return baseWords;
 
-  // ผสมคำโปรดของนักเรียน (~25%) เข้าคลังเพื่อช่วยทบทวนคำที่จำยาก
-  const favItems = getFavoriteVocabItems(favoriteIds).filter((w) => {
-    const lvlOk = level === 'all' ? unlockedLevels.includes(w.level) : w.level === level;
-    return lvlOk;
-  });
+  const favItems = getFavoriteVocabItems(favoriteIds).filter((w) =>
+    level === 'all' ? unlockedLevels.includes(w.level) : w.level === level,
+  );
   if (favItems.length === 0) return baseWords;
 
   const seen = new Set();
@@ -1356,6 +1482,7 @@ function startDayShift(dayNumber) {
 
   initDashTables(session.tables.length);
   initDishButtons();
+  renderShiftMuteButton();
   renderDashHUD();
   patchDashTables();
   renderServingDock(true);
@@ -1373,10 +1500,10 @@ function startDayShift(dayNumber) {
 
     const tick = tickDashSession(session, STEP_MS);
     if (tick.leftTables.length > 0) {
-      playAnswerSound('wrong');
+      playSoundIfUnmuted(playAnswerSound, 'wrong');
     }
     if (tick.spawnedTables.some((idx) => session.tables[idx]?.customer?.isVip)) {
-      playStarSound();
+      playSoundIfUnmuted(playStarSound);
     }
 
     if (tick.finished) {
@@ -1408,7 +1535,10 @@ function renderDashHUD() {
   if (dashGoalCard) dashGoalCard.classList.toggle('rush', rush);
 
   if (hudStreak) {
-    if (session.streak >= 3) {
+    if (session.streak >= 6) {
+      hudStreak.className = 'cafe-streak-badge fire';
+      hudStreak.textContent = `🔥🔥 ${session.streak}x`;
+    } else if (session.streak >= 3) {
       hudStreak.className = 'cafe-streak-badge fire';
       hudStreak.textContent = `🔥 ${session.streak}x`;
     } else {
@@ -1482,7 +1612,10 @@ async function finishDayShift() {
   const starBonus = calculateNewStarBonus(prevBestStars, summary.stars);
   const streakRes = recordStreakActivity(currentStudent?.streak);
 
-  const { state: nextCafeState, coinsGained, newlyUnlockedCustomers } = applyGameToCafeState(cafeState, summary);
+  const { state: nextCafeState, coinsGained, newlyUnlockedCustomers } = applyGameToCafeState(
+    cafeState,
+    summary,
+  );
   const totalBonusCoins = starBonus + streakRes.bonusCoins;
   cafeState = {
     ...nextCafeState,
@@ -1501,7 +1634,7 @@ async function finishDayShift() {
   }
 
   if (summary.passed) {
-    playStageClearSound();
+    playSoundIfUnmuted(playStageClearSound);
     if (summary.stars >= 2) launchCafeConfetti();
     summaryIcon.textContent = summary.stars === 3 ? '👑' : '🎉';
     summaryTitle.textContent =
@@ -1509,7 +1642,7 @@ async function finishDayShift() {
         ? 'สุดยอดเซียนคาเฟ่! คว้า 3 ดาวเต็ม!'
         : `ผ่าน Day ${summary.day} แล้ว! ปลดล็อกวันถัดไป!`;
   } else {
-    playStageFailedSound();
+    playSoundIfUnmuted(playStageFailedSound);
     summaryIcon.textContent = '🥺';
     summaryTitle.textContent = `ยอดขายยังไม่ถึงเป้า ${summary.goals[0]} 🪙 — ลองเปิดร้านใหม่นะ!`;
   }
@@ -1520,7 +1653,9 @@ async function finishDayShift() {
   if (sumStarBonus) {
     const notes = [];
     if (starBonus > 0) notes.push(`✨ โบนัสดาวใหม่ +${starBonus} 🪙`);
-    if (streakRes.bonusCoins > 0) notes.push(`🔥 โบนัส Streak ${streakRes.streak.current} วัน +${streakRes.bonusCoins} 🪙`);
+    if (streakRes.bonusCoins > 0) {
+      notes.push(`🔥 โบนัส Streak ${streakRes.streak.current} วัน +${streakRes.bonusCoins} 🪙`);
+    }
     if (notes.length > 0) {
       sumStarBonus.textContent = notes.join(' · ');
       sumStarBonus.hidden = false;
@@ -1571,8 +1706,9 @@ async function finishDayShift() {
   await persistCafePatch(extraFields);
   renderCafeMetaUI();
 
-  // Missed words review (deduplicated)
-  const uniqueMissed = [...new Map(summary.missedWords.filter(Boolean).map((w) => [w.id || w.word, w])).values()];
+  const uniqueMissed = [
+    ...new Map(summary.missedWords.filter(Boolean).map((w) => [w.id || w.word, w])).values(),
+  ];
   if (uniqueMissed.length > 0) {
     missedWordsBox.hidden = false;
     missedWordsList.replaceChildren();
@@ -1588,7 +1724,7 @@ async function finishDayShift() {
       textEl.className = 'missed-word-text';
       textEl.title = 'คลิกเพื่อฟังเสียงอ่าน';
       textEl.textContent = `🔊 ${w.word} (${w.thai})`;
-      textEl.addEventListener('click', () => speak(w.word, { immediate: true }));
+      textEl.addEventListener('click', () => speak(w.word, { immediate: true, force: true }));
 
       const favBtn = document.createElement('button');
       favBtn.type = 'button';
@@ -1614,7 +1750,6 @@ async function finishDayShift() {
     missedWordsBox.hidden = true;
   }
 
-  // Save clean 1st-attempt vocab submissions for Parent Report Card
   if (currentStudent?.uid && summary.history.length > 0) {
     try {
       await saveVocabSessionResults(db, {

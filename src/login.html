@@ -12,6 +12,7 @@
   <meta name="theme-color" content="#37c871" />
   <link rel="stylesheet" href="./styles/tokens.css" />
   <link rel="stylesheet" href="./styles/base.css" />
+  <link rel="stylesheet" href="./styles/login.css" />
 </head>
 <body class="login-body">
   <!-- แสง Ambient พื้นหลังสร้างบรรยากาศสดใส -->
@@ -20,11 +21,20 @@
 
   <main class="login-container">
     <!-- กล่องแจ้งเตือนสำหรับผู้ใช้ที่เปิดผ่านแอป LINE (จะแสดงเฉพาะใน LINE) -->
-    <section id="line-browser-guide" class="line-guide-card" hidden>
+    <section
+      id="line-browser-guide"
+      class="line-guide-card"
+      tabindex="-1"
+      aria-labelledby="line-guide-title"
+      hidden
+    >
       <div class="line-guide-top">
         <span class="line-guide-badge">💡 คำแนะนำสำหรับผู้ใช้ LINE</span>
       </div>
-      <h2 class="line-guide-title">กรุณาเปิดด้วยเบราว์เซอร์หลักของเครื่อง</h2>
+      <h2 id="line-guide-title" class="line-guide-title">กรุณาเปิดด้วยเบราว์เซอร์หลักของเครื่อง</h2>
+      <p id="line-inline-alert" class="line-inline-alert" role="alert" hidden>
+        ไม่สามารถล็อกอินผ่านหน้าต่างแชต LINE ได้โดยตรงครับ — กรุณาคัดลอกลิงก์ด้านล่างแล้วนำไปเปิดใน Safari หรือ Chrome นะครับ
+      </p>
       <p class="line-guide-desc">
         ระบบความปลอดภัยของ Google ไม่อนุญาตให้ล็อกอินผ่านหน้าต่างแชต LINE ครับ เพื่อความราบรื่น แนะนำเปิดใน <strong>Safari</strong> หรือ <strong>Chrome</strong> ครับ:
       </p>
@@ -47,79 +57,119 @@
         <button id="copy-link-btn" type="button" class="btn-copy-link">
           📋 คัดลอกลิงก์หน้านี้ (นำไปวางใน Safari หรือ Chrome)
         </button>
-        <p id="copy-feedback" class="copy-feedback" hidden>
+        <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite" hidden>
           ✨ คัดลอกลิงก์สำเร็จแล้ว! สลับไปเปิดใน Safari หรือ Chrome แล้ววางลิงก์ได้เลยครับ
         </p>
       </div>
     </section>
 
-    <!-- การ์ดเข้าสู่ระบบหลัก -->
-    <section class="login-card">
-      <div class="login-badge-top">
-        <span class="badge-chip">✨ แพลตฟอร์มฝึกภาษาอังกฤษตะลุยด่านอัจฉริยะ</span>
+    <!-- ฝั่งซ้าย (Desktop) / ส่วนแนะนำ (Mobile): มาสคอตน้องหยก & 4 โหมดการเรียนรู้ -->
+    <section class="login-showcase" aria-label="จุดเด่นของ Pik a Class">
+      <div class="login-hero-banner">
+        <div class="login-mascot-wrapper">
+          <button
+            type="button"
+            id="login-mascot-btn"
+            class="login-mascot-btn"
+            aria-label="ทักทายน้องหยก"
+          >
+            <div id="login-mascot-speech" class="mascot-speech" aria-live="polite">มาฝึกอังกฤษกันเถอะ! 🌱</div>
+            <div class="mascot-halo" aria-hidden="true"></div>
+            <img
+              id="mascot"
+              class="login-mascot"
+              src="./mascot/normal.webp"
+              width="120"
+              height="172"
+              alt="น้องหยกยิ้มต้อนรับ"
+              onerror="this.onerror=null; this.src='./mascot/normal.png';"
+            />
+          </button>
+        </div>
+
+        <div class="login-showcase-copy">
+          <div class="login-badge-top">
+            <span class="badge-chip">✨ แพลตฟอร์มฝึกภาษาอังกฤษตะลุยด่านอัจฉริยะ</span>
+          </div>
+          <h2 class="login-headline">
+            เรียนภาษาอังกฤษ <span class="login-headline-accent nowrap">แบบเกมเมอร์!</span>
+          </h2>
+          <p class="login-subtitle">
+            ปูพื้นฐานแน่นตั้งแต่ <strong>A1</strong> สู่ความมั่นใจพิชิตข้อสอบ <strong>B2</strong> (TGAT / A-Level) สนุก ครบ จบในที่เดียว
+          </p>
+        </div>
       </div>
 
-      <div class="login-mascot-wrapper">
-        <div class="mascot-halo"></div>
-        <img id="mascot" class="login-mascot" src="./mascot/normal.webp" width="120" height="172" alt="น้องหยกยิ้มต้อนรับ" onerror="this.onerror=null; this.src='./mascot/normal.png';" />
-      </div>
-
-      <h1 class="login-title">Pik a Class 🌱</h1>
-      <div class="login-author-pill">
-        <span>Created by : P'Pik</span>
-      </div>
-      <p class="login-subtitle">
-        เรียนภาษาอังกฤษแบบเกมเมอร์! ปูพื้นฐานแน่นตั้งแต่ <strong>A1</strong> สู่ความมั่นใจพิชิตข้อสอบ <strong>B2</strong> (TGAT / A-Level)
-      </p>
-
-      <!-- ไฮไลท์ขีดความสามารถของเว็บ (Superpowers Showcase) -->
+      <!-- ไฮไลท์ขีดความสามารถ 4 โหมด (4-Zone Superpowers Showcase) -->
       <div class="login-superpowers-grid">
-        <div class="superpower-item">
-          <span class="superpower-icon">🚀</span>
+        <div class="superpower-item superpower-item--learn">
+          <span class="superpower-icon" aria-hidden="true">🚀</span>
           <div class="superpower-text">
             <strong>ตะลุยด่าน A1–B2</strong>
             <span>ฝึกทำโจทย์เก็บดาว ปลดล็อกบอส 500+ ข้อ</span>
           </div>
         </div>
-        <div class="superpower-item">
-          <span class="superpower-icon">🗂️</span>
-          <div class="superpower-text">
-            <strong>คลังคำศัพท์ 1,000+ คำ</strong>
-            <span>Flashcard 3D ระบบ Fav และเสียงอ่าน 🔊</span>
-          </div>
-        </div>
-        <div class="superpower-item">
-          <span class="superpower-icon">☕</span>
+        <div class="superpower-item superpower-item--cafe">
+          <span class="superpower-icon" aria-hidden="true">☕</span>
           <div class="superpower-text">
             <strong>Animal Cafe</strong>
-            <span>สปีดมินิเกมเสิร์ฟศัพท์แข่งกับเวลา ชิง High Score</span>
+            <span>มินิเกมเสิร์ฟศัพท์แข่งกับเวลา เก็บเหรียญแต่งตัว</span>
           </div>
         </div>
-        <div class="superpower-item">
-          <span class="superpower-icon">📖</span>
+        <div class="superpower-item superpower-item--handbook">
+          <span class="superpower-icon" aria-hidden="true">📖</span>
           <div class="superpower-text">
             <strong>สรุปแกรมม่า 40 เรื่อง</strong>
             <span>สูตรลัดและเทคนิคเข้าใจทันทีสไตล์พี่ปิ๊ก</span>
           </div>
         </div>
+        <div class="superpower-item superpower-item--vocab">
+          <span class="superpower-icon" aria-hidden="true">🗂️</span>
+          <div class="superpower-text">
+            <strong>คลังคำศัพท์ 1,000+ คำ</strong>
+            <span>Flashcard 3D บันทึกคำโปรดและ<span class="nowrap">เสียงอ่าน 🔊</span></span>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <button id="google-signin-btn" class="btn-google" type="button">
-        <svg class="google-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
-        </svg>
-        <span>เข้าสู่ระบบด้วย Google</span>
-      </button>
+    <!-- ฝั่งขวา (Desktop) / การ์ดเข้าสู่ระบบหลัก -->
+    <section class="login-auth-col" aria-label="เข้าสู่ระบบ">
+      <div class="login-card">
+        <div class="login-brand-row">
+          <span class="login-brand-mark" aria-hidden="true">🌱</span>
+          <h1 class="login-title">Pik a Class</h1>
+        </div>
+        <div class="login-author-pill">
+          <span>Created by : P'Pik</span>
+        </div>
+        <p class="login-card-desc">
+          เข้าสู่ระบบด้วยบัญชี Google เพื่อบันทึกดาว เหรียญรางวัล และความก้าวหน้าของคุณทุกอุปกรณ์
+        </p>
 
-      <p class="login-hint">
-        <span class="trust-icon">🔒</span> เข้าใช้งานสะดวกและปลอดภัย ไม่ต้องจำรหัสผ่าน
-      </p>
+        <ul class="login-perks-list">
+          <li><span aria-hidden="true">🆓</span> เริ่มเรียนระดับ A1 และคลังศัพท์ได้ทันทีฟรี</li>
+          <li><span aria-hidden="true">🏆</span> สะสมถ้วยรางวัลและแต่งตัวน้องหยกสุดน่ารัก</li>
+          <li><span aria-hidden="true">📊</span> มีรายงานพัฒนาการชัดเจนสำหรับผู้เรียนและผู้ปกครอง</li>
+        </ul>
 
-      <div class="login-creator-footer">
-        <span>🌱 Pik a Class • Created by : P'Pik</span>
+        <button id="google-signin-btn" class="btn-google" type="button">
+          <svg class="google-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+          </svg>
+          <span>เข้าสู่ระบบด้วย Google</span>
+        </button>
+
+        <p class="login-hint">
+          <span class="trust-icon" aria-hidden="true">🔒</span> เข้าใช้งานสะดวกและปลอดภัย ไม่ต้องจำรหัสผ่าน
+        </p>
+
+        <div class="login-creator-footer">
+          <span>🌱 Pik a Class • Created by : P'Pik</span>
+        </div>
       </div>
     </section>
   </main>

@@ -9,17 +9,25 @@ export const ADMIN_PAGES = [
   { href: 'dashboard.html', label: '← กลับหน้าหลัก' },
 ];
 
-export function renderAdminNav(container, currentHref, baseUrl) {
+export function renderAdminNav(container, currentHref, baseUrl = '/pik-a-class/') {
   initPwaUpdate();
+  if (!container) return;
+
+  const cleanBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
   const nav = document.createElement('nav');
   nav.className = 'admin-nav';
   nav.setAttribute('aria-label', 'เมนูผู้ดูแลระบบ');
 
   for (const page of ADMIN_PAGES) {
     const link = document.createElement('a');
-    link.href = `${baseUrl}${page.href}`;
+    link.href = `${cleanBase}${page.href}`;
     link.textContent = page.label;
-    if (page.href === currentHref) link.setAttribute('aria-current', 'page');
+    link.className = page.href === 'dashboard.html'
+      ? 'admin-nav-link admin-nav-home'
+      : 'admin-nav-link';
+    if (page.href === currentHref) {
+      link.setAttribute('aria-current', 'page');
+    }
     nav.appendChild(link);
   }
 

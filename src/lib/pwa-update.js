@@ -9,13 +9,14 @@ let refreshing = false;
 let initialized = false;
 
 // หน้าที่ห้ามรีโหลดเอง: กำลังเล่นด่าน/เกมคาเฟ่ (ความคืบหน้าจะหาย) และหน้า admin/onboarding (ฟอร์มที่กรอกค้างจะหาย)
-function isBusy() {
+export function isBusy() {
+  if (typeof document === 'undefined' || typeof window === 'undefined') return false;
   const visible = (id) => {
     const el = document.getElementById(id);
     return Boolean(el && !el.hidden);
   };
   if (visible('play-view') || visible('cafe-game-stage')) return true;
-  return /\/(admin\/|onboarding)/.test(window.location.pathname);
+  return /\/(admin\/|onboarding)/.test(window.location.pathname || '');
 }
 
 // หลัง deploy ไฟล์ chunk เก่าจะหายจากเซิร์ฟเวอร์ หน้าที่เปิดค้างไว้จะโหลด dynamic import ไม่ขึ้น
@@ -85,24 +86,38 @@ export function initPwaUpdate() {
  * แสดง Toast แจ้งเตือนเมื่อมีเวอร์ชันใหม่พร้อมใช้งาน
  */
 function showUpdateToast() {
+  if (typeof document === 'undefined' || !document.body) return;
   if (document.getElementById('pwa-update-toast')) return;
 
   const toast = document.createElement('div');
   toast.id = 'pwa-update-toast';
   toast.setAttribute('role', 'alert');
-  toast.innerHTML = `
-    <div class="pwa-toast-content">
-      <span class="pwa-toast-icon">⚡</span>
-      <span class="pwa-toast-text">มีเวอร์ชันใหม่พร้อมใช้งาน!</span>
-    </div>
-    <button type="button" class="pwa-toast-btn" id="pwa-refresh-btn">อัปเดตเลย</button>
-  `;
 
-  document.body.appendChild(toast);
+  const content = document.createElement('div');
+  content.className = 'pwa-toast-content';
 
-  document.getElementById('pwa-refresh-btn')?.addEventListener('click', () => {
+  const icon = document.createElement('span');
+  icon.className = 'pwa-toast-icon';
+  icon.setAttribute('aria-hidden', 'true');
+  icon.textContent = '⚡';
+
+  const text = document.createElement('span');
+  text.className = 'pwa-toast-text';
+  text.textContent = 'มีเวอร์ชันใหม่พร้อมใช้งาน!';
+
+  content.append(icon, text);
+
+  const refreshBtn = document.createElement('button');
+  refreshBtn.type = 'button';
+  refreshBtn.className = 'pwa-toast-btn';
+  refreshBtn.id = 'pwa-refresh-btn';
+  refreshBtn.textContent = 'อัปเดตเลย';
+  refreshBtn.addEventListener('click', () => {
     window.location.reload();
   });
+
+  toast.append(content, refreshBtn);
+  document.body.appendChild(toast);
 }
 
 /**
@@ -114,9 +129,13 @@ export function initInstantNavigation() {
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
   // 1. ใส่ Speculation Rules หากเบราว์เซอร์รองรับ
-  if (HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
+  if (
+    typeof HTMLScriptElement !== 'undefined' &&
+    HTMLScriptElement.supports &&
+    HTMLScriptElement.supports('speculationrules')
+  ) {
     const existing = document.getElementById('app-speculation-rules');
-    if (!existing) {
+    if (!existing && document.head) {
       const base = import.meta.env?.BASE_URL || '/pik-a-class/';
       const cleanBase = base.endsWith('/') ? base : `${base}/`;
       const script = document.createElement('script');
@@ -131,21 +150,21 @@ export function initInstantNavigation() {
               `${cleanBase}learn/index.html`,
               `${cleanBase}vocab/index.html`,
               `${cleanBase}vocab/cafe.html`,
-              `${cleanBase}handbook.html`
+              `${cleanBase}handbook.html`,
             ],
-            eagerness: 'moderate'
-          }
-        ]
+            eagerness: 'moderate',
+          },
+        ],
       });
       document.head.appendChild(script);
     }
   }
 
-  // 2. Prefetch on touchstart / pointerdown สำหรับทุกลิงก์ภายในเว็บ
+  // 2. Prefetch on pointerdown สำหรับทุกลิงก์ภายในเว็บ
   const prefetchedUrls = new Set();
 
   function prefetchUrl(url) {
-    if (!url || prefetchedUrls.has(url)) return;
+    if (!url || prefetchedUrls.has(url) || !document.head) return;
     try {
       const targetUrl = new URL(url, window.location.href);
       if (targetUrl.origin !== window.location.origin) return;
@@ -162,6 +181,7 @@ export function initInstantNavigation() {
   }
 
   document.addEventListener('pointerdown', (e) => {
+    if (!(e.target instanceof Element)) return;
     const a = e.target.closest('a');
     if (a && a.href) {
       prefetchUrl(a.href);

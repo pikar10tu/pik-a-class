@@ -15,10 +15,16 @@ import {
   getThemeKey,
   getTitleLabel,
   isItemOwned,
+  normalizeCafeState,
 } from './lib/cafe-meta.js';
 import { getDisplayStreak } from './lib/streak.js';
 import { calculateStudentOverview } from './lib/student-analytics.js';
 import { evaluateBadges } from './lib/badges.js';
+import {
+  getDailyGoalTarget,
+  setDailyGoalTarget,
+  getDailyGoalProgress,
+} from './lib/daily-goal.js';
 import { readCache, writeCache, isSameData } from './lib/local-cache.js';
 import { patchSessionUserDoc } from './lib/cache-writes.js';
 import { attachUiSounds } from './lib/ui-sound.js';
@@ -26,18 +32,20 @@ import { showPageError } from './lib/page-error.js';
 import {
   getFavoriteIds,
   getFavoriteVocabItems,
+  filterFavorites,
   toggleFavorite,
 } from './lib/vocab-favorites.js';
 
 const base = import.meta.env.BASE_URL;
 
-// Back link
 const backLink = document.getElementById('back-link');
 if (backLink) backLink.href = `${base}dashboard.html`;
 
 attachUiSounds();
 
 let currentUid = null;
+let currentUserDoc = null;
+let latestSubmissions = [];
 let selectedAvatarId = DEFAULT_AVATAR;
 let currentCafeOwned = [];
 let currentCafeEquipped = { theme: 'cozy', frame: 'none', title: 'none' };
@@ -49,6 +57,12 @@ const heroEmail = document.getElementById('hero-email');
 const heroTierBadge = document.getElementById('hero-tier-badge');
 const openAvatarPickerBtn = document.getElementById('open-avatar-picker-btn');
 const btnChangeAvatarText = document.getElementById('btn-change-avatar-text');
+
+// Daily Goal Elements
+const goalOptionBtns = document.querySelectorAll('.goal-option-btn');
+const profileGoalStatus = document.getElementById('profile-goal-status');
+const profileGoalBar = document.getElementById('profile-goal-bar');
+const profileGoalDesc = document.getElementById('profile-goal-desc');
 
 // Avatar Modal Elements
 const avatarDialog = document.getElementById('avatar-dialog');
@@ -93,13 +107,17 @@ function attachLightDismissFallback(dialog) {
   if (!dialog || 'closedBy' in HTMLDialogElement.prototype) return;
   dialog.addEventListener('click', (event) => {
     if (event.target !== dialog) return;
-    const rect = dialog.getBoundingClientRect();
-    const isContent =
+    const card =
+      dialog.querySelector('.avatar-dialog-card, .badge-dialog-card') ||
+      dialog.firstElementChild ||
+      dialog;
+    const rect = card.getBoundingClientRect();
+    const isInsideCard =
       rect.top <= event.clientY &&
       event.clientY <= rect.top + rect.height &&
       rect.left <= event.clientX &&
       event.clientX <= rect.left + rect.width;
-    if (!isContent) dialog.close();
+    if (!isInsideCard) dialog.close();
   });
 }
 
@@ -122,6 +140,44 @@ function showToast(message) {
     toastEl.classList.remove('show');
   }, 2600);
 }
+
+function renderDailyGoal() {
+  const target = getDailyGoalTarget(currentUid);
+  const cafeDaily = currentUserDoc ? normalizeCafeState(currentUserDoc).daily : null;
+  const progress = getDailyGoalProgress(currentUid, {
+    cafeDaily,
+    submissions: latestSubmissions,
+  });
+
+  goalOptionBtns.forEach((btn) => {
+    const btnTarget = Number(btn.dataset.goalTarget);
+    btn.setAttribute('aria-pressed', String(btnTarget === target));
+  });
+
+  if (profileGoalStatus) {
+    profileGoalStatus.textContent = progress.completed
+      ? `สำเร็จแล้ว ${progress.current} / ${progress.target} ข้อ 🎉`
+      : `วันนี้ ${progress.current} / ${progress.target} ข้อ`;
+  }
+  if (profileGoalBar) {
+    profileGoalBar.style.width = `${progress.percent}%`;
+  }
+  if (profileGoalDesc) {
+    profileGoalDesc.textContent = progress.completed
+      ? 'สุดยอด! คุณฝึกครบเป้าหมายวันนี้เรียบร้อยแล้ว'
+      : `เหลืออีก ${progress.remaining} ข้อก็จะครบเป้าหมายวันนี้แล้วนะ`;
+  }
+}
+
+goalOptionBtns.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    if (!currentUid) return;
+    const chosen = Number(btn.dataset.goalTarget);
+    const savedTarget = setDailyGoalTarget(currentUid, chosen);
+    renderDailyGoal();
+    showToast(`ตั้งเป้าหมายใหม่เป็น ${savedTarget} ข้อ/วันแล้ว 🎯`);
+  });
+});
 
 function updateHeroAvatar(avatarId) {
   if (heroAvatarImg) {
@@ -189,12 +245,11 @@ function renderDressupModal() {
       const isSelected = av.id === modalSelectedAvatarId;
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'avatar-option-btn';
+      btn.className = `avatar-option-btn${unlocked ? '' : ' is-locked'}`;
       btn.setAttribute('role', 'radio');
       btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
       btn.setAttribute('data-id', av.id);
       btn.disabled = !unlocked;
-      btn.style.opacity = unlocked ? '' : '0.55';
       btn.title = unlocked
         ? `${av.title} (${av.en})`
         : `${av.title} — ปลดล็อกที่ร้าน Animal Cafe (${av.unlockCost} 🪙)`;
@@ -237,21 +292,18 @@ function renderDressupModal() {
       const isSelected = frame.key === modalSelectedFrameKey;
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'avatar-option-btn';
+      btn.className = `avatar-option-btn${unlocked ? '' : ' is-locked'}`;
       btn.setAttribute('role', 'radio');
       btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
       btn.disabled = !unlocked;
-      btn.style.opacity = unlocked ? '' : '0.55';
       btn.title = unlocked ? frame.desc : `ปลดล็อกที่ร้าน Animal Cafe (${frame.cost} 🪙)`;
 
       const wrap = document.createElement('span');
       wrap.className = `avatar-frame-wrap avatar-frame-${frame.key}`;
       const img = document.createElement('img');
-      img.className = 'avatar-thumb';
-      img.style.width = '48px';
-      img.style.height = '48px';
-      img.style.borderRadius = '50%';
-      img.style.background = '#fff';
+      img.className = 'avatar-thumb avatar-frame-thumb';
+      img.width = 48;
+      img.height = 48;
       img.src = `${base}avatars/${modalSelectedAvatarId}.webp`;
       img.alt = frame.name;
       img.onerror = () => {
@@ -286,11 +338,10 @@ function renderDressupModal() {
     const isSelected = title.key === modalSelectedTitleKey;
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'avatar-option-btn';
+    btn.className = `avatar-option-btn${unlocked ? '' : ' is-locked'}`;
     btn.setAttribute('role', 'radio');
     btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
     btn.disabled = !unlocked;
-    btn.style.opacity = unlocked ? '' : '0.55';
     btn.title = unlocked ? title.name : `ปลดล็อกที่ร้าน Animal Cafe (${title.cost} 🪙)`;
 
     const icon = document.createElement('span');
@@ -381,7 +432,7 @@ if (avatarDialogConfirm) {
 function openBadgeModal(badge) {
   if (!badgeDialog) return;
   badgeDialogRarity.textContent = badge.rarity.toUpperCase();
-  badgeDialogRarity.style.color = badge.unlocked ? '#b45309' : '#64748b';
+  badgeDialogRarity.style.color = badge.unlocked ? '#b45309' : '#475569';
   badgeDialogRarity.style.background = badge.unlocked ? '#fef3c7' : '#f1f5f9';
 
   badgeDialogIcon.textContent = badge.icon;
@@ -389,7 +440,7 @@ function openBadgeModal(badge) {
   badgeDialogDesc.textContent = badge.description;
 
   badgeDialogStatusText.textContent = badge.unlocked ? '✅ ปลดล็อกสำเร็จแล้ว!' : '⏳ กำลังสะสมความคืบหน้า';
-  badgeDialogStatusText.style.color = badge.unlocked ? '#10b981' : '#64748b';
+  badgeDialogStatusText.style.color = badge.unlocked ? '#047857' : '#475569';
 
   badgeDialogProgressVal.textContent = badge.progressText;
   badgeDialogProgressBar.style.width = `${badge.percent}%`;
@@ -407,39 +458,53 @@ function renderBadges(badges) {
 
   const unlockedCount = badges.filter((b) => b.unlocked).length;
   if (unlockedCountEl) {
-    unlockedCountEl.textContent = unlockedCount;
+    unlockedCountEl.textContent = String(unlockedCount);
   }
 
   for (const badge of badges) {
-    const item = document.createElement('div');
+    const item = document.createElement('button');
+    item.type = 'button';
     item.className = `trophy-item ${badge.unlocked ? 'trophy-item--unlocked' : 'trophy-item--locked'}`;
-    item.setAttribute('role', 'button');
-    item.setAttribute('tabindex', '0');
-    item.setAttribute('title', `${badge.title}: ${badge.description}`);
+    item.title = `${badge.title}: ${badge.description}`;
 
-    item.innerHTML = `
-      <span class="trophy-icon">${badge.icon}</span>
-      <span class="trophy-name">${badge.title}</span>
-      <span class="trophy-progress-mini">${badge.unlocked ? 'สำเร็จ ✨' : `${badge.current}/${badge.target}`}</span>
-      ${!badge.unlocked ? '<span class="trophy-lock-badge">🔒</span>' : ''}
-    `;
+    const iconEl = document.createElement('span');
+    iconEl.className = 'trophy-icon';
+    iconEl.setAttribute('aria-hidden', 'true');
+    iconEl.textContent = badge.icon;
+
+    const nameEl = document.createElement('span');
+    nameEl.className = 'trophy-name';
+    nameEl.textContent = badge.title;
+
+    const progressEl = document.createElement('span');
+    progressEl.className = 'trophy-progress-mini';
+    progressEl.textContent = badge.unlocked ? 'สำเร็จ ✨' : `${badge.current}/${badge.target}`;
+
+    item.append(iconEl, nameEl, progressEl);
+
+    if (!badge.unlocked) {
+      const lockEl = document.createElement('span');
+      lockEl.className = 'trophy-lock-badge';
+      lockEl.setAttribute('aria-hidden', 'true');
+      lockEl.textContent = '🔒';
+      item.appendChild(lockEl);
+    }
 
     item.addEventListener('click', () => openBadgeModal(badge));
-    item.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openBadgeModal(badge);
-      }
-    });
-
     trophyGrid.appendChild(item);
   }
 }
 
 const favWordsCounter = document.getElementById('fav-words-counter');
 const favVocabEmpty = document.getElementById('fav-vocab-empty');
+const favFilterEmpty = document.getElementById('fav-filter-empty');
 const favVocabGrid = document.getElementById('fav-vocab-grid');
+const favSearchInput = document.getElementById('fav-search-input');
+const favLevelPills = document.querySelectorAll('[data-fav-level]');
+
 let profileFavoriteIds = [];
+let favSearchQuery = '';
+let favLevelFilter = 'all';
 
 function speakWord(text) {
   if (!('speechSynthesis' in window)) return;
@@ -450,81 +515,144 @@ function speakWord(text) {
   window.speechSynthesis.speak(utterance);
 }
 
+function createFavCard(item) {
+  const card = document.createElement('article');
+  card.className = 'fav-card';
+  card.id = `fav-card-${item.id}`;
+
+  const header = document.createElement('div');
+  header.className = 'fav-card-header';
+
+  const wordWrap = document.createElement('div');
+  wordWrap.className = 'fav-card-word-wrap';
+
+  const wordEl = document.createElement('h3');
+  wordEl.className = 'fav-card-word';
+  wordEl.textContent = item.word;
+
+  const posEl = document.createElement('span');
+  posEl.className = 'fav-card-pos';
+  posEl.textContent = item.pos;
+
+  wordWrap.append(wordEl, posEl);
+
+  const actions = document.createElement('div');
+  actions.className = 'fav-card-actions';
+
+  const audioBtn = document.createElement('button');
+  audioBtn.type = 'button';
+  audioBtn.className = 'btn-fav-audio';
+  audioBtn.title = 'ฟังเสียงอ่าน';
+  audioBtn.setAttribute('aria-label', `ฟังเสียงอ่านคำว่า ${item.word}`);
+  audioBtn.textContent = '🔊';
+  audioBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    speakWord(item.word);
+  });
+
+  const unstarBtn = document.createElement('button');
+  unstarBtn.type = 'button';
+  unstarBtn.className = 'btn-fav-unstar';
+  unstarBtn.title = 'ถอนคำศัพท์นี้ออกจากรายการที่บันทึกไว้';
+  unstarBtn.setAttribute('aria-label', `ถอนคำว่า ${item.word} ออกจากรายการที่บันทึกไว้`);
+  unstarBtn.textContent = '⭐';
+  unstarBtn.addEventListener('click', async (e) => {
+    e.stopPropagation();
+    card.classList.add('removing');
+    setTimeout(async () => {
+      profileFavoriteIds = await toggleFavorite(db, currentUid, item.id, profileFavoriteIds);
+      renderFavoriteVocab(profileFavoriteIds);
+      showToast(`ถอนคำว่า "${item.word}" เรียบร้อยแล้ว`);
+    }, 200);
+  });
+
+  actions.append(audioBtn, unstarBtn);
+  header.append(wordWrap, actions);
+
+  const thaiEl = document.createElement('p');
+  thaiEl.className = 'fav-card-thai';
+  thaiEl.textContent = item.thai;
+
+  const exampleEl = document.createElement('p');
+  exampleEl.className = 'fav-card-example';
+  exampleEl.textContent = item.example;
+
+  const meta = document.createElement('div');
+  meta.className = 'fav-card-meta';
+
+  const lvlTag = document.createElement('span');
+  lvlTag.className = 'fav-level-tag';
+  lvlTag.dataset.lvl = item.level;
+  lvlTag.textContent = item.level;
+
+  const catTag = document.createElement('span');
+  catTag.className = 'fav-category-tag';
+  catTag.textContent = item.categoryLabel || item.category;
+
+  meta.append(lvlTag, catTag);
+  card.append(header, thaiEl, exampleEl, meta);
+  return card;
+}
+
 function renderFavoriteVocab(favIds) {
   if (!favVocabGrid) return;
   profileFavoriteIds = favIds || [];
-  const items = getFavoriteVocabItems(profileFavoriteIds);
+  const allSavedItems = getFavoriteVocabItems(profileFavoriteIds);
 
   if (favWordsCounter) {
-    favWordsCounter.textContent = `${items.length} คำ`;
+    favWordsCounter.textContent = `${allSavedItems.length} คำ`;
   }
 
-  if (items.length === 0) {
+  if (allSavedItems.length === 0) {
     if (favVocabEmpty) favVocabEmpty.hidden = false;
+    if (favFilterEmpty) favFilterEmpty.hidden = true;
     favVocabGrid.replaceChildren();
     return;
   }
 
   if (favVocabEmpty) favVocabEmpty.hidden = true;
+
+  const filtered = filterFavorites(allSavedItems, profileFavoriteIds, {
+    level: favLevelFilter,
+    search: favSearchQuery,
+  });
+
   favVocabGrid.replaceChildren();
 
-  for (const item of items) {
-    const card = document.createElement('article');
-    card.className = 'fav-card';
-    card.id = `fav-card-${item.id}`;
-    card.innerHTML = `
-      <div class="fav-card-header">
-        <div class="fav-card-word-wrap">
-          <h3 class="fav-card-word">${item.word}</h3>
-          <span class="fav-card-pos">${item.pos}</span>
-        </div>
-        <div class="fav-card-actions">
-          <button type="button" class="btn-fav-audio" title="ฟังเสียงอ่าน" aria-label="Listen to ${item.word}">
-            🔊
-          </button>
-          <button type="button" class="btn-fav-unstar" title="ถอนคำศัพท์นี้ออกจากรายการที่บันทึกไว้" aria-label="Remove ${item.word} from favorites">
-            ⭐
-          </button>
-        </div>
-      </div>
-      <p class="fav-card-thai">${item.thai}</p>
-      <p class="fav-card-example">${item.example}</p>
-      <div class="fav-card-meta">
-        <span class="fav-level-tag" data-lvl="${item.level}">${item.level}</span>
-        <span class="fav-category-tag">${item.categoryLabel || item.category}</span>
-      </div>
-    `;
+  if (filtered.length === 0) {
+    if (favFilterEmpty) favFilterEmpty.hidden = false;
+    return;
+  }
 
-    const audioBtn = card.querySelector('.btn-fav-audio');
-    if (audioBtn) {
-      audioBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        speakWord(item.word);
-      });
-    }
-
-    const unstarBtn = card.querySelector('.btn-fav-unstar');
-    if (unstarBtn) {
-      unstarBtn.addEventListener('click', async (e) => {
-        e.stopPropagation();
-        card.classList.add('removing');
-        setTimeout(async () => {
-          profileFavoriteIds = await toggleFavorite(db, currentUid, item.id, profileFavoriteIds);
-          renderFavoriteVocab(profileFavoriteIds);
-          showToast(`ถอนคำว่า "${item.word}" เรียบร้อยแล้ว`);
-        }, 200);
-      });
-    }
-
-    favVocabGrid.appendChild(card);
+  if (favFilterEmpty) favFilterEmpty.hidden = true;
+  for (const item of filtered) {
+    favVocabGrid.appendChild(createFavCard(item));
   }
 }
+
+if (favSearchInput) {
+  favSearchInput.addEventListener('input', () => {
+    favSearchQuery = favSearchInput.value || '';
+    renderFavoriteVocab(profileFavoriteIds);
+  });
+}
+
+favLevelPills.forEach((pill) => {
+  pill.addEventListener('click', () => {
+    favLevelFilter = pill.dataset.favLevel || 'all';
+    favLevelPills.forEach((p) => {
+      p.setAttribute('aria-pressed', String(p === pill));
+    });
+    renderFavoriteVocab(profileFavoriteIds);
+  });
+});
 
 let formDirty = false;
 let shownStats = null;
 
 function renderIdentity(user, userDoc) {
   currentUid = user.uid;
+  currentUserDoc = userDoc;
   currentCafeOwned = Array.isArray(userDoc?.cafeOwned) ? userDoc.cafeOwned : [];
   currentCafeEquipped = {
     theme: getThemeKey(userDoc?.cafeEquipped),
@@ -534,6 +662,7 @@ function renderIdentity(user, userDoc) {
       : 'none',
   };
   updateHeroCosmetics();
+  renderDailyGoal();
 
   const heroCoins = document.getElementById('hero-coins');
   if (heroCoins) {
@@ -572,13 +701,13 @@ function renderIdentity(user, userDoc) {
 
   if (heroTierBadge) {
     if (userDoc?.role === 'admin') {
-      heroTierBadge.textContent = '⚙️ ผู้ดูแลระบบ (Admin)';
+      heroTierBadge.textContent = '⚙️ ผู้ดูแลระบบ';
       heroTierBadge.className = 'profile-tier-badge profile-tier-badge--admin';
     } else if (userDoc?.tier === 'full') {
-      heroTierBadge.textContent = '⭐ สมาชิกระดับ Full Tier';
+      heroTierBadge.textContent = '⭐ สมาชิกเต็มรูปแบบ (ครบทุกระดับ)';
       heroTierBadge.className = 'profile-tier-badge profile-tier-badge--full';
     } else {
-      heroTierBadge.textContent = '🌱 สมาชิกระดับ Free Tier';
+      heroTierBadge.textContent = '🌱 สมาชิกเริ่มต้น (เรียนฟรี)';
       heroTierBadge.className = 'profile-tier-badge';
     }
   }
@@ -607,9 +736,9 @@ function renderStats(overview, stageClears, userDoc) {
   const statAttempts = document.getElementById('stat-total-attempts');
   const statCafeScore = document.getElementById('stat-cafe-score');
 
-  if (statStars) statStars.textContent = overview.totalStars;
-  if (statClears) statClears.textContent = overview.totalClears;
-  if (statAttempts) statAttempts.textContent = overview.totalPracticed;
+  if (statStars) statStars.textContent = (overview.totalStars ?? 0).toLocaleString();
+  if (statClears) statClears.textContent = (overview.totalStagesCleared ?? 0).toLocaleString();
+  if (statAttempts) statAttempts.textContent = (overview.totalQuestionsAnswered ?? 0).toLocaleString();
 
   const cafeHighScore = userDoc?.speedCafeStats?.highScore || 0;
   if (statCafeScore) statCafeScore.textContent = cafeHighScore.toLocaleString();
@@ -641,11 +770,16 @@ function renderStats(overview, stageClears, userDoc) {
 if (profileForm) {
   profileForm.addEventListener('input', () => {
     formDirty = true;
+    if (errNickname && !errNickname.hidden && inputNickname?.value.trim()) {
+      errNickname.hidden = true;
+      inputNickname.removeAttribute('aria-invalid');
+    }
   });
   profileForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!currentUid) return;
     if (errNickname) errNickname.hidden = true;
+    inputNickname?.removeAttribute('aria-invalid');
 
     const chosenPrefix = document.querySelector('input[name="profile-prefix"]:checked')?.value || 'น้อง';
     const raw = {
@@ -665,6 +799,7 @@ if (profileForm) {
       if (errors.nickname && errNickname) {
         errNickname.textContent = errors.nickname;
         errNickname.hidden = false;
+        inputNickname?.setAttribute('aria-invalid', 'true');
         inputNickname?.focus();
       }
       return;
@@ -683,7 +818,6 @@ if (profileForm) {
       patchSessionUserDoc(currentUid, updatePayload);
       formDirty = false;
 
-      // Update local hero display
       if (heroDisplayName) heroDisplayName.textContent = cleaned.callName || cleaned.nickname || cleaned.fullName;
       showToast('บันทึกข้อมูลเรียบร้อยแล้ว ✨');
     } catch (err) {
@@ -707,6 +841,9 @@ requireLogin(async (firebaseUser, userDoc) => {
 
     const stageClears = clearsSnap.docs.map((d) => d.data());
     const submissions = subsSnap.docs.map((d) => d.data());
+    latestSubmissions = submissions;
+    renderDailyGoal();
+
     const overview = calculateStudentOverview({ submissions, stageClears });
 
     const stats = { overview, stageClears, cafe: userDoc?.speedCafeStats ?? null };

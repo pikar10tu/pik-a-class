@@ -9,12 +9,12 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600;700&display=swap" />
   <link rel="icon" type="image/png" href="../favicon.png" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
-  <meta name="theme-color" content="#37c871" />
+  <meta name="theme-color" content="#7c3aed" />
   <link rel="stylesheet" href="../styles/tokens.css" />
   <link rel="stylesheet" href="../styles/base.css" />
   <link rel="stylesheet" href="../styles/vocab.css" />
 </head>
-<body>
+<body class="vocab-page">
   <header class="app-header">
     <div class="app-header-inner">
       <a class="app-brand" href="../dashboard.html">
@@ -32,8 +32,12 @@
     <!-- Header Card -->
     <section class="vocab-header-card">
       <div class="vocab-header-titles">
-        <h1>🗂️ คลังคำศัพท์อัจฉริยะ (Vocab Hub)</h1>
-        <p>ท่องศัพท์ A1–B2 และคำศัพท์ชีวิตประจำวัน พร้อมการ์ดคำศัพท์ 3D และมินิเกมตอบคำถาม</p>
+        <div class="vocab-title-row">
+          <span class="vocab-zone-badge">🗂️ คลังคำศัพท์อัจฉริยะ</span>
+          <span id="vocab-mastery-summary" class="vocab-mastery-pill">จำได้แล้ว 0 / 0 คำ</span>
+        </div>
+        <h1>ฝึกท่องศัพท์ & Flashcards 3D</h1>
+        <p class="vocab-header-desc">ท่องศัพท์ A1–B2 ฟังเสียงอ่าน ฝึกทบทวนแบบการ์ด 3D และนำไปเล่นเกมคาเฟ่ได้ทันที</p>
       </div>
       <div class="vocab-cta-group">
         <a href="./cafe.html" class="btn-cafe-hero">
@@ -42,45 +46,93 @@
       </div>
     </section>
 
-    <!-- Filters & Search -->
+    <!-- Compact Filters & Search (Keeps 3D Flashcard Above the Fold on Mobile) -->
     <section class="vocab-controls" aria-label="ตัวกรองและค้นหาคำศัพท์">
-      <div class="vocab-filter-row">
-        <span class="vocab-filter-label">ระดับ:</span>
-        <button type="button" class="chip-btn active" data-level="all">ทั้งหมด</button>
-        <button type="button" class="chip-btn" data-level="A1">A1</button>
-        <button type="button" class="chip-btn" data-level="A2">A2</button>
-        <button type="button" class="chip-btn" data-level="B1">B1</button>
-        <button type="button" class="chip-btn" data-level="B2">B2</button>
-      </div>
-
-      <div class="vocab-filter-row" id="category-filter-row">
-        <span class="vocab-filter-label">หมวดหมู่:</span>
-        <button type="button" class="chip-btn active" data-category="all">ทุกหมวด</button>
-        <button type="button" class="chip-btn chip-fav-filter" data-category="favorites" id="filter-favorites-btn">
-          ⭐ คำที่บันทึกไว้ <span id="fav-filter-count" class="chip-count-pill">(0)</span>
-        </button>
-        <!-- Populated dynamically from categories -->
-      </div>
-
-      <div>
+      <div class="vocab-search-row">
+        <label for="vocab-search" class="sr-only">ค้นหาคำศัพท์ภาษาอังกฤษหรือภาษาไทย</label>
         <input
           type="search"
           id="vocab-search"
           class="vocab-search-input"
-          placeholder="🔍 พิมพ์คำศัพท์ภาษาอังกฤษ หรือความหมายภาษาไทยเพื่อค้นหา..."
+          placeholder="🔍 ค้นหาคำศัพท์อังกฤษ หรือคำแปลภาษาไทย..."
         />
+        <button
+          type="button"
+          id="btn-toggle-filters"
+          class="btn-filter-toggle"
+          aria-expanded="false"
+          aria-controls="vocab-collapsible-filters"
+        >
+          🎛️ หมวดหมู่
+        </button>
+      </div>
+
+      <div class="vocab-strip-group">
+        <div class="vocab-filter-row vocab-filter-strip" aria-label="กรองตามระดับ CEFR">
+          <span class="vocab-filter-label">ระดับ:</span>
+          <button type="button" class="chip-btn active" data-level="all">ทั้งหมด</button>
+          <button type="button" class="chip-btn" data-level="A1">A1</button>
+          <button type="button" class="chip-btn" data-level="A2">A2</button>
+          <button type="button" class="chip-btn" data-level="B1">B1</button>
+          <button type="button" class="chip-btn" data-level="B2">B2</button>
+        </div>
+
+        <div class="vocab-filter-row vocab-filter-strip" id="mastery-filter-row" aria-label="กรองตามสถานะการจำ">
+          <span class="vocab-filter-label">สถานะ:</span>
+          <button type="button" class="chip-btn active" data-mastery="all">ทั้งหมด</button>
+          <button type="button" class="chip-btn" data-mastery="unmastered">ยังไม่แม่น</button>
+          <button type="button" class="chip-btn" data-mastery="known">จำได้แล้ว ✓</button>
+        </div>
+      </div>
+
+      <div id="vocab-collapsible-filters" class="vocab-collapsible-filters">
+        <div class="vocab-filter-row vocab-filter-strip" id="category-filter-row" aria-label="กรองตามหมวดหมู่คำศัพท์">
+          <span class="vocab-filter-label">หมวด:</span>
+          <button type="button" class="chip-btn active" data-category="all">ทุกหมวด</button>
+          <button type="button" class="chip-btn chip-fav-filter" data-category="favorites" id="filter-favorites-btn">
+            ⭐ คำโปรด <span id="fav-filter-count" class="chip-count-pill">(0)</span>
+          </button>
+          <!-- Populated dynamically from categories -->
+        </div>
       </div>
     </section>
 
     <!-- Interactive Flashcard Deck -->
-    <section class="flashcard-deck-section">
-      <div id="flashcard-scene" class="flashcard-scene" aria-label="การ์ดคำศัพท์">
+    <section class="flashcard-deck-section" aria-label="การ์ดฝึกท่องศัพท์ 3 มิติ">
+      <!-- Mastery Progress Bar -->
+      <div class="vocab-progress-wrap">
+        <div class="vocab-progress-meta">
+          <span id="deck-mastery-label">ความแม่นยำในชุดนี้</span>
+          <span id="deck-mastery-ratio">0 / 0 คำ (0%)</span>
+        </div>
+        <div
+          id="vocab-mastery-progressbar"
+          class="vocab-progress-track"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          aria-labelledby="deck-mastery-label"
+        >
+          <div id="vocab-mastery-fill" class="vocab-progress-fill"></div>
+        </div>
+      </div>
+
+      <div
+        id="flashcard-scene"
+        class="flashcard-scene"
+        role="button"
+        tabindex="0"
+        aria-pressed="false"
+        aria-label="การ์ดคำศัพท์ แตะหรือกด Enter หรือ Space เพื่อพลิกดูคำแปล"
+      >
         <div id="flashcard-inner" class="flashcard-inner">
           <!-- Front Face -->
           <div class="flashcard-front">
             <div class="card-top-meta">
               <span id="card-cat-badge" class="card-category-badge">อาหาร & เครื่องดื่ม</span>
               <div class="card-top-actions">
+                <span id="card-mastery-badge" class="card-mastery-badge" hidden>✓ จำได้แล้ว</span>
                 <span id="card-lvl-badge" class="card-level-badge">A1</span>
                 <button type="button" id="btn-fav-card-front" class="btn-fav-card" title="บันทึกคำที่ชอบ / ทบทวน" aria-label="บันทึกคำที่ชอบ / ทบทวน">
                   <span class="fav-star-icon">☆</span>
@@ -92,10 +144,10 @@
               <span id="card-pos" class="card-pos-tag">adj.</span>
             </div>
             <div class="card-bottom-hint">
-              <button type="button" id="btn-audio-front" class="btn-tts" title="ฟังเสียงอ่าน">
-                🔊 ฟังเสียงอ่าน
+              <button type="button" id="btn-audio-front" class="btn-tts" title="ฟังเสียงอ่านคำศัพท์">
+                🔊 ฟังเสียงคำศัพท์
               </button>
-              <span>• แตะที่การ์ดเพื่อดูคำแปล 🔄</span>
+              <span class="card-flip-cue">• แตะการ์ดเพื่อพลิก 🔄</span>
             </div>
           </div>
 
@@ -104,16 +156,27 @@
             <div class="card-top-meta">
               <span id="card-cat-badge-back" class="card-category-badge">อาหาร & เครื่องดื่ม</span>
               <div class="card-top-actions">
-                <span class="card-level-badge" style="background: #e2e8f0; color: #475569;">ความหมาย</span>
+                <span class="card-meaning-pill">ความหมาย</span>
                 <button type="button" id="btn-fav-card-back" class="btn-fav-card" title="บันทึกคำที่ชอบ / ทบทวน" aria-label="บันทึกคำที่ชอบ / ทบทวน">
                   <span class="fav-star-icon">☆</span>
                 </button>
               </div>
             </div>
-            <div>
+            <div class="card-back-body">
               <p id="card-thai" class="card-thai-meaning">อร่อย</p>
               <div class="card-example-box">
-                <p id="card-example-en" class="card-example-en">This homemade soup is very delicious.</p>
+                <div class="card-example-header">
+                  <p id="card-example-en" class="card-example-en">This homemade soup is very delicious.</p>
+                  <button
+                    type="button"
+                    id="btn-audio-example"
+                    class="btn-tts btn-tts-example"
+                    title="ฟังเสียงประโยคตัวอย่าง"
+                    aria-label="ฟังเสียงประโยคตัวอย่าง"
+                  >
+                    🔊 ฟังประโยค
+                  </button>
+                </div>
                 <p id="card-example-th" class="card-example-th">ซุปทำเองถ้วยนี้อร่อยมาก</p>
               </div>
             </div>
@@ -126,27 +189,45 @@
 
       <!-- Deck Controls -->
       <div class="deck-controls">
-        <button type="button" id="btn-prev-card" class="deck-nav-btn" title="คำก่อนหน้า">◀</button>
-        <span id="card-counter">1 / 45 คำ</span>
-        <button type="button" id="btn-next-card" class="deck-nav-btn" title="คำถัดไป">▶</button>
-        <button type="button" id="btn-shuffle-deck" class="chip-btn" style="margin-left: 8px;">
-          🔀 สุ่มทั้งหมด
+        <button type="button" id="btn-prev-card" class="deck-nav-btn" title="คำก่อนหน้า" aria-label="คำก่อนหน้า">◀</button>
+        <span id="card-counter" class="card-counter-text">1 / 45 คำ</span>
+        <button type="button" id="btn-next-card" class="deck-nav-btn" title="คำถัดไป" aria-label="คำถัดไป">▶</button>
+        <button type="button" id="btn-shuffle-deck" class="chip-btn chip-shuffle-btn">
+          🔀 สุ่มการ์ด
+        </button>
+      </div>
+
+      <!-- Self-Check Mastery Buttons -->
+      <div class="mastery-action-row" aria-label="ประเมินการจำคำศัพท์">
+        <button type="button" id="btn-mark-review" class="btn-mastery btn-mastery-review">
+          ทบทวนอีก ↻
+        </button>
+        <button type="button" id="btn-mark-known" class="btn-mastery btn-mastery-known">
+          จำได้แล้ว ✓
         </button>
       </div>
     </section>
 
     <!-- Grid View Section -->
     <section class="vocab-grid-section">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-3);">
-        <h2 style="font-size: 1.125rem; font-weight: 600; margin: 0; color: #1e293b;">
-          📋 คำศัพท์ในหมวดนี้ (<span id="total-words-count">0</span> คำ)
+      <div class="vocab-grid-toolbar">
+        <h2 class="vocab-grid-heading">
+          📋 คำศัพท์ในชุดนี้ (<span id="total-words-count">0</span> คำ)
         </h2>
+        <span id="grid-showing-count" class="grid-showing-count"></span>
       </div>
       <div id="vocab-grid" class="vocab-grid">
-        <!-- Dynamically rendered word cards -->
+        <!-- Dynamically rendered paginated word cards -->
+      </div>
+      <div id="vocab-grid-pagination" class="vocab-grid-pagination" hidden>
+        <button type="button" id="btn-load-more-grid" class="btn-ghost btn-load-more">
+          โหลดเพิ่ม
+        </button>
       </div>
     </section>
   </main>
+
+  <div id="vocab-live" class="sr-only" aria-live="polite"></div>
 
   <!-- Modal สำหรับระดับคำศัพท์ที่ยังไม่ปลดล็อก -->
   <dialog id="lock-dialog" class="modal-dialog" closedby="any" aria-labelledby="lock-dialog-title">
@@ -155,7 +236,7 @@
         <span id="lock-dialog-badge" class="lock-dialog-badge">🔒 ระดับนี้ยังไม่ได้เปิด</span>
         <button id="lock-dialog-close-x" type="button" class="btn-close-circle" aria-label="ปิด">✕</button>
       </div>
-      <div id="lock-dialog-icon" class="lock-dialog-icon">🔒✨</div>
+      <div id="lock-dialog-icon" class="lock-dialog-icon" aria-hidden="true">🔒✨</div>
       <h2 id="lock-dialog-title" class="lock-dialog-title">คำศัพท์ระดับนี้ยังไม่ได้เปิดนะครับ</h2>
       <div id="lock-dialog-body" class="lock-dialog-body">
         <p id="lock-dialog-text">ข้อความชวนปลดล็อก</p>
@@ -167,7 +248,7 @@
         <a id="lock-fb-btn" class="btn-fb-contact" href="https://www.facebook.com/search/top?q=Pik%20Prawich" target="_blank" rel="noopener noreferrer">
           📘 ทัก Facebook: Pik Prawich
         </a>
-        <button id="lock-dialog-close" type="button" class="btn-ghost" style="padding: 10px; cursor: pointer; border: none; background: transparent; color: #64748b;">
+        <button id="lock-dialog-close" type="button" class="btn-ghost btn-lock-dismiss">
           เข้าใจแล้ว กลับไปดูคำศัพท์เดิม
         </button>
       </div>

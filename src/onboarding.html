@@ -12,31 +12,99 @@
   <meta name="theme-color" content="#37c871" />
   <link rel="stylesheet" href="./styles/tokens.css" />
   <link rel="stylesheet" href="./styles/base.css" />
+  <style>
+    .onboarding-main {
+      max-width: 560px;
+      padding: clamp(16px, 4vw, 32px) var(--space-3) var(--space-6);
+    }
+
+    .onboarding-card {
+      border-color: var(--zone-learn-border);
+      border-bottom: 5px solid #86efac;
+      padding: clamp(22px, 4vw, 32px) clamp(18px, 4vw, 28px);
+    }
+
+    .onboarding-mascot-wrap {
+      margin-bottom: var(--space-2);
+    }
+
+    .onboarding-prefix-label {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .onboarding-prefix-hint {
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+      margin-top: 6px;
+      display: block;
+    }
+
+    .onboarding-form {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .onboarding-card .form-group input,
+    .onboarding-card .form-group select {
+      border: 1.5px solid var(--color-border-strong);
+      background: var(--surface-subtle);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .onboarding-card .form-group input:focus,
+    .onboarding-card .form-group select:focus {
+      background: var(--surface-card);
+      border-color: var(--zone-learn);
+    }
+
+    .onboarding-card .form-group-check input {
+      accent-color: var(--zone-learn);
+    }
+  </style>
 </head>
 <body class="onboarding-page">
   <main class="onboarding-main">
     <div class="onboarding-card">
-      <div class="login-mascot-wrapper" style="margin-bottom: var(--space-2);">
+      <div class="login-mascot-wrapper onboarding-mascot-wrap">
         <div class="mascot-speech">ยินดีต้อนรับสู่ Pik a Class! 🌱</div>
-        <div class="mascot-halo"></div>
-        <img id="mascot" class="login-mascot" src="./mascot/normal.webp" width="100" height="143" alt="น้องหยกยิ้มต้อนรับ" onerror="this.onerror=null; this.src='./mascot/normal.png';" />
+        <div class="mascot-halo" aria-hidden="true"></div>
+        <img
+          id="mascot"
+          class="login-mascot"
+          src="./mascot/normal.webp"
+          width="100"
+          height="143"
+          alt="น้องหยกยิ้มต้อนรับ"
+          onerror="this.onerror=null; this.src='./mascot/normal.png';"
+        />
       </div>
 
       <h1 class="onboarding-title">มาแนะนำตัวกันก่อนนะ ✨</h1>
       <p class="onboarding-subtitle">กรอกข้อมูลเพื่อสร้างโปรไฟล์และเริ่มตะลุยด่านภาษาอังกฤษไปด้วยกัน</p>
 
-      <form id="onboarding-form" novalidate>
+      <form id="onboarding-form" class="onboarding-form" novalidate>
         <div class="form-group">
           <label for="fullName">ชื่อจริง - นามสกุล <span class="required-star">*</span></label>
-          <input type="text" id="fullName" name="fullName" placeholder="เช่น สมชาย ใจดี" autocomplete="name" />
-          <span class="field-error" data-error-for="fullName"></span>
+          <input
+            type="text"
+            id="fullName"
+            name="fullName"
+            placeholder="เช่น สมชาย ใจดี"
+            autocomplete="name"
+            enterkeyhint="next"
+            aria-describedby="err-fullName"
+            required
+          />
+          <span id="err-fullName" class="field-error" data-error-for="fullName" role="alert"></span>
         </div>
 
         <div class="form-group">
-          <label class="form-label" style="display: block; margin-bottom: 6px;">
+          <span id="prefix-group-label" class="form-label onboarding-prefix-label">
             คำนำหน้าชื่อที่ให้ครูและน้องหยกเรียก <span class="required-star">*</span>
-          </label>
-          <div class="prefix-choice-row" role="radiogroup" aria-label="เลือกคำนำหน้าชื่อ">
+          </span>
+          <div class="prefix-choice-row" role="radiogroup" aria-labelledby="prefix-group-label">
             <label class="prefix-choice-label">
               <input type="radio" name="prefix" value="น้อง" checked class="prefix-radio" />
               <span class="prefix-btn">🌱 น้อง</span>
@@ -46,50 +114,85 @@
               <span class="prefix-btn">⭐ พี่</span>
             </label>
           </div>
-          <span class="optional-hint" style="font-size: 0.75rem; color: #64748b; margin-top: 4px; display: block;">
+          <span class="optional-hint onboarding-prefix-hint">
             (คุณสามารถเปลี่ยนเป็น "น้อง" หรือ "พี่" ได้ตลอดเวลาในหน้าโปรไฟล์)
           </span>
         </div>
 
         <div class="form-group">
           <label for="nickname">ชื่อเล่น <span class="required-star">*</span></label>
-          <input type="text" id="nickname" name="nickname" placeholder="เช่น กานต์, ชาย, กัส" autocomplete="nickname" />
-          <span class="field-error" data-error-for="nickname"></span>
+          <input
+            type="text"
+            id="nickname"
+            name="nickname"
+            placeholder="เช่น กานต์, ชาย, กัส"
+            autocomplete="nickname"
+            enterkeyhint="next"
+            aria-describedby="err-nickname"
+            required
+          />
+          <span id="err-nickname" class="field-error" data-error-for="nickname" role="alert"></span>
         </div>
 
         <div class="form-group">
           <label for="grade">ช่วงชั้น / กลุ่มผู้เรียน <span class="required-star">*</span></label>
-          <select id="grade" name="grade">
+          <select id="grade" name="grade" aria-describedby="err-grade" required>
             <option value="">-- เลือกช่วงชั้น --</option>
           </select>
-          <span class="field-error" data-error-for="grade"></span>
+          <span id="err-grade" class="field-error" data-error-for="grade" role="alert"></span>
         </div>
 
         <div class="form-group">
           <label for="school">โรงเรียน / หน่วยงาน <span class="required-star" id="school-required-mark">*</span></label>
-          <input type="text" id="school" name="school" placeholder="เช่น โรงเรียนสาธิตฯ (สำหรับวัยทำงานไม่ต้องระบุ)" />
-          <span class="field-error" data-error-for="school"></span>
+          <input
+            type="text"
+            id="school"
+            name="school"
+            placeholder="เช่น โรงเรียนสาธิตฯ (สำหรับวัยทำงานไม่ต้องระบุ)"
+            enterkeyhint="next"
+            aria-describedby="err-school"
+          />
+          <span id="err-school" class="field-error" data-error-for="school" role="alert"></span>
         </div>
 
         <div class="form-group">
           <label for="phone">เบอร์โทรศัพท์ <span class="required-star">*</span></label>
-          <input type="tel" id="phone" name="phone" placeholder="เช่น 0812345678 (เบอร์น้องหรือของผู้ปกครอง)" autocomplete="tel" />
-          <span class="field-error" data-error-for="phone"></span>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            placeholder="เช่น 0812345678 (เบอร์น้องหรือของผู้ปกครอง)"
+            inputmode="tel"
+            autocomplete="tel"
+            enterkeyhint="next"
+            aria-describedby="err-phone"
+            required
+          />
+          <span id="err-phone" class="field-error" data-error-for="phone" role="alert"></span>
         </div>
 
         <div class="form-group">
           <label for="lineId">LINE ID <span class="optional-hint">(ถ้ามี)</span></label>
-          <input type="text" id="lineId" name="lineId" placeholder="เช่น pik_official" />
+          <input
+            type="text"
+            id="lineId"
+            name="lineId"
+            placeholder="เช่น pik_official"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            enterkeyhint="done"
+          />
         </div>
 
-        <section class="consent-box" id="consent-box"></section>
+        <section class="consent-box" id="consent-box" aria-label="ข้อตกลงและนโยบายความเป็นส่วนตัว"></section>
 
         <div class="form-group form-group-check">
           <label for="consent">
-            <input type="checkbox" id="consent" name="consent" />
+            <input type="checkbox" id="consent" name="consent" aria-describedby="err-consent" />
             <span id="consent-label"></span>
           </label>
-          <span class="field-error" data-error-for="consent"></span>
+          <span id="err-consent" class="field-error" data-error-for="consent" role="alert"></span>
         </div>
 
         <button type="submit" class="btn-chunky onboarding-submit-btn">
