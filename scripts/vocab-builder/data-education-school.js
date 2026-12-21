@@ -1,6 +1,6 @@
 export const educationSchoolVocab = [
   // ==========================================
-  // LEVEL A1: 30 WORDS (Beginner / Elementary)
+  // LEVEL A1: 32 WORDS (Beginner / Elementary)
   // ==========================================
   {
     id: "v_a1_edu_01",
@@ -10,7 +10,7 @@ export const educationSchoolVocab = [
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
     thai: "โรงเรียน",
-    alternatives: ["โรงพยาบาล", "สถานีรถไฟ", "ห้างสรรพสินค้า"],
+    alternatives: ["โรงพยาบาล", "สถานีรถไฟ", "ตลาดนัด"],
     example: "Children walk happily to their local neighborhood school every morning.",
     exampleThai: "เด็กๆ เดินไปโรงเรียนในละแวกบ้านอย่างมีความสุขในทุกเช้า"
   },
@@ -22,7 +22,7 @@ export const educationSchoolVocab = [
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
     thai: "ชั้นเรียน",
-    alternatives: ["สนามเด็กเล่น", "โรงอาหาร", "ห้องสมุด"],
+    alternatives: ["โรงอาหาร", "ห้องสมุด", "สนามกีฬา"],
     example: "Our English class begins promptly at nine o'clock every Monday.",
     exampleThai: "ชั้นเรียนภาษาอังกฤษของเราเริ่มต้นตรงเวลาตอนเก้าโมงเช้าในทุกวันจันทร์"
   },
@@ -33,10 +33,10 @@ export const educationSchoolVocab = [
     level: "A1",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "ครูผู้สอน",
-    alternatives: ["นักเรียน", "ภารโรง", "คนขับรถโรงเรียน"],
+    thai: "คุณครู",
+    alternatives: ["นักเรียน", "ภารโรง", "ผู้ปกครอง"],
     example: "The kind science teacher showed pupils how seeds germinate in moist soil.",
-    exampleThai: "ครูผู้สอนวิทยาศาสตร์ใจดีสาธิตให้นักเรียนดูว่าเมล็ดพืชงอกในดินชื้นอย่างไร"
+    exampleThai: "คุณครูวิทยาศาสตร์ใจดีสาธิตให้นักเรียนดูว่าเมล็ดพืชงอกในดินชื้นอย่างไร"
   },
   {
     id: "v_a1_edu_04",
@@ -46,7 +46,7 @@ export const educationSchoolVocab = [
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
     thai: "นักเรียน",
-    alternatives: ["ผู้ปกครอง", "ครูใหญ่", "พนักงานขับรถ"],
+    alternatives: ["คุณครู", "ครูใหญ่", "ผู้ปกครอง"],
     example: "Every diligent student listened attentively to the morning grammar lesson.",
     exampleThai: "นักเรียนที่ขยันทุกคนตั้งใจฟังบทเรียนไวยากรณ์ช่วงเช้าอย่างจดจ่อ"
   },
@@ -57,10 +57,10 @@ export const educationSchoolVocab = [
     level: "A1",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "หนังสือเรียน",
-    alternatives: ["สมุดวาดภาพ", "กล่องดินสอ", "กระดานชนวน"],
+    thai: "หนังสือ",
+    alternatives: ["สมุดจด", "ดินสอ", "กระเป๋า"],
     example: "Please turn to page twenty-five of your English reader book.",
-    exampleThai: "กรุณาเปิดไปที่หน้ายี่สิบห้าของหนังสือเรียนการอ่านภาษาอังกฤษของคุณ"
+    exampleThai: "กรุณาเปิดไปที่หน้ายี่สิบห้าของหนังสืออ่านภาษาอังกฤษของคุณ"
   },
   {
     id: "v_a1_edu_06",
@@ -69,10 +69,10 @@ export const educationSchoolVocab = [
     level: "A1",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "สมุดจดบันทึก",
-    alternatives: ["กระดาษทด", "แฟ้มเอกสาร", "ซองจดหมาย"],
+    thai: "สมุดจด",
+    alternatives: ["แฟ้มงาน", "กระดาษ", "หนังสือ"],
     example: "She jotted down the teacher's vocabulary definitions in her notebook.",
-    exampleThai: "เธอจดคำนิยามคำศัพท์ของครูลงในสมุดจดบันทึกของเธอ"
+    exampleThai: "เธอจดคำนิยามคำศัพท์ของครูลงในสมุดจดของเธอ"
   },
   {
     id: "v_a1_edu_07",
@@ -81,8 +81,8 @@ export const educationSchoolVocab = [
     level: "A1",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "ดินสอไม้",
-    alternatives: ["ปากกาหมึกซึม", "สีเทียน", "พู่กันระบายสี"],
+    thai: "ดินสอ",
+    alternatives: ["ปากกา", "สีเทียน", "พู่กัน"],
     example: "Sharpen your wooden pencil before drawing geometric shapes.",
     exampleThai: "เหลาดินสอไม้ของคุณให้แหลมก่อนวาดรูปทรงเรขาคณิต"
   },
@@ -93,10 +93,10 @@ export const educationSchoolVocab = [
     level: "A1",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "ปากกาหมึก",
-    alternatives: ["ดินสอไม้", "ไม้บรรทัด", "ยางลบ"],
+    thai: "ปากกา",
+    alternatives: ["ดินสอ", "ยางลบ", "ไม้บรรทัด"],
     example: "Please write your full name at the top of the test paper using a blue pen.",
-    exampleThai: "กรุณาเขียนชื่อ-นามสกุลของคุณที่ด้านบนของกระดาษข้อสอบด้วยปากกาหมึกสีน้ำเงิน"
+    exampleThai: "กรุณาเขียนชื่อ-นามสกุลของคุณที่ด้านบนของกระดาษข้อสอบด้วยปากกาสีน้ำเงิน"
   },
   {
     id: "v_a1_edu_09",
@@ -105,10 +105,10 @@ export const educationSchoolVocab = [
     level: "A1",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "ไม้บรรทัดวัด",
-    alternatives: ["วงเวียน", "กบเหลาดินสอ", "กรรไกรตัดกระดาษ"],
+    thai: "ไม้บรรทัด",
+    alternatives: ["วงเวียน", "กรรไกร", "กบเหลา"],
     example: "Use a straight plastic ruler to draw a neat line across the paper.",
-    exampleThai: "ใช้ไม้บรรทัดวัดพลาสติกตรงขีดเส้นอย่างเป็นระเบียบข้ามหน้ากระดาษ"
+    exampleThai: "ใช้ไม้บรรทัดพลาสติกตรงขีดเส้นอย่างเป็นระเบียบข้ามหน้ากระดาษ"
   },
   {
     id: "v_a1_edu_10",
@@ -117,10 +117,10 @@ export const educationSchoolVocab = [
     level: "A1",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "ยางลบดินสอ",
-    alternatives: ["น้ำยาลบคำผิด", "เทปกาว", "คลิปหนีบกระดาษ"],
+    thai: "ยางลบ",
+    alternatives: ["เทปกาว", "คลิปหนีบ", "ปากกา"],
     example: "He rubbed out the spelling mistake cleanly using a soft rubber eraser.",
-    exampleThai: "เขาลบคำสะกดที่ผิดออกอย่างสะอาดโดยใช้ยางลบดินสอเนื้อนุ่ม"
+    exampleThai: "เขาลบคำสะกดที่ผิดออกอย่างสะอาดโดยใช้ยางลบเนื้อนุ่ม"
   },
   {
     id: "v_a1_edu_11",
@@ -129,10 +129,10 @@ export const educationSchoolVocab = [
     level: "A1",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "โต๊ะนักเรียน",
-    alternatives: ["ตู้เก็บเอกสาร", "กระดานไวท์บอร์ด", "ชั้นวางหนังสือ"],
+    thai: "โต๊ะเรียน",
+    alternatives: ["ตู้เอกสาร", "ชั้นหนังสือ", "กระดานดำ"],
     example: "Keep your school study desk tidy and free of food wrappers.",
-    exampleThai: "จัดโต๊ะนักเรียนสำหรับเรียนหนังสือของคุณให้เป็นระเบียบและไม่มีเศษซองขนม"
+    exampleThai: "จัดโต๊ะเรียนของคุณให้เป็นระเบียบและไม่มีเศษซองขนม"
   },
   {
     id: "v_a1_edu_12",
@@ -141,10 +141,10 @@ export const educationSchoolVocab = [
     level: "A1",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "เก้าอี้เรียน",
-    alternatives: ["โต๊ะครู", "ม้านั่งยาว", "พรมปูพื้น"],
+    thai: "เก้าอี้",
+    alternatives: ["โต๊ะครู", "ม้านั่ง", "พรมปูพื้น"],
     example: "Please tuck your wooden chair under the desk before leaving the classroom.",
-    exampleThai: "กรุณาเลื่อนเก้าอี้เรียนไม้เก็บใต้โต๊ะก่อนออกจากห้องเรียน"
+    exampleThai: "กรุณาเลื่อนเก้าอี้ไม้เก็บใต้โต๊ะก่อนออกจากห้องเรียน"
   },
   {
     id: "v_a1_edu_13",
@@ -153,8 +153,8 @@ export const educationSchoolVocab = [
     level: "A1",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "ห้องเรียน",
-    alternatives: ["ทางเดินระเบียง", "โรงอาหาร", "ลานเข้าแถว"],
+    thai: "ห้อง",
+    alternatives: ["ระเบียง", "สนาม", "บันได"],
     example: "Our primary classroom is bright, airy, and decorated with colorful maps.",
     exampleThai: "ห้องเรียนชั้นประถมของเราสว่าง โปร่งสบาย และตกแต่งด้วยแผนที่สีสันสดใส"
   },
@@ -165,10 +165,10 @@ export const educationSchoolVocab = [
     level: "A1",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "อ่านหนังสือ",
-    alternatives: ["เขียนตามคำบอก", "วาดภาพประกอบ", "ระบายสี"],
+    thai: "อ่าน",
+    alternatives: ["เขียน", "วาดรูป", "ระบายสี"],
     example: "Primary pupils read short English fables aloud every morning.",
-    exampleThai: "นักเรียนชั้นประถมศึกษาอ่านหนังสือนิทานอีสปภาษาอังกฤษสั้นๆ ออกเสียงทุกเช้า"
+    exampleThai: "นักเรียนชั้นประถมศึกษาอ่านนิทานอีสปภาษาอังกฤษสั้นๆ ออกเสียงทุกเช้า"
   },
   {
     id: "v_a1_edu_15",
@@ -177,10 +177,10 @@ export const educationSchoolVocab = [
     level: "A1",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "เขียนบทความ",
-    alternatives: ["อ่านออกเสียง", "ท่องจำ", "ฉีกกระดาษ"],
+    thai: "เขียน",
+    alternatives: ["อ่าน", "ท่องจำ", "วาดรูป"],
     example: "Students write a short journal entry about their weekend activities.",
-    exampleThai: "นักเรียนเขียนบทความบันทึกประจำวันสั้นๆ เกี่ยวกับกิจกรรมช่วงสุดสัปดาห์"
+    exampleThai: "นักเรียนเขียนบันทึกประจำวันสั้นๆ เกี่ยวกับกิจกรรมช่วงสุดสัปดาห์"
   },
   {
     id: "v_a1_edu_16",
@@ -189,10 +189,10 @@ export const educationSchoolVocab = [
     level: "A1",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "เรียนรู้ทักษะใหม่",
-    alternatives: ["ลืมเลือน", "ละทิ้ง", "ปฏิเสธความรู้"],
+    thai: "เรียนรู้",
+    alternatives: ["หลงลืม", "ละทิ้ง", "เลิกเรียน"],
     example: "Children learn how to tell the time using an interactive wooden clock.",
-    exampleThai: "เด็กๆ เรียนรู้ทักษะใหม่ในการดูเวลาโดยใช้นาฬิกาไม้จำลองแบบมีปฏิสัมพันธ์"
+    exampleThai: "เด็กๆ เรียนรู้วิธีดูเวลาโดยใช้นาฬิกาไม้จำลอง"
   },
   {
     id: "v_a1_edu_17",
@@ -201,10 +201,10 @@ export const educationSchoolVocab = [
     level: "A1",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "ศึกษาทบทวน",
-    alternatives: ["เล่นซน", "นอนหลับ", "ออกไปวิ่งเล่น"],
+    thai: "เรียน",
+    alternatives: ["เล่นซน", "นอนหลับ", "วิ่งเล่น"],
     example: "I study English vocabulary for thirty minutes before bedtime every evening.",
-    exampleThai: "ฉันศึกษาทบทวนคำศัพท์ภาษาอังกฤษวันละสามสิบนาทีก่อนนอนทุกคืน"
+    exampleThai: "ฉันเรียนทบทวนคำศัพท์ภาษาอังกฤษวันละสามสิบนาทีก่อนนอนทุกคืน"
   },
   {
     id: "v_a1_edu_18",
@@ -213,10 +213,10 @@ export const educationSchoolVocab = [
     level: "A1",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "วาดรูปภาพ",
-    alternatives: ["ตัดกระดาษ", "ฉีกกระดาษ", "พิมพ์ตัวหนังสือ"],
+    thai: "วาดรูป",
+    alternatives: ["ตัดกระดาษ", "พิมพ์งาน", "ระบายสี"],
     example: "In art period, pupils draw pictures of their pets and families.",
-    exampleThai: "ในชั่วโมงศิลปะ นักเรียนวาดรูปภาพสัตว์เลี้ยงและครอบครัวของพวกเขา"
+    exampleThai: "ในชั่วโมงศิลปะ นักเรียนวาดรูปสัตว์เลี้ยงและครอบครัวของพวกเขา"
   },
   {
     id: "v_a1_edu_19",
@@ -225,10 +225,10 @@ export const educationSchoolVocab = [
     level: "A1",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "แบบทดสอบย่อย",
-    alternatives: ["การบ้านประจำสัปดาห์", "การเล่นเกม", "การเข้าแถวเคารพธงชาติ"],
+    thai: "ข้อสอบ",
+    alternatives: ["การบ้าน", "ใบงาน", "เกมฝึกสมอง"],
     example: "We took a ten-question spelling test on common fruit names.",
-    exampleThai: "พวกเราทำแบบทดสอบย่อยการสะกดคำสิบข้อเกี่ยวกับชื่อผลไม้ทั่วไป"
+    exampleThai: "พวกเราทำข้อสอบการสะกดคำสิบข้อเกี่ยวกับชื่อผลไม้ทั่วไป"
   },
   {
     id: "v_a1_edu_20",
@@ -237,10 +237,10 @@ export const educationSchoolVocab = [
     level: "A1",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "เพื่อนร่วมชั้นเรียน",
-    alternatives: ["คนแปลกหน้า", "อาจารย์ใหญ่", "เจ้าหน้าที่รักษาความปลอดภัย"],
+    thai: "เพื่อน",
+    alternatives: ["คนแปลกหน้า", "ครูใหญ่", "ภารโรง"],
     example: "She plays jump rope with her best friend during morning recess.",
-    exampleThai: "เธอเล่นกระโดดเชือกกับเพื่อนร่วมชั้นเรียนคนสนิทช่วงพักเบรกตอนเช้า"
+    exampleThai: "เธอเล่นกระโดดเชือกกับเพื่อนสนิทช่วงพักเบรกตอนเช้า"
   },
   {
     id: "v_a1_edu_21",
@@ -249,10 +249,10 @@ export const educationSchoolVocab = [
     level: "A1",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "กระดานดำหน้าห้อง",
-    alternatives: ["ประตูห้อง", "หน้าต่างกระจก", "พื้นกระเบื้อง"],
+    thai: "กระดาน",
+    alternatives: ["ประตู", "หน้าต่าง", "ผนังห้อง"],
     example: "The teacher wrote the new vocabulary words on the green blackboard.",
-    exampleThai: "คุณครูเขียนคำศัพท์ใหม่ลงบนกระดานดำหน้าห้องสีเขียว"
+    exampleThai: "คุณครูเขียนคำศัพท์ใหม่ลงบนกระดานดำสีเขียว"
   },
   {
     id: "v_a1_edu_22",
@@ -261,10 +261,10 @@ export const educationSchoolVocab = [
     level: "A1",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "กริ่งสัญญาณโรงเรียน",
-    alternatives: ["เสียงนกหวีด", "แตรรถยนต์", "เสียงนาฬิกาปลุก"],
+    thai: "กริ่ง",
+    alternatives: ["นกหวีด", "แตรรถ", "นาฬิกา"],
     example: "The school bell rang loudly to announce the start of lunchtime.",
-    exampleThai: "กริ่งสัญญาณโรงเรียนดังขึ้นอย่างกึกก้องเพื่อประกาศการเริ่มต้นเวลาอาหารกลางวัน"
+    exampleThai: "กริ่งโรงเรียนดังขึ้นเพื่อบอกเวลาพักกลางวัน"
   },
   {
     id: "v_a1_edu_23",
@@ -273,8 +273,8 @@ export const educationSchoolVocab = [
     level: "A1",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "กระเป๋านักเรียน",
-    alternatives: ["กล่องดินสอ", "ถุงพลาสติก", "แฟ้มเอกสาร"],
+    thai: "กระเป๋า",
+    alternatives: ["กล่องดินสอ", "แฟ้มงาน", "ถุงผ้า"],
     example: "Pack your notebooks, pencils, and water tumbler into your school bag.",
     exampleThai: "เก็บสมุดจด ดินสอ และแก้วน้ำลงในกระเป๋านักเรียนของคุณ"
   },
@@ -285,10 +285,10 @@ export const educationSchoolVocab = [
     level: "A1",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "คำถามข้อสงสัย",
-    alternatives: ["คำตอบที่ถูกต้อง", "บทสรุป", "หัวข้อรายงาน"],
+    thai: "คำถาม",
+    alternatives: ["คำตอบ", "บทสรุป", "หัวข้อ"],
     example: "Raise your hand politely if you have a question about the math exercise.",
-    exampleThai: "ยกมือขึ้นอย่างสุภาพหากคุณมีคำถามข้อสงสัยเกี่ยวกับแบบฝึกหัดคณิตศาสตร์"
+    exampleThai: "ยกมือขึ้นอย่างสุภาพหากคุณมีคำถามเกี่ยวกับแบบฝึกหัดคณิตศาสตร์"
   },
   {
     id: "v_a1_edu_25",
@@ -297,10 +297,10 @@ export const educationSchoolVocab = [
     level: "A1",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "คำตอบที่ถูกต้อง",
-    alternatives: ["คำถามยาก", "ตัวเลือกหลอก", "โจทย์ปัญหา"],
+    thai: "คำตอบ",
+    alternatives: ["คำถาม", "โจทย์", "ตัวเลือก"],
     example: "Write your final answer clearly in the space provided on the worksheet.",
-    exampleThai: "เขียนคำตอบที่ถูกต้องของคุณอย่างชัดเจนในช่องว่างที่จัดไว้บนใบงาน"
+    exampleThai: "เขียนคำตอบของคุณอย่างชัดเจนในช่องว่างบนใบงาน"
   },
   {
     id: "v_a1_edu_26",
@@ -309,10 +309,10 @@ export const educationSchoolVocab = [
     level: "A1",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "บทเรียนประจำวัน",
-    alternatives: ["เวลาพักผ่อน", "การสอบไล่", "วันหยุดราชการ"],
+    thai: "บทเรียน",
+    alternatives: ["เวลาพัก", "วันหยุด", "การสอบ"],
     example: "Today's history lesson focused on ancient Sukhothai kingdom monuments.",
-    exampleThai: "บทเรียนประจำวันวิชาประวัติศาสตร์ของวันนี้เน้นไปที่โบราณสถานแห่งอาณาจักรสุโขทัย"
+    exampleThai: "บทเรียนวิชาประวัติศาสตร์วันนี้เน้นเรื่องโบราณสถานอาณาจักรสุโขทัย"
   },
   {
     id: "v_a1_edu_27",
@@ -321,10 +321,10 @@ export const educationSchoolVocab = [
     level: "A1",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "การบ้านแบบฝึกหัด",
-    alternatives: ["เกมคอมพิวเตอร์", "การซ้อมกีฬา", "การดูการ์ตูน"],
+    thai: "การบ้าน",
+    alternatives: ["เกมสนุก", "ซ้อมกีฬา", "การ์ตูน"],
     example: "Always finish your math homework before watching television in the evening.",
-    exampleThai: "ทำการบ้านแบบฝึกหัดวิชาคณิตศาสตร์ให้เสร็จเสมอก่อนดูโทรทัศน์ในตอนเย็น"
+    exampleThai: "ทำการบ้านวิชาคณิตศาสตร์ให้เสร็จเสมอก่อนดูโทรทัศน์ในตอนเย็น"
   },
   {
     id: "v_a1_edu_28",
@@ -333,10 +333,10 @@ export const educationSchoolVocab = [
     level: "A1",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "วิชาคณิตศาสตร์",
-    alternatives: ["วิชาศิลปะ", "วิชาดนตรี", "วิชาพลศึกษา"],
+    thai: "คณิตศาสตร์",
+    alternatives: ["ศิลปะ", "ดนตรี", "พลศึกษา"],
     example: "We practiced adding and subtracting two-digit numbers in math class.",
-    exampleThai: "พวกเราฝึกบวกและลบเลขสองหลักในคาบวิชาคณิตศาสตร์"
+    exampleThai: "พวกเราฝึกบวกและลบเลขสองหลักในคาบคณิตศาสตร์"
   },
   {
     id: "v_a1_edu_29",
@@ -345,10 +345,10 @@ export const educationSchoolVocab = [
     level: "A1",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "วิชาศิลปะสร้างสรรค์",
-    alternatives: ["วิชาวิทยาศาสตร์", "วิชาคณิตศาสตร์", "วิชาภาษาไทย"],
+    thai: "ศิลปะ",
+    alternatives: ["วิทย์", "คณิต", "ภาษาไทย"],
     example: "Children used watercolors to paint cheerful tropical fish during art hour.",
-    exampleThai: "เด็กๆ ใช้สีน้ำระบายรูปปลาเมืองร้อนแสนสดใสในชั่วโมงวิชาศิลปะสร้างสรรค์"
+    exampleThai: "เด็กๆ ใช้สีน้ำระบายรูปปลาเมืองร้อนในชั่วโมงศิลปะ"
   },
   {
     id: "v_a1_edu_30",
@@ -357,14 +357,38 @@ export const educationSchoolVocab = [
     level: "A1",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "วิชาภาษาอังกฤษ",
-    alternatives: ["วิชาสังคมศึกษา", "วิชาประวัติศาสตร์", "วิชาสุขศึกษา"],
+    thai: "ภาษาอังกฤษ",
+    alternatives: ["สังคมศึกษา", "ประวัติศาสตร์", "สุขศึกษา"],
     example: "Learning to speak fluent English opens doors to international friendships.",
-    exampleThai: "การเรียนรู้ที่จะพูดวิชาภาษาอังกฤษได้อย่างคล่องแคล่วช่วยเปิดประตูสู่มิตรภาพระดับสากล"
+    exampleThai: "การฝึกพูดภาษาอังกฤษได้อย่างคล่องแคล่วช่วยเปิดประตูสู่มิตรภาพระดับสากล"
+  },
+  {
+    id: "v_a1_edu_crayon",
+    word: "crayon",
+    pos: "n.",
+    level: "A1",
+    category: "education-school",
+    categoryLabel: "การศึกษา & โรงเรียน",
+    thai: "สีเทียน",
+    alternatives: ["ดินสอสี", "พู่กัน", "ปากกา"],
+    example: "The young boy colored the bright sun with a yellow wax crayon.",
+    exampleThai: "เด็กชายตัวน้อยระบายสีพระอาทิตย์ด้วยสีเทียนสีเหลือง"
+  },
+  {
+    id: "v_a1_edu_chalk",
+    word: "chalk",
+    pos: "n.",
+    level: "A1",
+    category: "education-school",
+    categoryLabel: "การศึกษา & โรงเรียน",
+    thai: "ชอล์ก",
+    alternatives: ["ปากกา", "สีเทียน", "ยางลบ"],
+    example: "The math teacher wrote a multiplication problem on the board with white chalk.",
+    exampleThai: "คุณครูคณิตศาสตร์เขียนโจทย์การคูณบนกระดานด้วยชอล์กสีขาว"
   },
 
   // ==========================================
-  // LEVEL A2: 27 WORDS (Elementary / Pre-intermediate)
+  // LEVEL A2: 30 WORDS (Elementary / Pre-intermediate)
   // ==========================================
   {
     id: "v_a2_edu_01",
@@ -373,10 +397,10 @@ export const educationSchoolVocab = [
     level: "A2",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "การสอบไล่ประจำภาค",
-    alternatives: ["การบ้านส่งท้ายสัปดาห์", "การเข้าแถวหน้าเสาธง", "การฝึกซ้อมกีฬา"],
+    thai: "การสอบ",
+    alternatives: ["การบ้าน", "เข้าแถว", "ซ้อมกีฬา"],
     example: "Students revised their science formulas thoroughly before the final exam.",
-    exampleThai: "นักเรียนทบทวนสูตรวิทยาศาสตร์อย่างละเอียดก่อนการสอบไล่ประจำภาคปลายภาค"
+    exampleThai: "นักเรียนทบทวนสูตรวิทยาศาสตร์อย่างละเอียดก่อนการสอบปลายภาค"
   },
   {
     id: "v_a2_edu_02",
@@ -385,10 +409,10 @@ export const educationSchoolVocab = [
     level: "A2",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "รายวิชาการเรียน",
-    alternatives: ["เวลาพักเที่ยง", "ชุดนักเรียน", "รถรับส่งนักเรียน"],
+    thai: "รายวิชา",
+    alternatives: ["พักเที่ยง", "ชุดนักเรียน", "รถโรงเรียน"],
     example: "Physics and world history are her two most beloved academic subjects.",
-    exampleThai: "ฟิสิกส์และประวัติศาสตร์โลกเป็นรายวิชาการเรียนที่เธอโปรดปรานที่สุดสองวิชา"
+    exampleThai: "ฟิสิกส์และประวัติศาสตร์โลกเป็นสองรายวิชาที่เธอชอบที่สุด"
   },
   {
     id: "v_a2_edu_03",
@@ -397,10 +421,10 @@ export const educationSchoolVocab = [
     level: "A2",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "ห้องสมุดค้นคว้า",
-    alternatives: ["โรงยิมเนเซียม", "โรงอาหาร", "สระว่ายน้ำ"],
+    thai: "ห้องสมุด",
+    alternatives: ["โรงยิม", "โรงอาหาร", "สระว่ายน้ำ"],
     example: "The school library contains thousands of fiction novels and reference encyclopedias.",
-    exampleThai: "ห้องสมุดค้นคว้าของโรงเรียนมีหนังสือนิยายและสารานุกรมอ้างอิงหลายพันเล่ม"
+    exampleThai: "ห้องสมุดของโรงเรียนมีหนังสือนิยายและสารานุกรมอ้างอิงหลายพันเล่ม"
   },
   {
     id: "v_a2_edu_04",
@@ -409,10 +433,10 @@ export const educationSchoolVocab = [
     level: "A2",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "ชุดเครื่องแบบนักเรียน",
+    thai: "เครื่องแบบ",
     alternatives: ["ชุดลำลอง", "ชุดนอน", "ชุดว่ายน้ำ"],
     example: "Pupils wear their crisp, neatly pressed school uniform every weekday morning.",
-    exampleThai: "นักเรียนสวมชุดเครื่องแบบนักเรียนที่รีดเรียบกริบในทุกเช้าวันธรรมดา"
+    exampleThai: "นักเรียนสวมเครื่องแบบนักเรียนที่รีดเรียบร้อยในทุกเช้าวันธรรมดา"
   },
   {
     id: "v_a2_edu_05",
@@ -421,10 +445,10 @@ export const educationSchoolVocab = [
     level: "A2",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "ตารางสอนรายสัปดาห์",
-    alternatives: ["เมนูอาหารกลางวัน", "แผนผังอาคาร", "สมุดพก"],
+    thai: "ตารางเรียน",
+    alternatives: ["เมนูอาหาร", "แผนผังตึก", "สมุดพก"],
     example: "Check your weekly class timetable to see which books to pack each day.",
-    exampleThai: "ตรวจดูตารางสอนรายสัปดาห์ของคุณเพื่อดูว่าต้องจัดหนังสือเล่มไหนลงกระเป๋าในแต่ละวัน"
+    exampleThai: "ตรวจดูตารางเรียนประจำสัปดาห์เพื่อดูว่าต้องจัดหนังสือเล่มไหนในแต่ละวัน"
   },
   {
     id: "v_a2_edu_06",
@@ -433,10 +457,10 @@ export const educationSchoolVocab = [
     level: "A2",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "ระดับผลการเรียน",
-    alternatives: ["ลำดับที่นั่ง", "หมายเลขประจำตัว", "คะแนนพฤติกรรม"],
+    thai: "เกรด",
+    alternatives: ["เลขที่", "รหัสสอบ", "คะแนนเก็บ"],
     example: "She earned an excellent grade of A in advanced biology through diligent study.",
-    exampleThai: "เธอได้รับระดับผลการเรียนเออันยอดเยี่ยมในวิชาชีววิทยาขั้นสูงด้วยความขยันหมั่นเพียร"
+    exampleThai: "เธอได้เกรดเอในวิชาชีววิทยาขั้นสูงด้วยความขยันหมั่นเพียร"
   },
   {
     id: "v_a2_edu_07",
@@ -445,10 +469,10 @@ export const educationSchoolVocab = [
     level: "A2",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "สอบผ่านเกณฑ์มาตรฐาน",
-    alternatives: ["สอบตกไม่ผ่าน", "ถูกหักคะแนน", "ขาดสอบ"],
+    thai: "สอบผ่าน",
+    alternatives: ["สอบตก", "ขาดสอบ", "หักคะแนน"],
     example: "All candidates worked hard to pass the standardized secondary entrance examination.",
-    exampleThai: "ผู้สมัครทุกคนพยายามอย่างหนักเพื่อสอบผ่านเกณฑ์มาตรฐานการคัดเลือกเข้าเรียนต่อชั้นมัธยม"
+    exampleThai: "ผู้สมัครทุกคนพยายามอย่างหนักเพื่อสอบผ่านการคัดเลือกเข้าเรียนต่อชั้นมัธยม"
   },
   {
     id: "v_a2_edu_08",
@@ -457,10 +481,10 @@ export const educationSchoolVocab = [
     level: "A2",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "สอบตกไม่ผ่านเกณฑ์",
-    alternatives: ["สอบได้คะแนนเต็ม", "ผ่านเกณฑ์ดีเยี่ยม", "ได้รับรางวัลเรียนดี"],
+    thai: "สอบตก",
+    alternatives: ["สอบผ่าน", "ได้เต็ม", "รับรางวัล"],
     example: "Students who fail the mid-term test must attend supplementary tutorial clinics.",
-    exampleThai: "นักเรียนที่สอบตกไม่ผ่านเกณฑ์การสอบกลางภาคต้องเข้าเรียนเสริมทบทวนบทเรียนเพิ่มเติม"
+    exampleThai: "นักเรียนที่สอบตกกลางภาคต้องเข้าเรียนเสริมเพื่อทบทวนบทเรียน"
   },
   {
     id: "v_a2_edu_09",
@@ -469,10 +493,10 @@ export const educationSchoolVocab = [
     level: "A2",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "ห้องปฏิบัติการวิทยาศาสตร์",
-    alternatives: ["ห้องดนตรีไทย", "ห้องพักครู", "ห้องพยาบาล"],
+    thai: "ห้องทดลอง",
+    alternatives: ["ห้องดนตรี", "ห้องพักครู", "ห้องพยาบาล"],
     example: "Wear protective plastic safety goggles inside the chemistry laboratory at all times.",
-    exampleThai: "สวมแว่นตานิรภัยพลาสติกป้องกันดวงตาภายในห้องปฏิบัติการวิทยาศาสตร์เคมีตลอดเวลา"
+    exampleThai: "สวมแว่นตานิรภัยภายในห้องทดลองเคมีตลอดเวลา"
   },
   {
     id: "v_a2_edu_10",
@@ -481,10 +505,10 @@ export const educationSchoolVocab = [
     level: "A2",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "โครงงานการเรียนรู้",
-    alternatives: ["การลงโทษทำความสะอาด", "การตรวจระเบียบ", "การเข้าแถว"],
+    thai: "โครงงาน",
+    alternatives: ["ใบงาน", "ข้อสอบ", "ตารางเวร"],
     example: "Our group completed an interactive geography project on volcanic island formations.",
-    exampleThai: "กลุ่มของพวกเราทำโครงงานการเรียนรู้เชิงปฏิสัมพันธ์วิชาภูมิศาสตร์เรื่องการก่อตัวของเกาะภูเขาไฟจนสำเร็จ"
+    exampleThai: "กลุ่มของพวกเราทำโครงงานวิชาภูมิศาสตร์เรื่องการก่อตัวของเกาะภูเขาไฟจนสำเร็จ"
   },
   {
     id: "v_a2_edu_11",
@@ -493,10 +517,10 @@ export const educationSchoolVocab = [
     level: "A2",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "พจนานุกรมแปลคำศัพท์",
-    alternatives: ["สมุดวาดเขียน", "แผนที่ภูมิศาสตร์", "ตารางธาตุ"],
+    thai: "พจนานุกรม",
+    alternatives: ["สมุดวาดภาพ", "แผนที่โลก", "ตารางธาตุ"],
     example: "Look up unfamiliar vocabulary definitions and pronunciations in an English dictionary.",
-    exampleThai: "ค้นหาคำนิยามและการออกเสียงของคำศัพท์ที่ไม่คุ้นเคยในพจนานุกรมแปลคำศัพท์ภาษาอังกฤษ"
+    exampleThai: "ค้นหาความหมายและการออกเสียงของคำศัพท์ที่ไม่คุ้นเคยในพจนานุกรมภาษาอังกฤษ"
   },
   {
     id: "v_a2_edu_12",
@@ -505,10 +529,10 @@ export const educationSchoolVocab = [
     level: "A2",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "การนำเสนอผลงานหน้าชั้น",
-    alternatives: ["การสอบข้อเขียน", "การท่องจำในใจ", "การทำข้อสอบช้อยส์"],
+    thai: "การนำเสนอ",
+    alternatives: ["สอบข้อเขียน", "ท่องจำ", "สอบปากเปล่า"],
     example: "Each student delivered a five-minute slide presentation on renewable energy sources.",
-    exampleThai: "นักเรียนแต่ละคนทำการนำเสนอผลงานหน้าชั้นผ่านสไลด์เป็นเวลาห้านาทีเกี่ยวกับแหล่งพลังงานหมุนเวียน"
+    exampleThai: "นักเรียนแต่ละคนทำการนำเสนอผ่านสไลด์เป็นเวลาห้านาทีเกี่ยวกับพลังงานหมุนเวียน"
   },
   {
     id: "v_a2_edu_13",
@@ -517,10 +541,10 @@ export const educationSchoolVocab = [
     level: "A2",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "โรงยิมเนเซียมกีฬา",
-    alternatives: ["ห้องพักครู", "ห้องพยาบาล", "ห้องประชุมใหญ่"],
+    thai: "โรงยิม",
+    alternatives: ["ห้องพักครู", "ห้องพยาบาล", "หอประชุม"],
     example: "Indoor basketball and volleyball drills take place inside the sheltered school gymnasium.",
-    exampleThai: "การฝึกซ้อมบาสเกตบอลและวอลเลย์บอลในร่มจัดขึ้นภายในโรงยิมเนเซียมกีฬาของโรงเรียนที่มีหลังคาคลุม"
+    exampleThai: "การฝึกซ้อมบาสเกตบอลและวอลเลย์บอลในร่มจัดขึ้นภายในโรงยิมของโรงเรียน"
   },
   {
     id: "v_a2_edu_14",
@@ -529,10 +553,10 @@ export const educationSchoolVocab = [
     level: "A2",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "โรงอาหารของโรงเรียน",
-    alternatives: ["ห้องทดลอง", "ห้องดนตรี", "สนามฟุตบอล"],
+    thai: "โรงอาหาร",
+    alternatives: ["ห้องทดลอง", "ห้องดนตรี", "สนามบอล"],
     example: "The school cafeteria serves nutritious hot noodle soups and fresh seasonal fruit.",
-    exampleThai: "โรงอาหารของโรงเรียนเสิร์ฟก๋วยเตี๋ยวน้ำร้อนๆ ที่มีคุณค่าทางอาหารและผลไม้สดตามฤดูกาล"
+    exampleThai: "โรงอาหารของโรงเรียนเสิร์ฟก๋วยเตี๋ยวน้ำร้อนๆ และผลไม้สดตามฤดูกาล"
   },
   {
     id: "v_a2_edu_15",
@@ -541,10 +565,10 @@ export const educationSchoolVocab = [
     level: "A2",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "ผู้อำนวยการโรงเรียน",
-    alternatives: ["นักการภารโรง", "ครูฝึกสอน", "ประธานนักเรียน"],
+    thai: "ครูใหญ่",
+    alternatives: ["ภารโรง", "ครูฝึกสอน", "หัวหน้าห้อง"],
     example: "The school principal delivered an inspiring welcome speech on the opening day of term.",
-    exampleThai: "ผู้อำนวยการโรงเรียนกล่าวสุนทรพจน์ต้อนรับอันสร้างแรงบันดาลใจในวันเปิดภาคเรียนวันแรก"
+    exampleThai: "ครูใหญ่กล่าวสุนทรพจน์ต้อนรับในวันเปิดภาคเรียนวันแรก"
   },
   {
     id: "v_a2_edu_16",
@@ -553,10 +577,10 @@ export const educationSchoolVocab = [
     level: "A2",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "วิชาวิทยาศาสตร์",
-    alternatives: ["วิชาดนตรีสากล", "วิชาทัศนศิลป์", "วิชาพลศึกษา"],
+    thai: "วิทยาศาสตร์",
+    alternatives: ["ดนตรีสากล", "ทัศนศิลป์", "พลศึกษา"],
     example: "Science classes encourage curious students to formulate hypotheses and conduct experiments.",
-    exampleThai: "วิชาวิทยาศาสตร์กระตุ้นให้นักเรียนที่ใฝ่รู้ตั้งสมมติฐานและลงมือทำการทดลองจริง"
+    exampleThai: "วิชาวิทยาศาสตร์กระตุ้นให้นักเรียนตั้งสมมติฐานและลงมือทำการทดลองจริง"
   },
   {
     id: "v_a2_edu_17",
@@ -565,10 +589,10 @@ export const educationSchoolVocab = [
     level: "A2",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "วิชาประวัติศาสตร์",
-    alternatives: ["วิชาคณิตศาสตร์", "วิชาเคมี", "วิชาฟิสิกส์"],
+    thai: "ประวัติศาสตร์",
+    alternatives: ["คณิตศาสตร์", "วิทยาศาสตร์", "ภูมิศาสตร์"],
     example: "Studying world history provides profound insight into human societal triumphs and conflicts.",
-    exampleThai: "การเรียนวิชาประวัติศาสตร์โลกมอบความเข้าใจเชิงลึกเกี่ยวกับชัยชนะและความขัดแย้งของสังคมมนุษย์"
+    exampleThai: "การเรียนประวัติศาสตร์โลกช่วยให้เข้าใจความสำเร็จและความขัดแย้งของสังคมมนุษย์"
   },
   {
     id: "v_a2_edu_18",
@@ -577,10 +601,10 @@ export const educationSchoolVocab = [
     level: "A2",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "วิชาภูมิศาสตร์",
-    alternatives: ["วิชาวรรณคดี", "วิชาดนตรีไทย", "วิชาการงานอาชีพ"],
+    thai: "ภูมิศาสตร์",
+    alternatives: ["วรรณคดี", "ดนตรีไทย", "การงานอาชีพ"],
     example: "In geography lessons, students examine global map projections and oceanic atmospheric currents.",
-    exampleThai: "ในคาบวิชาภูมิศาสตร์ นักเรียนตรวจสอบการฉายแผนที่โลกและกระแสน้ำและบรรยากาศในมหาสมุทร"
+    exampleThai: "ในคาบภูมิศาสตร์ นักเรียนศึกษาแผนที่โลกและกระแสน้ำในมหาสมุทร"
   },
   {
     id: "v_a2_edu_19",
@@ -589,10 +613,10 @@ export const educationSchoolVocab = [
     level: "A2",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "ฝึกฝนทำโจทย์",
-    alternatives: ["ละเลยไม่ใส่ใจ", "หยุดพักยาว", "เดาคำตอบ"],
+    thai: "ฝึกฝน",
+    alternatives: ["ละเลย", "หยุดพัก", "เดาคำตอบ"],
     example: "You must practice solving past exam papers to build test-taking speed and accuracy.",
-    exampleThai: "คุณต้องฝึกฝนทำโจทย์ข้อสอบเก่าเพื่อสร้างความเร็วและความแม่นยำในการทำข้อสอบ"
+    exampleThai: "คุณต้องฝึกฝนทำข้อสอบเก่าเพื่อสร้างความเร็วและความแม่นยำ"
   },
   {
     id: "v_a2_edu_20",
@@ -601,10 +625,10 @@ export const educationSchoolVocab = [
     level: "A2",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "ทบทวนบทเรียนซ้ำ",
-    alternatives: ["เพิกเฉยทิ้งไว้", "ลืมทิ้งไป", "เริ่มเรียนเรื่องใหม่"],
+    thai: "ทบทวน",
+    alternatives: ["เพิกเฉย", "หลงลืม", "เริ่มใหม่"],
     example: "Always review chapter summaries every Sunday to reinforce long-term memory retention.",
-    exampleThai: "ทบทวนบทเรียนซ้ำในส่วนสรุปท้ายบททุกวันอาทิตย์เสมอเพื่อเสริมสร้างการจดจำในระยะยาว"
+    exampleThai: "ทบทวนสรุปท้ายบททุกวันอาทิตย์เสมอเพื่อเสริมสร้างความจำระยะยาว"
   },
   {
     id: "v_a2_edu_21",
@@ -613,10 +637,10 @@ export const educationSchoolVocab = [
     level: "A2",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "ข้อผิดพลาดในข้อสอบ",
-    alternatives: ["คำตอบที่แม่นยำ", "คะแนนโบนัส", "ลายมือชื่อครู"],
+    thai: "ข้อผิดพลาด",
+    alternatives: ["คำตอบถูก", "คะแนนเพิ่ม", "ลายเซ็นครู"],
     example: "Analyze every calculation mistake carefully so you do not repeat it on the final exam.",
-    exampleThai: "วิเคราะห์ข้อผิดพลาดในข้อสอบทุกจุดในการคำนวณอย่างรอบคอบเพื่อไม่ให้ทำผิดซ้ำอีกในการสอบปลายภาค"
+    exampleThai: "วิเคราะห์ข้อผิดพลาดในการคำนวณทุกจุดอย่างรอบคอบเพื่อไม่ให้ทำผิดซ้ำอีก"
   },
   {
     id: "v_a2_edu_22",
@@ -625,10 +649,10 @@ export const educationSchoolVocab = [
     level: "A2",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "กฎระเบียบวินัยโรงเรียน",
-    alternatives: ["คำแนะนำทั่วไป", "ข้อเสนอแนะ", "สิทธิพิเศษ"],
+    thai: "กฎระเบียบ",
+    alternatives: ["คำแนะนำ", "ข้อเสนอ", "สิทธิพิเศษ"],
     example: "School rules prohibit students from using mobile smartphones during formal instructional hours.",
-    exampleThai: "กฎระเบียบวินัยโรงเรียนห้ามมิให้นักเรียนใช้สมาร์ตโฟนมือถือในระหว่างชั่วโมงการเรียนการสอนทางการ"
+    exampleThai: "กฎระเบียบของโรงเรียนห้ามนักเรียนใช้โทรศัพท์มือถือระหว่างเวลาเรียน"
   },
   {
     id: "v_a2_edu_23",
@@ -637,10 +661,10 @@ export const educationSchoolVocab = [
     level: "A2",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "ขาดเรียนไม่มาโรงเรียน",
-    alternatives: ["มาเรียนตรงเวลา", "นั่งเรียนหน้าห้อง", "มีส่วนร่วมในชั้น"],
+    thai: "ขาดเรียน",
+    alternatives: ["มาเรียน", "เข้าแถว", "ตั้งใจเรียน"],
     example: "He was absent from school for three days because of a high viral fever.",
-    exampleThai: "เขาขาดเรียนไม่มาโรงเรียนเป็นเวลาสามวันเนื่องจากมีไข้สูงจากการติดเชื้อไวรัส"
+    exampleThai: "เขาขาดเรียนเป็นเวลาสามวันเนื่องจากมีไข้สูง"
   },
   {
     id: "v_a2_edu_24",
@@ -649,10 +673,10 @@ export const educationSchoolVocab = [
     level: "A2",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "เข้าชั้นเรียนสม่ำเสมอ",
-    alternatives: ["โดดเรียน", "มาสายเป็นประจำ", "ขาดเรียนบ่อย"],
+    thai: "เข้าเรียน",
+    alternatives: ["โดดเรียน", "มาสาย", "ขาดเรียน"],
     example: "Students must attend at least eighty percent of scheduled lectures to qualify for finals.",
-    exampleThai: "นักเรียนต้องเข้าชั้นเรียนสม่ำเสมออย่างน้อยร้อยละแปดสิบของการบรรยายเพื่อมีสิทธิ์สอบปลายภาค"
+    exampleThai: "นักเรียนต้องเข้าเรียนอย่างน้อยร้อยละแปดสิบจึงจะมีสิทธิ์สอบปลายภาค"
   },
   {
     id: "v_a2_edu_25",
@@ -661,10 +685,10 @@ export const educationSchoolVocab = [
     level: "A2",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "แบบฝึกหัดท้ายบท",
-    alternatives: ["การสอบระดับชาติ", "คำนำหนังสือ", "ดัชนีท้ายเล่ม"],
+    thai: "แบบฝึกหัด",
+    alternatives: ["ข้อสอบ", "คำนำ", "สารบัญ"],
     example: "Complete the ten multiple-choice exercises at the end of Chapter 3 before tomorrow.",
-    exampleThai: "ทำแบบฝึกหัดท้ายบทแบบเลือกตอบสิบข้อท้ายบทที่ 3 ให้เสร็จก่อนวันพรุ่งนี้"
+    exampleThai: "ทำแบบฝึกหัดเลือกตอบสิบข้อท้ายบทที่ 3 ให้เสร็จก่อนวันพรุ่งนี้"
   },
   {
     id: "v_a2_edu_26",
@@ -673,10 +697,10 @@ export const educationSchoolVocab = [
     level: "A2",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "ภาคเรียนการศึกษา",
-    alternatives: ["ช่วงปิดเทอมใหญ่", "วันหยุดสุดสัปดาห์", "ปีงบประมาณ"],
+    thai: "ภาคเรียน",
+    alternatives: ["ปิดเทอม", "วันหยุด", "ปีการศึกษา"],
     example: "The first academic term concludes with examinations in late September.",
-    exampleThai: "ภาคเรียนการศึกษาภาคแรกจะสิ้นสุดลงด้วยการสอบปลายภาคในปลายเดือนกันยายน"
+    exampleThai: "ภาคเรียนแรกจะสิ้นสุดลงด้วยการสอบปลายภาคในปลายเดือนกันยายน"
   },
   {
     id: "v_a2_edu_27",
@@ -685,14 +709,50 @@ export const educationSchoolVocab = [
     level: "A2",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "คะแนนสอบที่ทำได้",
-    alternatives: ["เวลาที่ใช้ทำข้อสอบ", "จำนวนข้อสอบ", "ลำดับเลขที่"],
+    thai: "คะแนนสอบ",
+    alternatives: ["เวลาสอบ", "จำนวนข้อ", "เลขที่สอบ"],
     example: "She achieved an impressive top score of ninety-five percent on the national English quiz.",
-    exampleThai: "เธอทำคะแนนสอบที่ทำได้สูงสุดอันน่าประทับใจถึงร้อยละเก้าสิบห้าในการทดสอบภาษาอังกฤษระดับชาติ"
+    exampleThai: "เธอทำคะแนนสอบสูงสุดถึงร้อยละเก้าสิบห้าในการทดสอบภาษาอังกฤษระดับชาติ"
+  },
+  {
+    id: "v_a2_edu_flashcard",
+    word: "flashcard",
+    pos: "n.",
+    level: "A2",
+    category: "education-school",
+    categoryLabel: "การศึกษา & โรงเรียน",
+    thai: "บัตรคำศัพท์",
+    alternatives: ["ใบงาน", "สมุดจด", "แผนผัง"],
+    example: "She made colorful flashcards to memorize fifty new English verbs quickly.",
+    exampleThai: "เธอทำบัตรคำศัพท์สีสันสดใสเพื่อช่วยจำคำกริยาภาษาอังกฤษใหม่ห้าสิบคำอย่างรวดเร็ว"
+  },
+  {
+    id: "v_a2_edu_tutor",
+    word: "tutor",
+    pos: "n.",
+    level: "A2",
+    category: "education-school",
+    categoryLabel: "การศึกษา & โรงเรียน",
+    thai: "ครูสอนพิเศษ",
+    alternatives: ["ครูใหญ่", "บรรณารักษ์", "ภารโรง"],
+    example: "My private math tutor explains difficult algebra steps clearly every Saturday.",
+    exampleThai: "ครูสอนพิเศษคณิตศาสตร์ของฉันอธิบายขั้นตอนพีชคณิตยากๆ อย่างชัดเจนทุกวันเสาร์"
+  },
+  {
+    id: "v_a2_edu_textbook",
+    word: "textbook",
+    pos: "n.",
+    level: "A2",
+    category: "education-school",
+    categoryLabel: "การศึกษา & โรงเรียน",
+    thai: "หนังสือเรียน",
+    alternatives: ["สมุดการบ้าน", "พจนานุกรม", "การ์ตูน"],
+    example: "Please bring your biology textbook and lab coat to class tomorrow morning.",
+    exampleThai: "กรุณานำหนังสือเรียนชีววิทยาและเสื้อกาวน์มาเข้าเรียนในเช้าวันพรุ่งนี้"
   },
 
   // ==========================================
-  // LEVEL B1: 18 WORDS (Intermediate / TGAT 1)
+  // LEVEL B1: 19 WORDS (Intermediate / TGAT 1)
   // ==========================================
   {
     id: "v_b1_edu_01",
@@ -701,10 +761,10 @@ export const educationSchoolVocab = [
     level: "B1",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "หลักสูตรการศึกษา",
-    alternatives: ["ระเบียบการแต่งกาย", "ตารางสอนประจำวัน", "ค่าธรรมเนียมบำรุง"],
+    thai: "หลักสูตร",
+    alternatives: ["ระเบียบการ", "ตารางสอน", "ค่าเทอม"],
     example: "The national educational curriculum was modernized to incorporate coding and digital literacy.",
-    exampleThai: "หลักสูตรการศึกษาระดับชาติได้รับการปรับปรุงให้ทันสมัยโดยบรรจุวิชาการเขียนโค้ดและการรู้เท่าทันดิจิทัล"
+    exampleThai: "หลักสูตรการศึกษาระดับชาติได้รับการปรับปรุงให้ทันสมัยโดยบรรจุวิชาการเขียนโค้ด"
   },
   {
     id: "v_b1_edu_02",
@@ -713,10 +773,10 @@ export const educationSchoolVocab = [
     level: "B1",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "ทุนการศึกษาเรียนดี",
-    alternatives: ["เงินกู้ยืมเพื่อการศึกษา", "ค่าปรับการลงทะเบียนช้า", "เงินบริจาคสมาคม"],
+    thai: "ทุนการศึกษา",
+    alternatives: ["เงินกู้เรียน", "ค่าปรับช้า", "เงินบริจาค"],
     example: "Her stellar academic record earned her a full prestigious scholarship to Oxford University.",
-    exampleThai: "ประวัติการเรียนที่ยอดเยี่ยมทำให้เธอได้รับทุนการศึกษาเรียนดีเต็มจำนวนอันทรงเกียรติไปศึกษาต่อที่มหาวิทยาลัยออกซฟอร์ด"
+    exampleThai: "ผลการเรียนที่ยอดเยี่ยมทำให้เธอได้รับทุนการศึกษาเต็มจำนวนไปศึกษาต่อที่มหาวิทยาลัยออกซฟอร์ด"
   },
   {
     id: "v_b1_edu_03",
@@ -725,10 +785,10 @@ export const educationSchoolVocab = [
     level: "B1",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "งานที่ได้รับมอบหมาย",
-    alternatives: ["การสอบไล่","การเข้าแถว","การปิดเทอม"],
+    thai: "งานมอบหมาย",
+    alternatives: ["การสอบไล่", "การเข้าแถว", "การปิดเทอม"],
     example: "The economics lecturer assigned a comprehensive research assignment on Southeast Asian inflation.",
-    exampleThai: "อาจารย์ผู้บรรยายวิชาเศรษฐศาสตร์ได้มอบหมายงานชิ้นใหญ่ที่ได้รับมอบหมายเชิงวิจัยเรื่องภาวะเงินเฟ้อในเอเชียตะวันออกเฉียงใต้"
+    exampleThai: "อาจารย์วิชาเศรษฐศาสตร์ให้ทำรายงานวิจัยเป็นงานมอบหมายเรื่องภาวะเงินเฟ้อในเอเชียตะวันออกเฉียงใต้"
   },
   {
     id: "v_b1_edu_04",
@@ -737,10 +797,10 @@ export const educationSchoolVocab = [
     level: "B1",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "ปริญญาบัตร",
-    alternatives: ["บัตรนักศึกษา","ใบเสร็จค่าเทอม","ชุดครุย"],
+    thai: "ปริญญา",
+    alternatives: ["บัตรนักศึกษา", "ใบเสร็จ", "ชุดครุย"],
     example: "Graduating with an accredited engineering degree opens exceptional worldwide career opportunities.",
-    exampleThai: "การสำเร็จการศึกษาได้รับปริญญาบัตรมหาวิทยาลัยด้านวิศวกรรมที่ได้รับการรับรองช่วยเปิดโอกาสในการทำงานระดับโลก"
+    exampleThai: "การสำเร็จการศึกษาได้รับปริญญาด้านวิศวกรรมช่วยเปิดโอกาสในการทำงานระดับโลก"
   },
   {
     id: "v_b1_edu_05",
@@ -749,10 +809,10 @@ export const educationSchoolVocab = [
     level: "B1",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "วิทยาเขตมหาวิทยาลัย",
-    alternatives: ["เขตอุตสาหกรรม", "ย่านการค้าในเมือง", "สนามบินนานาชาติ"],
+    thai: "วิทยาเขต",
+    alternatives: ["นิคมอุตสาหกรรม", "ย่านการค้า", "สนามบิน"],
     example: "The university's lush green campus features shaded pedestrian walkways and modern laboratories.",
-    exampleThai: "วิทยาเขตมหาวิทยาลัยอันเขียวชอุ่มและร่มรื่นมีทางเดินคนเดินใต้ร่มเงาและห้องปฏิบัติการที่ทันสมัย"
+    exampleThai: "วิทยาเขตอันเขียวชอุ่มของมหาวิทยาลัยมีทางเดินร่มรื่นและห้องปฏิบัติการที่ทันสมัย"
   },
   {
     id: "v_b1_edu_06",
@@ -761,10 +821,10 @@ export const educationSchoolVocab = [
     level: "B1",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "การบรรยายทางวิชาการ",
-    alternatives: ["การสนทนาส่วนตัว", "การซุบซิบนินทา", "การสอบสัมภาษณ์"],
+    thai: "การบรรยาย",
+    alternatives: ["การสนทนา", "การสัมภาษณ์", "การอภิปราย"],
     example: "Over three hundred undergraduates gathered in the auditorium for the guest professor's lecture.",
-    exampleThai: "นักศึกษาระดับปริญญาตรีกว่าสามร้อยคนมารวมตัวกันในหอประชุมเพื่อฟังการบรรยายทางวิชาการของศาสตราจารย์รับเชิญ"
+    exampleThai: "นักศึกษากว่าสามร้อยคนมารวมตัวกันในหอประชุมเพื่อฟังการบรรยายของศาสตราจารย์รับเชิญ"
   },
   {
     id: "v_b1_edu_07",
@@ -773,10 +833,10 @@ export const educationSchoolVocab = [
     level: "B1",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "การรับเข้าศึกษาต่อ",
-    alternatives: ["การพ้นสภาพนักศึกษา", "การขอสำเร็จการศึกษา", "การลาพักการเรียน"],
+    thai: "การรับเข้าเรียน",
+    alternatives: ["การลาออก", "การจบการศึกษา", "การพักเรียน"],
     example: "Gaining admission to prestigious national medical faculties requires top-tier entrance test scores.",
-    exampleThai: "การได้รับการรับเข้าศึกษาต่อในคณะแพทยศาสตร์ระดับชาติชั้นนำต้องอาศัยคะแนนสอบคัดเลือกระดับหัวกะทิ"
+    exampleThai: "การได้รับการรับเข้าเรียนในคณะแพทยศาสตร์ชั้นนำต้องอาศัยคะแนนสอบคัดเลือกระดับสูง"
   },
   {
     id: "v_b1_edu_08",
@@ -786,9 +846,9 @@ export const educationSchoolVocab = [
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
     thai: "ค่าเล่าเรียน",
-    alternatives: ["เงินเดือนครู","ค่าชุดนักเรียน","ทุนการศึกษา"],
+    alternatives: ["เงินเดือนครู", "ค่าชุดนักเรียน", "ทุนการศึกษา"],
     example: "Public state universities maintain affordable tuition rates to guarantee equitable student access.",
-    exampleThai: "มหาวิทยาลัยของรัฐรักษาระดับค่าธรรมเนียมการศึกษาเล่าเรียนให้อยู่ในเกณฑ์ย่อมเยาเพื่อรับรองความเท่าเทียมในการเข้าถึง"
+    exampleThai: "มหาวิทยาลัยของรัฐรักษาระดับค่าเล่าเรียนให้อยู่ในเกณฑ์ย่อมเยาเพื่อความเท่าเทียม"
   },
   {
     id: "v_b1_edu_09",
@@ -798,9 +858,9 @@ export const educationSchoolVocab = [
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
     thai: "ภาคการศึกษา",
-    alternatives: ["วันหยุดประจำสัปดาห์","การปฐมนิเทศ","พิธีประสาทปริญญา"],
+    alternatives: ["วันหยุดยาว", "การปฐมนิเทศ", "งานรับปริญญา"],
     example: "Students typically register for five to six rigorous academic courses each semester.",
-    exampleThai: "นักศึกษามักลงทะเบียนเรียนห้าถึงห้ารายวิชาเข้มข้นในแต่ละภาคการศึกษาของมหาวิทยาลัย"
+    exampleThai: "นักศึกษามักลงทะเบียนเรียนห้าถึงหกรายวิชาในแต่ละภาคการศึกษา"
   },
   {
     id: "v_b1_edu_10",
@@ -809,10 +869,10 @@ export const educationSchoolVocab = [
     level: "B1",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "ประกาศนียบัตรวิชาชีพ",
-    alternatives: ["ใบเสร็จชำระเงิน", "บัตรประจำตัวสอบ", "ใบแจ้งผลคะแนน"],
+    thai: "ประกาศนียบัตร",
+    alternatives: ["ใบเสร็จรับเงิน", "บัตรประจำตัว", "ใบแจ้งคะแนน"],
     example: "Graduates celebrated proudly on stage while receiving their hard-earned vocational diploma.",
-    exampleThai: "ผู้สำเร็จการศึกษาเฉลิมฉลองอย่างภาคภูมิใจบนเวทีขณะรับประกาศนียบัตรวิชาชีพที่ได้มาจากความพยายาม"
+    exampleThai: "ผู้สำเร็จการศึกษาเฉลิมฉลองอย่างภาคภูมิใจบนเวทีขณะรับประกาศนียบัตรวิชาชีพ"
   },
   {
     id: "v_b1_edu_11",
@@ -821,10 +881,10 @@ export const educationSchoolVocab = [
     level: "B1",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "คณะวิชาในมหาวิทยาลัย",
-    alternatives: ["หอพักนักศึกษา", "สโมสรนิสิต", "โรงอาหารกลาง"],
+    thai: "คณะวิชา",
+    alternatives: ["หอพักนักศึกษา", "สโมสรนิสิต", "โรงอาหาร"],
     example: "The Faculty of Medicine is celebrated worldwide for its cutting-edge tropical disease research.",
-    exampleThai: "คณะวิชาในมหาวิทยาลัยแพทยศาสตร์มีชื่อเสียงระดับโลกในด้านงานวิจัยโรคเขตร้อนอันล้ำสมัย"
+    exampleThai: "คณะแพทยศาสตร์มีชื่อเสียงระดับโลกในด้านงานวิจัยโรคเขตร้อนอันล้ำสมัย"
   },
   {
     id: "v_b1_edu_12",
@@ -833,10 +893,10 @@ export const educationSchoolVocab = [
     level: "B1",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "เชิงวิชาการรอบด้าน",
-    alternatives: ["เชิงบันเทิงเริงรมย์", "เชิงการค้าพาณิชย์", "เชิงสันทนาการ"],
+    thai: "ทางวิชาการ",
+    alternatives: ["ทางบันเทิง", "ทางการค้า", "ทางสันทนาการ"],
     example: "The university honors students who demonstrate outstanding academic performance and ethics.",
-    exampleThai: "มหาวิทยาลัยเชิดชูเกียรตินักศึกษาที่แสดงออกถึงผลงานเชิงวิชาการรอบด้านและจริยธรรมที่โดดเด่น"
+    exampleThai: "มหาวิทยาลัยเชิดชูเกียรตินักศึกษาที่มีผลงานทางวิชาการและจริยธรรมที่โดดเด่น"
   },
   {
     id: "v_b1_edu_13",
@@ -846,9 +906,9 @@ export const educationSchoolVocab = [
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
     thai: "หอพักนักศึกษา",
-    alternatives: ["ห้องสมุดกลาง","โรงอาหาร","สนามกีฬา"],
+    alternatives: ["ห้องสมุดกลาง", "โรงอาหารรวม", "สนามกีฬา"],
     example: "Living in an on-campus dormitory helps freshmen make lifelong friendships easily.",
-    exampleThai: "การอาศัยในหอพักนักศึกษาในมหาวิทยาลัยช่วยให้นักศึกษาปีหนึ่งสร้างมิตรภาพตลอดชีวิตได้อย่างง่ายดาย"
+    exampleThai: "การอาศัยในหอพักนักศึกษาช่วยให้นักศึกษาปีหนึ่งสร้างมิตรภาพได้อย่างง่ายดาย"
   },
   {
     id: "v_b1_edu_14",
@@ -858,9 +918,9 @@ export const educationSchoolVocab = [
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
     thai: "ประมวลรายวิชา",
-    alternatives: ["ใบแจ้งเกรด","สมุดบันทึกการบ้าน","ระเบียบการรับสมัคร"],
+    alternatives: ["ใบแจ้งเกรด", "สมุดการบ้าน", "ใบสมัครเรียน"],
     example: "Review the course syllabus thoroughly to understand grading criteria and exam dates.",
-    exampleThai: "อ่านประมวลรายวิชาและแผนการสอนอย่างละเอียดเพื่อทำความเข้าใจเกณฑ์การให้คะแนนและวันสอบ"
+    exampleThai: "อ่านประมวลรายวิชาอย่างละเอียดเพื่อทำความเข้าใจเกณฑ์การให้คะแนนและวันสอบ"
   },
   {
     id: "v_b1_edu_15",
@@ -869,22 +929,10 @@ export const educationSchoolVocab = [
     level: "B1",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "ลงทะเบียนเรียนรายวิชา",
+    thai: "ลงทะเบียนเรียน",
     alternatives: ["ถอนรายวิชา", "ขอจบการศึกษา", "ยื่นใบลาพัก"],
     example: "Undergraduates must register for their elective courses before the system closes at midnight.",
-    exampleThai: "นักศึกษาปริญญาชาติต้องลงทะเบียนเรียนรายวิชาเลือกก่อนระบบปิดทำการตอนเที่ยงคืน"
-  },
-  {
-    id: "v_b1_edu_16",
-    word: "deadline",
-    pos: "n.",
-    level: "B1",
-    category: "education-school",
-    categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "กำหนดเวลาส่งงาน",
-    alternatives: ["วันเปิดภาคเรียน","ตารางสอบ","ชั่วโมงกิจกรรม"],
-    example: "The strict assignment submission deadline is Friday at five in the afternoon sharp.",
-    exampleThai: "กำหนดเวลาส่งงานวิชาการที่เข้มงวดของการส่งงานคือวันศุกร์เวลาห้าโมงเย็นตรงเป๊ะ"
+    exampleThai: "นักศึกษาต้องลงทะเบียนเรียนรายวิชาเลือกก่อนระบบปิดตอนเที่ยงคืน"
   },
   {
     id: "v_b1_edu_17",
@@ -894,9 +942,9 @@ export const educationSchoolVocab = [
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
     thai: "ระเบียบวินัย",
-    alternatives: ["การลงโทษ","การขาดเรียน","การสอบตก"],
+    alternatives: ["การลงโทษ", "การขาดเรียน", "การสอบตก"],
     example: "Cultivating steady self-discipline is essential for successful independent university study.",
-    exampleThai: "การปลูกฝังวินัยในการศึกษาเรียนรู้ในตนเองที่สม่ำเสมอเป็นสิ่งจำเป็นสำหรับการเรียนมหาวิทยาลัยที่ประสบความสำเร็จ"
+    exampleThai: "การปลูกฝังระเบียบวินัยในตนเองเป็นสิ่งจำเป็นสำหรับการเรียนมหาวิทยาลัยให้สำเร็จ"
   },
   {
     id: "v_b1_edu_18",
@@ -906,13 +954,37 @@ export const educationSchoolVocab = [
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
     thai: "ประเมินผล",
-    alternatives: ["เข้าชั้นเรียน","ลงทะเบียน","สอบตก"],
+    alternatives: ["เข้าชั้นเรียน", "ลงทะเบียน", "สอบแก้ตัว"],
     example: "Professors use continuous assessment rubrics to evaluate student critical thinking skills.",
-    exampleThai: "อาจารย์ใช้เกณฑ์การประเมินแบบต่อเนื่องเพื่อประเมินผลสัมฤทธิ์ทางการเรียนด้านทักษะการคิดวิเคราะห์ของนักศึกษา"
+    exampleThai: "อาจารย์ใช้เกณฑ์การประเมินแบบต่อเนื่องเพื่อประเมินผลทักษะการคิดวิเคราะห์ของนักศึกษา"
+  },
+  {
+    id: "v_b1_edu_graduation",
+    word: "graduation",
+    pos: "n.",
+    level: "B1",
+    category: "education-school",
+    categoryLabel: "การศึกษา & โรงเรียน",
+    thai: "การรับปริญญา",
+    alternatives: ["การปฐมนิเทศ", "การสมัครเรียน", "การสอบเข้า"],
+    example: "Her proud parents traveled across the country to attend her university graduation ceremony.",
+    exampleThai: "พ่อแม่ที่ภาคภูมิใจของเธอเดินทางข้ามประเทศเพื่อมาร่วมพิธีการรับปริญญา"
+  },
+  {
+    id: "v_b1_edu_seminar",
+    word: "seminar",
+    pos: "n.",
+    level: "B1",
+    category: "education-school",
+    categoryLabel: "การศึกษา & โรงเรียน",
+    thai: "งานสัมมนา",
+    alternatives: ["งานกีฬาสี", "งานเลี้ยงรุ่น", "งานเปิดบ้าน"],
+    example: "Graduate students debated modern teaching methods during the Friday afternoon seminar.",
+    exampleThai: "นักศึกษาระดับบัณฑิตศึกษาร่วมอภิปรายวิธีการสอนสมัยใหม่ในงานสัมมนาบ่ายวันศุกร์"
   },
 
   // ==========================================
-  // LEVEL B2: 17 WORDS (Upper-Intermediate / A-Level 82)
+  // LEVEL B2: 19 WORDS (Upper-Intermediate / A-Level 82)
   // ==========================================
   {
     id: "v_b2_edu_comprehend",
@@ -921,10 +993,10 @@ export const educationSchoolVocab = [
     level: "B2",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "เข้าใจอย่างลึกซึ้ง",
-    alternatives: ["เข้าใจผิดเพี้ยน","มองข้ามเนื้อหา","ปฏิเสธที่จะฟัง"],
+    thai: "เข้าใจลึกซึ้ง",
+    alternatives: ["เข้าใจผิด", "มองข้ามไป", "ปฏิเสธฟัง"],
     example: "Students often struggle to comprehend complex scientific texts without clear visual diagrams.",
-    exampleThai: "นักเรียนมักประสบความยากลำบากในการเข้าใจอย่างลึกซึ้งในตำราวิทยาศาสตร์ที่ซับซ้อนหากไม่มีแผนภาพประกอบที่ชัดเจน"
+    exampleThai: "นักเรียนมักประสบความยากลำบากในการเข้าใจตำราวิทยาศาสตร์ที่ซับซ้อนหากไม่มีแผนภาพประกอบ"
   },
   {
     id: "v_b2_edu_02",
@@ -933,10 +1005,10 @@ export const educationSchoolVocab = [
     level: "B2",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "ดุษฎีนิพนธ์ปริญญาเอก",
-    alternatives: ["รายงานการบ้านประจำสัปดาห์", "แบบทดสอบปลายภาค", "บทความหนังสือพิมพ์"],
+    thai: "ดุษฎีนิพนธ์",
+    alternatives: ["รายงานการบ้าน", "ข้อสอบปลายภาค", "บทความข่าว"],
     example: "The doctoral candidate defended her three-hundred-page dissertation before an international committee.",
-    exampleThai: "ผู้สมัครระดับปริญญาเอกได้สอบป้องกันดุษฎีนิพนธ์ปริญญาเอกความยาวสามร้อยหน้าต่อหน้าคณะกรรมการนานาชาติ"
+    exampleThai: "ผู้สมัครระดับปริญญาเอกสอบป้องกันดุษฎีนิพนธ์ความยาวสามร้อยหน้าต่อหน้าคณะกรรมการนานาชาติ"
   },
   {
     id: "v_b2_edu_03",
@@ -945,10 +1017,10 @@ export const educationSchoolVocab = [
     level: "B2",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "วิทยานิพนธ์ระดับบัณฑิตศึกษา",
-    alternatives: ["ใบรายงานผลการเรียน", "เอกสารประกอบการสอน", "สมุดจดเลกเชอร์"],
+    thai: "วิทยานิพนธ์",
+    alternatives: ["ใบรายงานเกรด", "เอกสารประกอบ", "สมุดจดเลกเชอร์"],
     example: "His master's thesis analyzed macroeconomic policy adjustments across emerging Asian manufacturing hubs.",
-    exampleThai: "วิทยานิพนธ์ระดับบัณฑิตศึกษาปริญญาโทของเขาวิเคราะห์การปรับนโยบายเศรษฐกิจมหภาคในศูนย์กลางการผลิตในเอเชีย"
+    exampleThai: "วิทยานิพนธ์ปริญญาโทของเขาวิเคราะห์การปรับนโยบายเศรษฐกิจมหภาคในศูนย์กลางการผลิตในเอเชีย"
   },
   {
     id: "v_b2_edu_cite",
@@ -957,10 +1029,10 @@ export const educationSchoolVocab = [
     level: "B2",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "อ้างอิงแหล่งที่มา",
-    alternatives: ["คัดลอกผลงานผู้อื่น","ปลอมแปลงเอกสาร","ละเลยข้อมูล"],
+    thai: "อ้างอิงที่มา",
+    alternatives: ["คัดลอกผลงาน", "ปลอมเอกสาร", "ละเลยข้อมูล"],
     example: "Always remember to cite your sources properly to avoid committing academic plagiarism.",
-    exampleThai: "อย่าลืมอ้างอิงแหล่งที่มาของข้อมูลอย่างถูกต้องเสมอเพื่อหลีกเลี่ยงการโจรกรรมผลงานทางวิชาการ"
+    exampleThai: "อย่าลืมอ้างอิงที่มาของข้อมูลอย่างถูกต้องเสมอเพื่อหลีกเลี่ยงการลอกผลงานทางวิชาการ"
   },
   {
     id: "v_b2_edu_05",
@@ -969,10 +1041,10 @@ export const educationSchoolVocab = [
     level: "B2",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "การคัดลอกผลงานหรือโจรกรรมทางวิชาการ",
-    alternatives: ["การอ้างอิงอย่างถูกต้อง", "งานวิจัยต้นฉบับแท้จริง", "การคิดค้นนวัตกรรมใหม่"],
+    thai: "การลอกผลงาน",
+    alternatives: ["การอ้างอิง", "งานต้นฉบับ", "นวัตกรรมใหม่"],
     example: "Universities enforce zero-tolerance disciplinary policies against deliberate academic plagiarism.",
-    exampleThai: "มหาวิทยาลัยบังคับใช้นโยบายทางวินัยที่ไม่ยอมความเด็ดขาดต่อการคัดลอกผลงานหรือโจรกรรมทางวิชาการโดยเจตนา"
+    exampleThai: "มหาวิทยาลัยบังคับใช้นโยบายทางวินัยอย่างเด็ดขาดต่อการลอกผลงานทางวิชาการโดยเจตนา"
   },
   {
     id: "v_b2_edu_06",
@@ -982,9 +1054,9 @@ export const educationSchoolVocab = [
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
     thai: "วิชาบังคับก่อน",
-    alternatives: ["วิชาเลือกเสรี","วิทยานิพนธ์","การฝึกงาน"],
+    alternatives: ["วิชาเลือกเสรี", "วิทยานิพนธ์", "การฝึกงาน"],
     example: "Passing introductory calculus is an essential prerequisite before enrolling in advanced thermodynamics.",
-    exampleThai: "การสอบผ่านแคลคูลัสเบื้องต้นเป็นวิชาบังคับก่อนที่ต้องสอบผ่านที่สำคัญก่อนลงทะเบียนเรียนอุณหพลศาสตร์ขั้นสูง"
+    exampleThai: "การสอบผ่านแคลคูลัสเบื้องต้นเป็นวิชาบังคับก่อนที่สำคัญก่อนลงทะเบียนเรียนอุณหพลศาสตร์ขั้นสูง"
   },
   {
     id: "v_b2_edu_07",
@@ -994,9 +1066,9 @@ export const educationSchoolVocab = [
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
     thai: "ศิษย์เก่า",
-    alternatives: ["คณาจารย์","นักศึกษาปัจจุบัน","ผู้ปกครอง"],
+    alternatives: ["คณาจารย์", "นักศึกษาใหม่", "ผู้ปกครอง"],
     example: "Distinguished university alumni funded an endowment for underprivileged STEM students.",
-    exampleThai: "สมาคมศิษย์เก่าของสถาบันที่มีชื่อเสียงได้ร่วมบริจาคกองทุนเพื่อนักเรียนสาขาวิทยาศาสตร์ที่ขาดแคลนทุนทรัพย์"
+    exampleThai: "ศิษย์เก่าที่มีชื่อเสียงของมหาวิทยาลัยร่วมบริจาคกองทุนเพื่อนักเรียนสาขาวิทยาศาสตร์ที่ขาดแคลนทุนทรัพย์"
   },
   {
     id: "v_b2_edu_08",
@@ -1005,10 +1077,10 @@ export const educationSchoolVocab = [
     level: "B2",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "การรับรองมาตรฐานวิทยฐานะสถาบัน",
-    alternatives: ["การเพิกถอนใบอนุญาต", "การจัดอันดับมหาวิทยาลัยไม่เป็นทางการ", "การประท้วงของนักศึกษา"],
+    thai: "การรับรองมาตรฐาน",
+    alternatives: ["การเพิกถอนสิทธิ์", "การจัดอันดับ", "การประท้วง"],
     example: "The business school attained prestigious international accreditation for its MBA program.",
-    exampleThai: "คณะบริหารธุรกิจได้รับการรับรองมาตรฐานวิทยฐานะสถาบันระดับนานาชาติอันทรงเกียรติสำหรับหลักสูตรเอ็มบีเอ"
+    exampleThai: "คณะบริหารธุรกิจได้รับการรับรองมาตรฐานระดับนานาชาติสำหรับหลักสูตรเอ็มบีเอ"
   },
   {
     id: "v_b2_edu_09",
@@ -1017,10 +1089,10 @@ export const educationSchoolVocab = [
     level: "B2",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "ระเบียบวิธีวิจัยทางวิชาการ",
-    alternatives: ["การคาดเดาส่วนบุคคล", "ความเชื่อโบราณ", "บทความวิจารณ์ทั่วไป"],
+    thai: "ระเบียบวิธีวิจัย",
+    alternatives: ["การคาดเดา", "ความเชื่อเดิม", "บทวิจารณ์"],
     example: "The empirical paper outlines rigorous statistical methodology used to analyze climate datasets.",
-    exampleThai: "บทความวิจัยเชิงประจักษ์สรุประเบียบวิธีวิจัยทางวิชาการทางสถิติที่เข้มงวดซึ่งใช้ในการวิเคราะห์ชุดข้อมูลสภาพภูมิอากาศ"
+    exampleThai: "บทความวิจัยสรุประเบียบวิธีวิจัยทางสถิติที่ใช้ในการวิเคราะห์ชุดข้อมูลสภาพภูมิอากาศ"
   },
   {
     id: "v_b2_edu_10",
@@ -1029,10 +1101,10 @@ export const educationSchoolVocab = [
     level: "B2",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "กิจกรรมเสริมหลักสูตร",
-    alternatives: ["วิชาบังคับแกนกลาง", "การสอบวัดระดับมาตรฐาน", "การบรรยายภาคทฤษฎี"],
+    thai: "นอกหลักสูตร",
+    alternatives: ["วิชาบังคับ", "การสอบวัดผล", "ภาคทฤษฎี"],
     example: "Active participation in extracurricular debate and sports clubs enriches university applications.",
-    exampleThai: "การมีส่วนร่วมอย่างกระตือรือร้นในกิจกรรมเสริมหลักสูตรด้านการโต้วาทีและชมรมกีฬาช่วยเพิ่มความโดดเด่นให้ใบสมัครมหาวิทยาลัย"
+    exampleThai: "การเข้าร่วมชมรมโต้วาทีและกีฬานอกหลักสูตรช่วยเพิ่มความโดดเด่นให้ใบสมัครมหาวิทยาลัย"
   },
   {
     id: "v_b2_edu_illustrate",
@@ -1042,9 +1114,9 @@ export const educationSchoolVocab = [
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
     thai: "ยกตัวอย่างอธิบาย",
-    alternatives: ["บิดเบือนข้อเท็จจริง","ปกปิดหลักฐาน","ทำให้สับสนงุนงง"],
+    alternatives: ["บิดเบือนข้อมูล", "ปกปิดหลักฐาน", "ทำให้สับสน"],
     example: "The professor used real-world case studies to illustrate complex economic principles.",
-    exampleThai: "อาจารย์ใช้กรณีศึกษาในโลกแห่งความเป็นจริงเพื่อยกตัวอย่างอธิบายหลักการทางเศรษฐศาสตร์ที่ซับซ้อน"
+    exampleThai: "อาจารย์ใช้กรณีศึกษาจริงเพื่อยกตัวอย่างอธิบายหลักการทางเศรษฐศาสตร์ที่ซับซ้อน"
   },
   {
     id: "v_b2_edu_formulate",
@@ -1054,9 +1126,9 @@ export const educationSchoolVocab = [
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
     thai: "คิดค้นกำหนดขึ้น",
-    alternatives: ["ลบล้างข้อเท็จจริง","ลอกเลียนแบบคำตอบ","ยกเลิกโครงการ"],
+    alternatives: ["ลบล้างข้อมูล", "ลอกเลียนแบบ", "ยกเลิกแผน"],
     example: "Researchers must formulate a testable hypothesis before conducting clinical experiments.",
-    exampleThai: "นักวิจัยต้องคิดค้นกำหนดสมมติฐานที่สามารถทดสอบได้ก่อนจะเริ่มการทดลองทางคลินิก"
+    exampleThai: "นักวิจัยต้องคิดค้นกำหนดสมมติฐานที่ทดสอบได้ก่อนเริ่มการทดลองทางคลินิก"
   },
   {
     id: "v_b2_edu_13",
@@ -1065,10 +1137,10 @@ export const educationSchoolVocab = [
     level: "B2",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "การประชุมทางวิชาการเพื่อแลกเปลี่ยนความรู้",
-    alternatives: ["การประกวดความสามารถดนตรี", "งานแสดงสินค้า", "การชุมนุมประท้วง"],
+    thai: "งานประชุมวิชาการ",
+    alternatives: ["การประกวดดนตรี", "งานแสดงสินค้า", "การชุมนุม"],
     example: "The international symposium on renewable biofuels brought together leading biochemists and engineers.",
-    exampleThai: "การประชุมทางวิชาการเพื่อแลกเปลี่ยนความรู้ระดับนานาชาติเรื่องเชื้อเพลิงชีวภาพหมุนเวียนได้รวบรวมนักชีวเคมีและวิศวกรชั้นนำ"
+    exampleThai: "งานประชุมวิชาการระดับนานาชาติเรื่องเชื้อเพลิงชีวภาพหมุนเวียนรวบรวมนักชีวเคมีและวิศวกรชั้นนำ"
   },
   {
     id: "v_b2_edu_analyze",
@@ -1077,10 +1149,10 @@ export const educationSchoolVocab = [
     level: "B2",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "วิเคราะห์อย่างละเอียด",
-    alternatives: ["เดาสุ่มคำตอบ","มองข้ามรายละเอียด","รวบรวมแบบผิวเผิน"],
+    thai: "วิเคราะห์ละเอียด",
+    alternatives: ["เดาสุ่มคำตอบ", "มองข้ามไป", "สรุปผิวเผิน"],
     example: "Candidates in the examination are asked to analyze historical trends from various data tables.",
-    exampleThai: "ผู้เข้าสอบถูกขอให้วิเคราะห์อย่างละเอียดเกี่ยวกับแนวโน้มทางประวัติศาสตร์จากตารางข้อมูลต่างๆ"
+    exampleThai: "ผู้เข้าสอบถูกขอให้วิเคราะห์แนวโน้มทางประวัติศาสตร์จากตารางข้อมูลต่างๆ อย่างละเอียด"
   },
   {
     id: "v_b2_edu_15",
@@ -1089,10 +1161,10 @@ export const educationSchoolVocab = [
     level: "B2",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "กระบวนการรับรู้และคิดของสมอง",
-    alternatives: ["การเคลื่อนไหวของกล้ามเนื้อ", "การย่อยอาหารของร่างกาย", "การไหลเวียนโลหิต"],
+    thai: "กระบวนการรับรู้",
+    alternatives: ["การเคลื่อนไหว", "การย่อยอาหาร", "การไหลเวียนเลือด"],
     example: "Educational psychologists study how multilingual environments enhance executive human cognition.",
-    exampleThai: "นักจิตวิทยาการศึกษาศึกษาวิธีการที่สภาพแวดล้อมหลายภาษาช่วยเสริมสร้างกระบวนการรับรู้และคิดของสมองของมนุษย์"
+    exampleThai: "นักจิตวิทยาการศึกษาศึกษาว่าสภาพแวดล้อมหลายภาษาช่วยเสริมสร้างกระบวนการรับรู้ของมนุษย์อย่างไร"
   },
   {
     id: "v_b2_edu_16",
@@ -1101,10 +1173,10 @@ export const educationSchoolVocab = [
     level: "B2",
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
-    thai: "บันทึกข้อตกลงความร่วมมือทางวิชาการ",
-    alternatives: ["ใบเสร็จชำระเงิน", "จดหมายตักเตือน", "เอกสารโฆษณา"],
+    thai: "บันทึกข้อตกลง",
+    alternatives: ["ใบเสร็จรับเงิน", "จดหมายตักเตือน", "ใบโฆษณา"],
     example: "The two universities signed a historic memorandum of understanding for student exchanges.",
-    exampleThai: "สองมหาวิทยาลัยได้ลงนามในบันทึกข้อตกลงความร่วมมือทางวิชาการครั้งประวัติศาสตร์เพื่อการแลกเปลี่ยนนักศึกษา"
+    exampleThai: "สองมหาวิทยาลัยได้ลงนามในบันทึกข้อตกลงความร่วมมือเพื่อการแลกเปลี่ยนนักศึกษา"
   },
   {
     id: "v_b2_edu_17",
@@ -1114,8 +1186,32 @@ export const educationSchoolVocab = [
     category: "education-school",
     categoryLabel: "การศึกษา & โรงเรียน",
     thai: "ทุนวิจัย",
-    alternatives: ["เงินกู้ยืม","ค่าธรรมเนียมหอพัก","รางวัลเรียนดี"],
+    alternatives: ["เงินกู้ยืม", "ค่าหอพัก", "รางวัลเรียนดี"],
     example: "She was awarded an international postdoctoral research fellowship to study cancer genomics.",
-    exampleThai: "เธอได้รับรางวัลทุนทำวิจัยหลังปริญญาเอกระดับนานาชาติเพื่อศึกษาพันธุศาสตร์ของโรคมะเร็ง"
+    exampleThai: "เธอได้รับทุนวิจัยหลังปริญญาเอกระดับนานาชาติเพื่อศึกษาพันธุศาสตร์ของโรคมะเร็ง"
+  },
+  {
+    id: "v_b2_edu_rubric",
+    word: "rubric",
+    pos: "n.",
+    level: "B2",
+    category: "education-school",
+    categoryLabel: "การศึกษา & โรงเรียน",
+    thai: "เกณฑ์การให้คะแนน",
+    alternatives: ["ใบแจ้งผลการเรียน", "ตารางสอบปลายภาค", "ระเบียบการแต่งกาย"],
+    example: "Teachers shared the essay grading rubric so students knew how points would be awarded.",
+    exampleThai: "คุณครูแจกเกณฑ์การให้คะแนนเรียงความเพื่อให้นักเรียนรู้ว่าคะแนนแต่ละส่วนคิดอย่างไร"
+  },
+  {
+    id: "v_b2_edu_literacy",
+    word: "literacy",
+    pos: "n.",
+    level: "B2",
+    category: "education-school",
+    categoryLabel: "การศึกษา & โรงเรียน",
+    thai: "การรู้หนังสือ",
+    alternatives: ["การคำนวณเลข", "การวาดภาพ", "การทดลองวิทย์"],
+    example: "Community reading programs have significantly improved adult literacy rates in rural areas.",
+    exampleThai: "โครงการส่งเสริมการอ่านในชุมชนช่วยเพิ่มอัตราการรู้หนังสือของผู้ใหญ่ในพื้นที่ชนบทได้อย่างมาก"
   }
 ];

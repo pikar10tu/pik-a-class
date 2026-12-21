@@ -1,6 +1,6 @@
 export const shoppingMoneyVocab = [
   // ==========================================
-  // LEVEL A1: 30 WORDS (Beginner / Elementary)
+  // LEVEL A1: 32 WORDS (Beginner / Elementary)
   // ==========================================
   {
     id: "v_a1_shop_01",
@@ -9,10 +9,10 @@ export const shoppingMoneyVocab = [
     level: "A1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "ซื้อหาสิ่งของ",
-    alternatives: ["ขายทอดตลาด", "ขอยืมใช้", "แจกจ่ายฟรี"],
+    thai: "ซื้อ",
+    alternatives: ["ขาย", "ยืม", "แจก"],
     example: "I want to buy fresh tropical fruit at the open-air morning market.",
-    exampleThai: "ฉันต้องการซื้อหาสิ่งของผลไม้เมืองร้อนสดใหม่ที่ตลาดเช้ากลางแจ้ง"
+    exampleThai: "ฉันต้องการซื้อผลไม้เมืองร้อนสดใหม่ที่ตลาดเช้ากลางแจ้ง"
   },
   {
     id: "v_a1_shop_02",
@@ -21,10 +21,10 @@ export const shoppingMoneyVocab = [
     level: "A1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "ขายสินค้า",
-    alternatives: ["ซื้อเข้ามา", "บริจาคให้", "กักตุนไว้"],
+    thai: "ขาย",
+    alternatives: ["ซื้อ", "บริจาค", "เก็บไว้"],
     example: "Street merchants sell crispy banana fritters along the bustling sidewalk.",
-    exampleThai: "พ่อค้าแม่ค้าริมทางขายสินค้ากล้วยทอดกรอบตลอดแนวทางเท้าอันคึกคัก"
+    exampleThai: "พ่อค้าแม่ค้าริมทางขายกล้วยทอดกรอบตลอดแนวทางเท้าอันคึกคัก"
   },
   {
     id: "v_a1_shop_03",
@@ -33,10 +33,10 @@ export const shoppingMoneyVocab = [
     level: "A1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "มีราคาขาย",
-    alternatives: ["ได้กำไร", "ลดราคาลง", "แจกให้ฟรี"],
+    thai: "มีราคา",
+    alternatives: ["ได้กำไร", "ลดราคา", "แจกฟรี"],
     example: "How much does this handcrafted ceramic coffee mug cost?",
-    exampleThai: "แก้วกาแฟเซรามิกทำมือใบนี้มีราคาขายเท่าไหร่"
+    exampleThai: "แก้วกาแฟเซรามิกทำมือใบนี้มีราคาเท่าไหร่"
   },
   {
     id: "v_a1_shop_04",
@@ -45,10 +45,10 @@ export const shoppingMoneyVocab = [
     level: "A1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "ชำระเงินค่าสินค้า",
-    alternatives: ["ขอผัดผ่อนหนี้", "รับเงินทอน", "ขอยืมเงิน"],
+    thai: "จ่ายเงิน",
+    alternatives: ["ขอผ่อน", "รับเงินทอน", "ขอยืมเงิน"],
     example: "Can I pay for these groceries with a digital QR code scan?",
-    exampleThai: "ฉันสามารถชำระเงินค่าสินค้าของชำเหล่านี้ด้วยการสแกนคิวอาร์โค้ดดิจิทัลได้ไหม"
+    exampleThai: "ฉันสามารถจ่ายเงินค่าของชำเหล่านี้ด้วยการสแกนคิวอาร์โค้ดได้ไหม"
   },
   {
     id: "v_a1_shop_05",
@@ -57,10 +57,10 @@ export const shoppingMoneyVocab = [
     level: "A1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "ราคาป้ายจำหน่าย",
-    alternatives: ["คุณภาพสินค้า", "วันที่ผลิต", "ขนาดบรรจุ"],
+    thai: "ราคา",
+    alternatives: ["คุณภาพ", "วันผลิต", "ขนาด"],
     example: "The price tag on the cotton shirt clearly shows three hundred baht.",
-    exampleThai: "ราคาป้ายจำหน่ายบนเสื้อเชิ้ตผ้าฝ้ายแสดงตัวเลขสามร้อยบาทไว้อย่างชัดเจน"
+    exampleThai: "ป้ายราคาบนเสื้อเชิ้ตผ้าฝ้ายแสดงตัวเลขสามร้อยบาทไว้อย่างชัดเจน"
   },
   {
     id: "v_a1_shop_06",
@@ -69,10 +69,10 @@ export const shoppingMoneyVocab = [
     level: "A1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "เงินทองใช้จ่าย",
-    alternatives: ["กระเป๋าสตางค์", "ตู้เซฟ", "บัตรประชาชน"],
+    thai: "เงิน",
+    alternatives: ["กระเป๋า", "ตู้เซฟ", "บัตร"],
     example: "Always keep emergency cash money tucked safely in your inside pocket.",
-    exampleThai: "เก็บเงินทองใช้จ่ายสดฉุกเฉินไว้ในกระเป๋าเสื้อด้านในอย่างปลอดภัยเสมอ"
+    exampleThai: "เก็บเงินสดฉุกเฉินไว้ในกระเป๋าเสื้อด้านในอย่างปลอดภัยเสมอ"
   },
   {
     id: "v_a1_shop_07",
@@ -81,10 +81,10 @@ export const shoppingMoneyVocab = [
     level: "A1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "เงินสดในมือ",
-    alternatives: ["เช็คสั่งจ่าย", "บัตรเครดิต", "เหรียญดิจิทัล"],
+    thai: "เงินสด",
+    alternatives: ["เช็ค", "บัตรเครดิต", "เหรียญ"],
     example: "Traditional small noodle vendors prefer receiving exact payment in cash.",
-    exampleThai: "ร้านก๋วยเตี๋ยวโบราณขนาดเล็กชอบรับการชำระเงินด้วยเงินสดในมือตามจำนวนที่พอดี"
+    exampleThai: "ร้านก๋วยเตี๋ยวขนาดเล็กชอบรับการชำระเงินด้วยเงินสดตามจำนวนที่พอดี"
   },
   {
     id: "v_a1_shop_08",
@@ -93,10 +93,10 @@ export const shoppingMoneyVocab = [
     level: "A1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "เหรียญกษาปณ์",
-    alternatives: ["ธนบัตรใบใหญ่", "บัตรสมาชิก", "คูปองกระดาษ"],
+    thai: "เหรียญ",
+    alternatives: ["ธนบัตร", "บัตรสมาชิก", "คูปอง"],
     example: "Insert a ten-baht coin into the laundry washing machine slot.",
-    exampleThai: "หยอดเหรียญกษาปณ์สิบบาทลงในช่องหยอดของเครื่องซักผ้าหยอดเหรียญ"
+    exampleThai: "หยอดเหรียญสิบบาทลงในช่องหยอดของเครื่องซักผ้าหยอดเหรียญ"
   },
   {
     id: "v_a1_shop_09",
@@ -105,10 +105,10 @@ export const shoppingMoneyVocab = [
     level: "A1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "สกุลเงินดอลลาร์",
-    alternatives: ["สกุลเงินยูโร", "สกุลเงินเยน", "สกุลเงินปอนด์"],
+    thai: "ดอลลาร์",
+    alternatives: ["ยูโร", "เยน", "ปอนด์"],
     example: "The tourist exchanged two hundred American dollar banknotes at the counter.",
-    exampleThai: "นักท่องเที่ยวแลกธนบัตรสกุลเงินดอลลาร์สหรัฐสองร้อยดอลลาร์ที่เคาน์เตอร์"
+    exampleThai: "นักท่องเที่ยวแลกธนบัตรดอลลาร์สหรัฐสองร้อยดอลลาร์ที่เคาน์เตอร์"
   },
   {
     id: "v_a1_shop_10",
@@ -117,10 +117,10 @@ export const shoppingMoneyVocab = [
     level: "A1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "สกุลเงินบาทไทย",
-    alternatives: ["สกุลเงินดอลลาร์", "สกุลเงินเยน", "สกุลเงินวอน"],
+    thai: "บาท",
+    alternatives: ["ดอลลาร์", "เยน", "วอน"],
     example: "A fragrant bowl of boat noodles costs only fifty Thai baht.",
-    exampleThai: "ก๋วยเตี๋ยวเรือรสหอมเข้มข้นราคาเพียงห้าสิบสกุลเงินบาทไทยเท่านั้น"
+    exampleThai: "ก๋วยเตี๋ยวเรือรสหอมเข้มข้นราคาเพียงห้าสิบบาทเท่านั้น"
   },
   {
     id: "v_a1_shop_11",
@@ -129,10 +129,10 @@ export const shoppingMoneyVocab = [
     level: "A1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "ตลาดสดชุมชน",
-    alternatives: ["ห้างสรรพสินค้าหรู", "โรงพยาบาล", "สถานีตำรวจ"],
+    thai: "ตลาด",
+    alternatives: ["ห้าง", "โรงพยาบาล", "สถานีตำรวจ"],
     example: "Locals flock to the fresh morning market to buy seafood and crisp vegetables.",
-    exampleThai: "ชาวบ้านหลั่งไหลไปยังตลาดสดชุมชนยามเช้าเพื่อซื้ออาหารทะเลและผักสดกรอบ"
+    exampleThai: "ชาวบ้านหลั่งไหลไปยังตลาดสดยามเช้าเพื่อซื้ออาหารทะเลและผักสดกรอบ"
   },
   {
     id: "v_a1_shop_12",
@@ -141,10 +141,10 @@ export const shoppingMoneyVocab = [
     level: "A1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "ร้านค้าขายของ",
-    alternatives: ["โรงงานผลิต", "อู่ซ่อมรถ", "ธนาคาร"],
+    thai: "ร้านค้า",
+    alternatives: ["โรงงาน", "อู่ซ่อมรถ", "ธนาคาร"],
     example: "There is a twenty-four-hour convenience store situated directly across our street.",
-    exampleThai: "มีร้านค้าขายของสะดวกซื้อเปิดยี่สิบสี่ชั่วโมงตั้งอยู่ตรงข้ามถนนของเราพอดี"
+    exampleThai: "มีร้านสะดวกซื้อเปิดยี่สิบสี่ชั่วโมงตั้งอยู่ตรงข้ามถนนของเราพอดี"
   },
   {
     id: "v_a1_shop_13",
@@ -153,10 +153,10 @@ export const shoppingMoneyVocab = [
     level: "A1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "ราคาถูกย่อมเยา",
-    alternatives: ["ราคาแพงลิบลิ่ว", "หรูหราฟุ่มเฟือย", "หายากราคาแพง"],
+    thai: "ราคาถูก",
+    alternatives: ["ราคาแพง", "หรูหรา", "หายาก"],
     example: "Street food meals in Bangkok are deliciously cheap and nutritious.",
-    exampleThai: "อาหารริมทางในกรุงเทพฯ มีรสชาติอร่อยในราคาถูกย่อมเยาและมีคุณค่าทางอาหาร"
+    exampleThai: "อาหารริมทางในกรุงเทพฯ มีรสชาติอร่อยในราคาถูกและมีคุณค่าทางอาหาร"
   },
   {
     id: "v_a1_shop_14",
@@ -165,10 +165,10 @@ export const shoppingMoneyVocab = [
     level: "A1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "ราคาแพงเกินตัว",
-    alternatives: ["ราคาถูกย่อมเยา", "แจกจ่ายฟรี", "ลดกระหน่ำ"],
+    thai: "ราคาแพง",
+    alternatives: ["ราคาถูก", "แจกฟรี", "ลดราคา"],
     example: "Designer leather handbags displayed in luxury boutiques are extremely expensive.",
-    exampleThai: "กระเป๋าถือหนังแท้แบรนด์เนมที่จัดแสดงในร้านบูติกหรูหรามีราคาแพงเกินตัวอย่างยิ่ง"
+    exampleThai: "กระเป๋าถือหนังแท้แบรนด์เนมที่จัดแสดงในร้านบูติกหรูหรามีราคาแพงมาก"
   },
   {
     id: "v_a1_shop_15",
@@ -177,10 +177,10 @@ export const shoppingMoneyVocab = [
     level: "A1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "ใช้จ่ายเงินทอง",
-    alternatives: ["เก็บออมเงิน", "หาเงินเข้ากระเป๋า", "ฝากเงินธนาคาร"],
+    thai: "ใช้จ่าย",
+    alternatives: ["เก็บออม", "หาเงิน", "ฝากเงิน"],
     example: "Be prudent and do not spend more money than you earn each month.",
-    exampleThai: "จงรอบคอบและอย่าใช้จ่ายเงินทองมากเกินกว่าที่ตนเองหาได้ในแต่ละเดือน"
+    exampleThai: "จงรอบคอบและอย่าใช้จ่ายเงินมากเกินกว่าที่ตนเองหาได้ในแต่ละเดือน"
   },
   {
     id: "v_a1_shop_16",
@@ -189,10 +189,10 @@ export const shoppingMoneyVocab = [
     level: "A1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "เดินเลือกซื้อของ",
-    alternatives: ["ทำงานในออฟฟิศ", "นั่งอ่านหนังสือ", "นอนหลับพัก"],
+    thai: "ซื้อของ",
+    alternatives: ["ทำงาน", "อ่านหนังสือ", "นอนหลับ"],
     example: "We love to shop for handmade vintage dresses at the weekend flea market.",
-    exampleThai: "พวกเราชอบเดินเลือกซื้อของชุดกระโปรงวินเทจทำมือที่ตลาดนัดสุดสัปดาห์"
+    exampleThai: "พวกเราชอบซื้อของชุดกระโปรงวินเทจทำมือที่ตลาดนัดสุดสัปดาห์"
   },
   {
     id: "v_a1_shop_17",
@@ -201,10 +201,10 @@ export const shoppingMoneyVocab = [
     level: "A1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "แจกฟรีไม่คิดเงิน",
-    alternatives: ["คิดราคาแพง", "มีค่าธรรมเนียม", "ต้องวางมัดจำ"],
+    thai: "ฟรี",
+    alternatives: ["แพง", "ลดราคา", "มัดจำ"],
     example: "The bookstore offers a complimentary free bookmark with every novel purchased.",
-    exampleThai: "ร้านหนังสือมอบที่คั่นหนังสือแจกฟรีไม่คิดเงินเป็นของสมนาคุณสำหรับนิยายทุกเล่มที่ซื้อ"
+    exampleThai: "ร้านหนังสือมอบที่คั่นหนังสือฟรีเป็นของสมนาคุณสำหรับนิยายทุกเล่มที่ซื้อ"
   },
   {
     id: "v_a1_shop_18",
@@ -213,10 +213,10 @@ export const shoppingMoneyVocab = [
     level: "A1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "เงินทอนค่าสินค้า",
-    alternatives: ["ใบเสร็จภาษี", "คูปองแลกของ", "ถุงช้อปปิ้ง"],
+    thai: "เงินทอน",
+    alternatives: ["ใบเสร็จ", "คูปอง", "ถุงผ้า"],
     example: "Here is your grocery receipt and twenty baht in coin change.",
-    exampleThai: "นี่คือใบเสร็จของชำและเงินทอนค่าสินค้าเหรียญยี่สิบบาทของคุณค่ะ"
+    exampleThai: "นี่คือใบเสร็จของชำและเงินทอนเหรียญยี่สิบบาทของคุณค่ะ"
   },
   {
     id: "v_a1_shop_19",
@@ -225,10 +225,10 @@ export const shoppingMoneyVocab = [
     level: "A1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "กระเป๋าใส่สตางค์สตรี",
-    alternatives: ["กระเป๋าเดินทางใหญ่", "ถุงผ้าใบหนา", "เป้สะพายหลัง"],
+    thai: "กระเป๋าถือ",
+    alternatives: ["กระเป๋าเดินทาง", "ถุงผ้า", "เป้สะพาย"],
     example: "She reached into her leather shoulder purse to retrieve the house keys.",
-    exampleThai: "เธอล้วงมือเข้าไปในกระเป๋าใส่สตางค์สตรีหนังสะพายไหล่เพื่อหยิบกุญแจบ้าน"
+    exampleThai: "เธอล้วงมือเข้าไปในกระเป๋าถือหนังสะพายไหล่เพื่อหยิบกุญแจบ้าน"
   },
   {
     id: "v_a1_shop_20",
@@ -237,10 +237,10 @@ export const shoppingMoneyVocab = [
     level: "A1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "ถุงผ้าใส่ของ",
-    alternatives: ["กล่องกระดาษพัสดุ", "ถังขยะพลาสติก", "ตระกร้าผ้า"],
+    thai: "ถุง",
+    alternatives: ["กล่อง", "ถัง", "ตะกร้า"],
     example: "Bring a reusable cotton shopping bag to reduce single-use plastic waste.",
-    exampleThai: "พกถุงผ้าใส่ของผ้าฝ้ายที่นำกลับมาใช้ซ้ำได้เพื่อลดขยะพลาสติกใช้ครั้งเดียว"
+    exampleThai: "พกถุงผ้าฝ้ายที่นำกลับมาใช้ซ้ำได้เพื่อลดขยะพลาสติกใช้ครั้งเดียว"
   },
   {
     id: "v_a1_shop_21",
@@ -249,10 +249,10 @@ export const shoppingMoneyVocab = [
     level: "A1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "รองเท้าคู่ใหม่",
-    alternatives: ["ถุงเท้าคู่สั้น", "เชือกผูกรองเท้า", "แผ่นรองพื้นรองเท้า"],
+    thai: "รองเท้า",
+    alternatives: ["ถุงเท้า", "เชือกรองเท้า", "หมวก"],
     example: "He bought a durable pair of cushioned running shoes for the marathon.",
-    exampleThai: "เขาซื้อรองเท้าคู่ใหม่สำหรับวิ่งที่มีพื้นนุ่มและทนทานสำหรับการแข่งขันมาราธอน"
+    exampleThai: "เขาซื้อรองเท้าวิ่งที่มีพื้นนุ่มและทนทานสำหรับการแข่งขันมาราธอน"
   },
   {
     id: "v_a1_shop_22",
@@ -261,10 +261,10 @@ export const shoppingMoneyVocab = [
     level: "A1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "เสื้อเชิ้ตสวมใส่",
-    alternatives: ["กางเกงขายาว", "เข็มขัดหนัง", "เนคไทไหม"],
+    thai: "เสื้อเชิ้ต",
+    alternatives: ["กางเกง", "เข็มขัด", "เนคไท"],
     example: "Iron your crisp white collared shirt neatly before heading to work.",
-    exampleThai: "รีดเสื้อเชิ้ตสวมใส่มีปกสีขาวตัวเก่งของคุณให้เรียบก่อนเดินทางไปทำงาน"
+    exampleThai: "รีดเสื้อเชิ้ตมีปกสีขาวตัวเก่งของคุณให้เรียบก่อนเดินทางไปทำงาน"
   },
   {
     id: "v_a1_shop_23",
@@ -273,10 +273,10 @@ export const shoppingMoneyVocab = [
     level: "A1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "ชุดกระโปรงสตรี",
-    alternatives: ["ชุดสูทสากล", "กางเกงยีนส์", "เสื้อกั๊กกันหนาว"],
+    thai: "ชุดกระโปรง",
+    alternatives: ["ชุดสูท", "กางเกงยีนส์", "เสื้อกั๊ก"],
     example: "She wore a graceful floral silk dress to her sister's wedding party.",
-    exampleThai: "เธอสวมชุดกระโปรงสตรีผ้าไหมลายดอกไม้อันสง่างามไปงานเลี้ยงแต่งงานของพี่สาว"
+    exampleThai: "เธอสวมชุดกระโปรงผ้าไหมลายดอกไม้อันสง่างามไปงานเลี้ยงแต่งงานของพี่สาว"
   },
   {
     id: "v_a1_shop_24",
@@ -285,10 +285,10 @@ export const shoppingMoneyVocab = [
     level: "A1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "หมวกปีกบังแดด",
-    alternatives: ["แว่นตากันแดด", "ผ้าพันคอ", "ร่มพับ"],
+    thai: "หมวก",
+    alternatives: ["แว่นตา", "ผ้าพันคอ", "ร่ม"],
     example: "Put on a wide-brimmed straw hat to protect your face at the beach.",
-    exampleThai: "สวมหมวกปีกบังแดดสานปีกกว้างเพื่อปกป้องใบหน้าของคุณที่ชายหาด"
+    exampleThai: "สวมหมวกสานปีกกว้างเพื่อปกป้องใบหน้าของคุณที่ชายหาด"
   },
   {
     id: "v_a1_shop_25",
@@ -297,10 +297,10 @@ export const shoppingMoneyVocab = [
     level: "A1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "เปิดทำการค้าขาย",
-    alternatives: ["ปิดร้านสนิท", "หยุดปรับปรุง", "ย้ายสถานที่"],
+    thai: "เปิด",
+    alternatives: ["ปิด", "หยุด", "ย้าย"],
     example: "The department store is open from ten in the morning until nine at night.",
-    exampleThai: "ห้างสรรพสินค้าเปิดทำการค้าขายตั้งแต่สิบโมงเช้าจนถึงสามทุ่มทุกวัน"
+    exampleThai: "ห้างสรรพสินค้าเปิดตั้งแต่สิบโมงเช้าจนถึงสามทุ่มทุกวัน"
   },
   {
     id: "v_a1_shop_26",
@@ -309,10 +309,10 @@ export const shoppingMoneyVocab = [
     level: "A1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "ปิดร้านค้า",
-    alternatives: ["เปิดต้อนรับลูกค้า", "จัดวางสินค้า", "เริ่มโปรโมชัน"],
+    thai: "ปิดร้าน",
+    alternatives: ["เปิดร้าน", "จัดสินค้า", "เริ่มลดราคา"],
     example: "The specialty bakery shops close early once daily batches sell out completely.",
-    exampleThai: "ร้านขนมอบพิเศษปิดร้านค้าแต่หัววันทันทีที่สินค้าที่ทำในแต่ละวันขายหมดเกลี้ยง"
+    exampleThai: "ร้านขนมอบพิเศษปิดร้านแต่หัววันทันทีที่สินค้าที่ทำในแต่ละวันขายหมดเกลี้ยง"
   },
   {
     id: "v_a1_shop_27",
@@ -321,10 +321,10 @@ export const shoppingMoneyVocab = [
     level: "A1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "หนักมากเกินยก",
-    alternatives: ["เบาหวิว", "พกพาสะดวก", "กะทัดรัด"],
+    thai: "หนัก",
+    alternatives: ["เบา", "เล็ก", "สั้น"],
     example: "The supermarket grocery basket was too heavy for the young child to lift.",
-    exampleThai: "ตะกร้าของชำซูเปอร์มาร์เก็ตหนักมากเกินยกสำหรับเด็กเล็กที่จะยกขึ้นไหว"
+    exampleThai: "ตะกร้าของชำซูเปอร์มาร์เก็ตหนักเกินกว่าที่เด็กเล็กจะยกขึ้นไหว"
   },
   {
     id: "v_a1_shop_28",
@@ -333,10 +333,10 @@ export const shoppingMoneyVocab = [
     level: "A1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "น้ำหนักเบาพกง่าย",
-    alternatives: ["หนักอึ้ง", "เทอะทะเกะกะ", "เคลื่อนย้ายยาก"],
+    thai: "เบา",
+    alternatives: ["หนัก", "ใหญ่", "หนา"],
     example: "Carbon-fiber shopping trolley frames are impressively light and sturdy.",
-    exampleThai: "โครงรถเข็นช้อปปิ้งคาร์บอนไฟเบอร์มีน้ำหนักเบาพกง่ายและแข็งแรงทนทานอย่างน่าประทับใจ"
+    exampleThai: "โครงรถเข็นช้อปปิ้งคาร์บอนไฟเบอร์มีน้ำหนักเบาและแข็งแรงทนทานอย่างน่าประทับใจ"
   },
   {
     id: "v_a1_shop_29",
@@ -345,10 +345,10 @@ export const shoppingMoneyVocab = [
     level: "A1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "ขนาดใหญ่จุใจ",
-    alternatives: ["ขนาดเล็กจิ๋ว", "ขนาดพอดีตัว", "คับแคบ"],
+    thai: "ใหญ่",
+    alternatives: ["เล็ก", "พอดี", "แคบ"],
     example: "They purchased a big stainless steel refrigerator during the annual factory sale.",
-    exampleThai: "พวกเขาซื้อตู้เย็นสแตนเลสขนาดใหญ่จุใจในช่วงลดราคาประจำปีของโรงงาน"
+    exampleThai: "พวกเขาซื้อตู้เย็นสแตนเลสขนาดใหญ่ในช่วงลดราคาประจำปีของโรงงาน"
   },
   {
     id: "v_a1_shop_30",
@@ -357,10 +357,34 @@ export const shoppingMoneyVocab = [
     level: "A1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "ขนาดกะทัดรัด",
-    alternatives: ["ขนาดใหญ่โต", "มหึมา", "เทอะทะ"],
+    thai: "เล็ก",
+    alternatives: ["ใหญ่", "กว้าง", "หนา"],
     example: "She opted for a small leather purse that easily fits into her blazer pocket.",
-    exampleThai: "เธอเลือกกระเป๋าสตางค์หนังขนาดกะทัดรัดที่ใส่ลงในกระเป๋าเสื้อสูทได้อย่างพอดี"
+    exampleThai: "เธอเลือกกระเป๋าสตางค์หนังขนาดเล็กที่ใส่ลงในกระเป๋าเสื้อสูทได้อย่างพอดี"
+  },
+  {
+    id: "v_a1_shop_cashier",
+    word: "cashier",
+    pos: "n.",
+    level: "A1",
+    category: "shopping-money",
+    categoryLabel: "ซื้อของ & การเงิน",
+    thai: "แคชเชียร์",
+    alternatives: ["ลูกค้า", "คนส่งของ", "ยาม"],
+    example: "The friendly cashier scanned my snacks and handed me the change.",
+    exampleThai: "แคชเชียร์ใจดีสแกนขนมของฉันแล้วยื่นเงินทอนให้"
+  },
+  {
+    id: "v_a1_shop_basket",
+    word: "basket",
+    pos: "n.",
+    level: "A1",
+    category: "shopping-money",
+    categoryLabel: "ซื้อของ & การเงิน",
+    thai: "ตะกร้า",
+    alternatives: ["รถเข็น", "ถุงผ้า", "กล่อง"],
+    example: "She put fresh apples and milk into her red shopping basket.",
+    exampleThai: "เธอใส่แอปเปิลสดและนมลงในตะกร้าซื้อของสีแดง"
   },
 
   // ==========================================
@@ -373,10 +397,10 @@ export const shoppingMoneyVocab = [
     level: "A2",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "ใบเสร็จรับเงิน",
-    alternatives: ["ใบเสนอราคา", "คูปองแลกของ", "ใบปลิวโฆษณา"],
+    thai: "ใบเสร็จ",
+    alternatives: ["ใบเสนอราคา", "คูปอง", "ใบปลิว"],
     example: "Retain your purchase receipt to validate the one-year manufacturer warranty.",
-    exampleThai: "เก็บใบเสร็จรับเงินค่าสินค้าไว้เพื่อเป็นหลักฐานยืนยันการรับประกันของบริษัทผู้ผลิตหนึ่งปี"
+    exampleThai: "เก็บใบเสร็จค่าสินค้าไว้เพื่อเป็นหลักฐานยืนยันการรับประกันหนึ่งปี"
   },
   {
     id: "v_a2_shop_02",
@@ -385,10 +409,10 @@ export const shoppingMoneyVocab = [
     level: "A2",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "ส่วนลดพิเศษ",
-    alternatives: ["ภาษีเพิ่ม", "ค่าบริการเสริม", "ดอกเบี้ยปรับ"],
+    thai: "ส่วนลด",
+    alternatives: ["ภาษีเพิ่ม", "ค่าบริการ", "ดอกเบี้ย"],
     example: "The clearance sale offers a twenty percent discount on selected kitchen appliances.",
-    exampleThai: "งานลดล้างสต็อกมอบส่วนลดพิเศษร้อยละยี่สิบสำหรับเครื่องใช้ในครัวที่ร่วมรายการ"
+    exampleThai: "งานลดล้างสต็อกมอบส่วนลดร้อยละยี่สิบสำหรับเครื่องใช้ในครัวที่ร่วมรายการ"
   },
   {
     id: "v_a2_shop_03",
@@ -397,10 +421,10 @@ export const shoppingMoneyVocab = [
     level: "A2",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "ต่อรองราคาซื้อขาย",
-    alternatives: ["จ่ายเต็มราคาป้าย", "ให้ทิปเพิ่ม", "ยกเลิกการสั่งซื้อ"],
+    thai: "ต่อราคา",
+    alternatives: ["จ่ายเต็ม", "ให้ทิป", "ยกเลิก"],
     example: "Shoppers can politely bargain for handicrafts at weekend night street markets.",
-    exampleThai: "ผู้ซื้อสามารถต่อรองราคาซื้อขายสินค้าหัตถกรรมอย่างสุภาพที่ตลาดนัดกลางคืนสุดสัปดาห์"
+    exampleThai: "ผู้ซื้อสามารถต่อราคาสินค้าหัตถกรรมอย่างสุภาพที่ตลาดนัดกลางคืนสุดสัปดาห์"
   },
   {
     id: "v_a2_shop_04",
@@ -409,10 +433,10 @@ export const shoppingMoneyVocab = [
     level: "A2",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "กระเป๋าสตางค์พกพา",
+    thai: "กระเป๋าสตางค์",
     alternatives: ["กระเป๋าเอกสาร", "ถุงช้อปปิ้ง", "เป้เดินทาง"],
     example: "He took out his leather wallet to pay for the three cups of iced latte.",
-    exampleThai: "เขาหยิบกระเป๋าสตางค์พกพาหนังแท้ออกมาเพื่อจ่ายค่ากาแฟลาเต้เย็นสามแก้ว"
+    exampleThai: "เขาหยิบกระเป๋าสตางค์หนังแท้ออกมาเพื่อจ่ายค่ากาแฟลาเต้เย็นสามแก้ว"
   },
   {
     id: "v_a2_shop_05",
@@ -421,10 +445,10 @@ export const shoppingMoneyVocab = [
     level: "A2",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "วงเงินบัตรเครดิต",
-    alternatives: ["เงินสดธนบัตร", "เหรียญสลึง", "สมุดเช็ค"],
+    thai: "บัตรเครดิต",
+    alternatives: ["เงินสด", "เหรียญ", "สมุดเช็ค"],
     example: "Paying with a contactless credit card earns loyalty points on every purchase.",
-    exampleThai: "การชำระเงินด้วยวงเงินบัตรเครดิตแบบไร้สัมผัสช่วยสะสมคะแนนในทุกการซื้อ"
+    exampleThai: "การชำระเงินด้วยบัตรเครดิตแบบไร้สัมผัสช่วยสะสมคะแนนในทุกการซื้อ"
   },
   {
     id: "v_a2_shop_06",
@@ -433,10 +457,10 @@ export const shoppingMoneyVocab = [
     level: "A2",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "ลูกค้าผู้มาอุดหนุน",
-    alternatives: ["พนักงานแคชเชียร์", "ผู้จัดการสาขา", "พนักงานรักษาความปลอดภัย"],
+    thai: "ลูกค้า",
+    alternatives: ["แคชเชียร์", "ผู้จัดการ", "พนักงานขาย"],
     example: "The store manager greeted each valued customer with a polite traditional bow.",
-    exampleThai: "ผู้จัดการร้านกล่าวต้อนรับลูกค้าผู้มาอุดหนุนคนสำคัญแต่ละท่านด้วยการไหว้อย่างสุภาพ"
+    exampleThai: "ผู้จัดการร้านกล่าวต้อนรับลูกค้าคนสำคัญแต่ละท่านด้วยการไหว้อย่างสุภาพ"
   },
   {
     id: "v_a2_shop_07",
@@ -445,10 +469,10 @@ export const shoppingMoneyVocab = [
     level: "A2",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "พนักงานขายหน้าร้าน",
-    alternatives: ["ลูกค้าผู้ซื้อ", "คนส่งของ", "เจ้าของอาคาร"],
+    thai: "พนักงานขาย",
+    alternatives: ["ลูกค้า", "คนส่งของ", "เจ้าของร้าน"],
     example: "The helpful sales clerk checked warehouse inventory to find my shoe size.",
-    exampleThai: "พนักงานขายหน้าร้านผู้กระตือรือร้นช่วยเช็กสินค้าในโกดังเพื่อค้นหารองเท้าไซส์ของฉัน"
+    exampleThai: "พนักงานขายช่วยเช็กสินค้าในโกดังเพื่อค้นหารองเท้าไซส์ของฉัน"
   },
   {
     id: "v_a2_shop_08",
@@ -458,9 +482,9 @@ export const shoppingMoneyVocab = [
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
     thai: "ห้างสรรพสินค้า",
-    alternatives: ["ร้านสะดวกซื้อหัวมุมถนน","แผงขายของสดริมทาง","ร้านขายยาชุมชน"],
+    alternatives: ["ร้านสะดวกซื้อ", "แผงลอยริมทาง", "ร้านขายยา"],
     example: "Bangkok malls feature air-conditioned boutiques, restaurants, and multiplex cinemas.",
-    exampleThai: "ห้างสรรพสินค้าครบวงจรในกรุงเทพฯ มีร้านค้าปรับอากาศ ร้านอาหาร และโรงภาพยนตร์ครบครัน"
+    exampleThai: "ห้างสรรพสินค้าในกรุงเทพฯ มีร้านค้าปรับอากาศ ร้านอาหาร และโรงภาพยนตร์ครบครัน"
   },
   {
     id: "v_a2_shop_09",
@@ -469,10 +493,10 @@ export const shoppingMoneyVocab = [
     level: "A2",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "แบรนด์ตราสินค้า",
-    alternatives: ["บาร์โค้ด", "ป้ายราคาลด", "ใบกำกับภาษี"],
+    thai: "ยี่ห้อ",
+    alternatives: ["บาร์โค้ด", "ป้ายราคา", "ใบกำกับภาษี"],
     example: "Consumers trust the Japanese electronics brand for unparalleled build reliability.",
-    exampleThai: "ผู้บริโภคไว้วางใจแบรนด์ตราสินค้าอิเล็กทรอนิกส์ของญี่ปุ่นในเรื่องความทนทานอันไร้ที่ติ"
+    exampleThai: "ผู้บริโภคไว้วางใจยี่ห้ออิเล็กทรอนิกส์ของญี่ปุ่นในเรื่องความทนทาน"
   },
   {
     id: "v_a2_shop_10",
@@ -481,10 +505,10 @@ export const shoppingMoneyVocab = [
     level: "A2",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "ขนาดไซส์เสื้อผ้า",
-    alternatives: ["สีสันผ้า", "ชนิดเส้นใย", "ราคาสินค้า"],
+    thai: "ขนาด",
+    alternatives: ["สีสัน", "เนื้อผ้า", "ราคา"],
     example: "Do you happen to have this denim jacket available in a medium size?",
-    exampleThai: "คุณพอจะมีเสื้อแจ็คเก็ตยีนส์ตัวนี้ในขนาดไซส์เสื้อผ้าขนาดกลางไหมครับ"
+    exampleThai: "คุณพอจะมีเสื้อแจ็คเก็ตยีนส์ตัวนี้ในขนาดกลางไหมครับ"
   },
   {
     id: "v_a2_shop_11",
@@ -493,10 +517,10 @@ export const shoppingMoneyVocab = [
     level: "A2",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "ขอยืมเงินชั่วคราว",
-    alternatives: ["ให้เงินกู้", "ชำระคืนเงิน", "แจกจ่ายให้"],
+    thai: "ขอยืม",
+    alternatives: ["ให้ยืม", "จ่ายคืน", "แจกจ่าย"],
     example: "He had to borrow fifty baht from his coworker to pay for bus fare.",
-    exampleThai: "เขาต้องขอยืมเงินชั่วคราวห้าสิบบาทจากเพื่อนร่วมงานเพื่อจ่ายค่ารถเมล์"
+    exampleThai: "เขาต้องขอยืมเงินห้าสิบบาทจากเพื่อนร่วมงานเพื่อจ่ายค่ารถเมล์"
   },
   {
     id: "v_a2_shop_12",
@@ -505,10 +529,10 @@ export const shoppingMoneyVocab = [
     level: "A2",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "ให้ผู้อื่นยืมเงิน",
-    alternatives: ["กู้ยืมเงินมา", "ริบทรัพย์สิน", "ทวงหนี้สิน"],
+    thai: "ให้ยืม",
+    alternatives: ["ขอยืม", "ริบของ", "ทวงหนี้"],
     example: "She agreed to lend her younger brother enough money to buy textbooks.",
-    exampleThai: "เธอตกลงที่จะให้ผู้อื่นยืมเงินแก่น้องชายของเธอมากพอที่จะซื้อหนังสือเรียน"
+    exampleThai: "เธอตกลงที่จะให้ยืมเงินแก่น้องชายของเธอมากพอที่จะซื้อหนังสือเรียน"
   },
   {
     id: "v_a2_shop_13",
@@ -517,10 +541,10 @@ export const shoppingMoneyVocab = [
     level: "A2",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "ภาระหนี้สินค้างชำระ",
-    alternatives: ["เงินออมสะสม", "เงินปันผลหุ้น", "เงินรางวัล"],
+    thai: "หนี้สิน",
+    alternatives: ["เงินออม", "เงินปันผล", "เงินรางวัล"],
     example: "Living within your means is the surest strategy to avoid crushing credit debt.",
-    exampleThai: "การใช้ชีวิตอย่างพอเพียงเป็นกลยุทธ์ที่แน่นอนที่สุดในการหลีกเลี่ยงภาระหนี้สินค้างชำระจากบัตรเครดิต"
+    exampleThai: "การใช้ชีวิตอย่างพอเพียงเป็นวิธีที่ดีที่สุดในการหลีกเลี่ยงหนี้สินจากบัตรเครดิต"
   },
   {
     id: "v_a2_shop_14",
@@ -529,10 +553,10 @@ export const shoppingMoneyVocab = [
     level: "A2",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "ธนบัตรกระดาษ",
-    alternatives: ["เหรียญกษาปณ์", "เช็คสั่งจ่าย", "สลิปบัตร"],
+    thai: "ธนบัตร",
+    alternatives: ["เหรียญ", "เช็ค", "สลิป"],
     example: "The bank teller counted stacks of pristine thousand-baht paper banknotes.",
-    exampleThai: "พนักงานหน้าเคาน์เตอร์ธนาคารนับปึกธนบัตรกระดาษใบละหนึ่งพันบาทสภาพใหม่เอี่ยม"
+    exampleThai: "พนักงานหน้าเคาน์เตอร์ธนาคารนับปึกธนบัตรใบละหนึ่งพันบาทสภาพใหม่เอี่ยม"
   },
   {
     id: "v_a2_shop_15",
@@ -541,10 +565,10 @@ export const shoppingMoneyVocab = [
     level: "A2",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "รถเข็นใส่ของ",
-    alternatives: ["ตะกร้าถือขนาดเล็ก", "เคาน์เตอร์แคชเชียร์", "ชั้นวางสินค้า"],
+    thai: "รถเข็น",
+    alternatives: ["ตะกร้า", "เคาน์เตอร์", "ชั้นวางของ"],
     example: "Wheeling a heavy shopping cart through crowded grocery aisles requires care.",
-    exampleThai: "การเข็นรถเข็นใส่ของช้อปปิ้งหนักๆ ผ่านทางเดินของชำที่แออัดต้องใช้ความระมัดระวัง"
+    exampleThai: "การเข็นรถเข็นช้อปปิ้งหนักๆ ผ่านทางเดินของชำที่แออัดต้องใช้ความระมัดระวัง"
   },
   {
     id: "v_a2_shop_16",
@@ -553,10 +577,10 @@ export const shoppingMoneyVocab = [
     level: "A2",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "เปลี่ยนขนาดสินค้า",
-    alternatives: ["ทิ้งลงถัง", "ยึดสินค้าคืน", "ขอรับรางวัล"],
+    thai: "เปลี่ยนสินค้า",
+    alternatives: ["ทิ้งลงถัง", "ยึดสินค้า", "รับรางวัล"],
     example: "The boutique allowed her to exchange the oversized silk blouse for a smaller one.",
-    exampleThai: "ร้านบูติกอนุญาตให้เธอเปลี่ยนขนาดสินค้าเสื้อเบลาส์ผ้าไหมที่ตัวใหญ่เกินไปเป็นขนาดที่เล็กลง"
+    exampleThai: "ร้านบูติกอนุญาตให้เธอเปลี่ยนสินค้าเสื้อผ้าไหมที่ตัวใหญ่เกินไปเป็นขนาดที่เล็กลง"
   },
   {
     id: "v_a2_shop_17",
@@ -565,10 +589,10 @@ export const shoppingMoneyVocab = [
     level: "A2",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "ส่งคืนสินค้าเพื่อรับเงิน",
-    alternatives: ["ซื้อสินค้าเพิ่ม", "แลกของแถม", "ซ่อมแซมเอง"],
+    thai: "คืนสินค้า",
+    alternatives: ["ซื้อเพิ่ม", "แลกของแถม", "ซ่อมเอง"],
     example: "Customers may return defective gadgets within thirty days of retail purchase.",
-    exampleThai: "ลูกค้าสามารถส่งคืนสินค้าเพื่อรับเงินสำหรับอุปกรณ์ที่ชำรุดได้ภายในสามสิบวันนับแต่วันที่ซื้อ"
+    exampleThai: "ลูกค้าสามารถคืนสินค้าสำหรับอุปกรณ์ที่ชำรุดได้ภายในสามสิบวันนับแต่วันที่ซื้อ"
   },
   {
     id: "v_a2_shop_18",
@@ -577,10 +601,10 @@ export const shoppingMoneyVocab = [
     level: "A2",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "เคาน์เตอร์ชำระเงิน",
+    thai: "เคาน์เตอร์",
     alternatives: ["ประตูทางเข้า", "ห้องลองเสื้อ", "ลานจอดรถ"],
     example: "Queue up politely behind the designated line at the checkout payment counter.",
-    exampleThai: "เข้าแถวอย่างสุภาพหลังเส้นที่กำหนดไว้ตรงเคาน์เตอร์ชำระเงินคิดเงิน"
+    exampleThai: "เข้าแถวอย่างสุภาพหลังเส้นที่กำหนดไว้ตรงเคาน์เตอร์คิดเงิน"
   },
   {
     id: "v_a2_shop_19",
@@ -589,10 +613,10 @@ export const shoppingMoneyVocab = [
     level: "A2",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "แฟชั่นเครื่องแต่งกาย",
-    alternatives: ["นโยบายภาษีโรงเรือน","การก่อสร้างถนน","อัตราดอกเบี้ย"],
+    thai: "แฟชั่น",
+    alternatives: ["ภาษี", "การก่อสร้าง", "ดอกเบี้ย"],
     example: "Youth clothing stores continually adapt to rapid seasonal shifts in street fashion.",
-    exampleThai: "ร้านเสื้อผ้าวัยรุ่นปรับตัวอย่างต่อเนื่องตามกระแสแฟชั่นเครื่องแต่งกายแนวสตรีทที่เปลี่ยนไว"
+    exampleThai: "ร้านเสื้อผ้าวัยรุ่นปรับตัวอย่างต่อเนื่องตามกระแสแฟชั่นแนวสตรีทที่เปลี่ยนไว"
   },
   {
     id: "v_a2_shop_20",
@@ -601,10 +625,10 @@ export const shoppingMoneyVocab = [
     level: "A2",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "สั่งซื้อสินค้า",
-    alternatives: ["ยกเลิกบริการทั้งหมด","ร้องเรียนการบริการ","ส่งซ่อมแซม"],
+    thai: "สั่งซื้อ",
+    alternatives: ["ยกเลิก", "ร้องเรียน", "ส่งซ่อม"],
     example: "You can order authentic northern woven cotton scarves directly from the artisans.",
-    exampleThai: "คุณสามารถสั่งซื้อสินค้าทางร้านผ้าพันคอผ้าฝ้ายทอมือแท้จากภาคเหนือได้โดยตรงจากช่างฝีมือ"
+    exampleThai: "คุณสามารถสั่งซื้อผ้าพันคอผ้าฝ้ายทอมือแท้จากภาคเหนือได้โดยตรงจากช่างฝีมือ"
   },
   {
     id: "v_a2_shop_21",
@@ -613,10 +637,10 @@ export const shoppingMoneyVocab = [
     level: "A2",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "จัดส่งพัสดุถึงบ้าน",
-    alternatives: ["เก็บไว้ที่สาขา", "ยกเลิกคำสั่งซื้อ", "ระงับการจัดส่ง"],
+    thai: "จัดส่ง",
+    alternatives: ["เก็บไว้", "ยกเลิก", "ระงับส่ง"],
     example: "Express courier couriers deliver package boxes to residential doorsteps overnight.",
-    exampleThai: "พนักงานขนส่งด่วนจัดส่งพัสดุถึงบ้านกล่องพัสดุถึงหน้าประตูบ้านพักอาศัยข้ามคืน"
+    exampleThai: "พนักงานขนส่งด่วนจัดส่งกล่องพัสดุถึงหน้าประตูบ้านพักอาศัยข้ามคืน"
   },
   {
     id: "v_a2_shop_22",
@@ -625,10 +649,10 @@ export const shoppingMoneyVocab = [
     level: "A2",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "กล่องพัสดุไปรษณีย์",
-    alternatives: ["จดหมายซองขาว", "โปสการ์ดภาพวิว", "ใบเสร็จค่าไฟ"],
+    thai: "พัสดุ",
+    alternatives: ["จดหมาย", "โปสการ์ด", "ใบเสร็จ"],
     example: "The courier handed over a securely taped cardboard parcel containing books.",
-    exampleThai: "พนักงานส่งของส่งมอบกล่องพัสดุไปรษณีย์กระดาษแข็งที่ติดเทปแน่นหนาซึ่งบรรจุหนังสือ"
+    exampleThai: "พนักงานส่งของส่งมอบกล่องพัสดุกระดาษแข็งที่ติดเทปแน่นหนาซึ่งบรรจุหนังสือ"
   },
   {
     id: "v_a2_shop_23",
@@ -637,10 +661,10 @@ export const shoppingMoneyVocab = [
     level: "A2",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "เอกสารรับประกันคุณภาพ",
-    alternatives: ["ใบเสนอราคา", "คู่มือการติดตั้ง", "แผ่นพับโฆษณา"],
+    thai: "การรับประกัน",
+    alternatives: ["ใบเสนอราคา", "คู่มือใช้งาน", "แผ่นพับ"],
     example: "The electric blender comes with a two-year manufacturer replacement warranty.",
-    exampleThai: "เครื่องปั่นไฟฟ้ามาพร้อมเอกสารรับประกันคุณภาพเปลี่ยนเครื่องใหม่จากผู้ผลิตสองปี"
+    exampleThai: "เครื่องปั่นไฟฟ้ามาพร้อมการรับประกันเปลี่ยนเครื่องใหม่จากผู้ผลิตสองปี"
   },
   {
     id: "v_a2_shop_24",
@@ -649,10 +673,10 @@ export const shoppingMoneyVocab = [
     level: "A2",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "สวมใส่ได้พอดีตัว",
-    alternatives: ["คับแน่นเกินไป", "หลวมโพรก", "ขาดชำรุด"],
+    thai: "ใส่พอดี",
+    alternatives: ["คับแน่น", "หลวมโพรก", "ขาดชำรุด"],
     example: "These tailored linen trousers fit comfortably around the waist and hips.",
-    exampleThai: "กางเกงผ้าลินินสั่งตัดตัวนี้สวมใส่ได้พอดีตัวอย่างสบายรอบเอวและสะโพก"
+    exampleThai: "กางเกงผ้าลินินสั่งตัดตัวนี้ใส่พอดีอย่างสบายรอบเอวและสะโพก"
   },
   {
     id: "v_a2_shop_25",
@@ -661,10 +685,10 @@ export const shoppingMoneyVocab = [
     level: "A2",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "ลองสวมใส่ดู",
-    alternatives: ["ซื้อทันที", "ตัดป้ายทิ้ง", "สั่งเย็บแก้"],
+    thai: "ลองสวม",
+    alternatives: ["ซื้อเลย", "ตัดป้าย", "สั่งแก้"],
     example: "You should try on the leather boots in the fitting room before buying.",
-    exampleThai: "คุณควรลองสวมใส่ดูรองเท้าบูทหนังในห้องลองชุดก่อนตัดสินใจซื้อ"
+    exampleThai: "คุณควรลองสวมรองเท้าบูทหนังในห้องลองชุดก่อนตัดสินใจซื้อ"
   },
   {
     id: "v_a2_shop_26",
@@ -673,10 +697,10 @@ export const shoppingMoneyVocab = [
     level: "A2",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "เทศกาลลดราคาสินค้า",
-    alternatives: ["การปรับราคาขึ้น", "การประมูลของเก่า", "การตรวจสต็อก"],
+    thai: "ลดราคา",
+    alternatives: ["ขึ้นราคา", "ประมูล", "ตรวจสต็อก"],
     example: "Shoppers eagerly await the mid-year mega shopping sale in downtown Bangkok.",
-    exampleThai: "นักช้อปตั้งตารอคอยเทศกาลลดราคาสินค้าครั้งใหญ่กลางปีในใจกลางกรุงเทพฯ"
+    exampleThai: "นักช้อปตั้งตารอคอยงานลดราคาครั้งใหญ่กลางปีในใจกลางกรุงเทพฯ"
   },
   {
     id: "v_a2_shop_27",
@@ -685,14 +709,14 @@ export const shoppingMoneyVocab = [
     level: "A2",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "การชำระหนี้คืน",
-    alternatives: ["การผิดนัดชำระ", "การขอยกเลิกหนี้", "การขอกู้เงินเพิ่ม"],
+    thai: "การจ่ายคืน",
+    alternatives: ["การผิดนัด", "การยกหนี้", "การกู้เพิ่ม"],
     example: "He scheduled prompt monthly paybacks to clear the student loan debt.",
-    exampleThai: "เขาจัดตารางการชำระหนี้คืนรายเดือนอย่างตรงเวลาเพื่อปลดหนี้กองทุนเงินให้กู้ยืมเพื่อการศึกษา"
+    exampleThai: "เขาจัดตารางการจ่ายคืนรายเดือนอย่างตรงเวลาเพื่อปลดหนี้กองทุนเงินให้กู้ยืมเพื่อการศึกษา"
   },
 
   // ==========================================
-  // LEVEL B1: 18 WORDS (Intermediate / TGAT 1)
+  // LEVEL B1: 19 WORDS (Intermediate / TGAT 1)
   // ==========================================
   {
     id: "v_b1_shop_01",
@@ -701,10 +725,10 @@ export const shoppingMoneyVocab = [
     level: "B1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "การคืนเงินเต็มจำนวน",
-    alternatives: ["การหักค่าธรรมเนียม", "การให้บัตรของขวัญ", "การคิดดอกเบี้ย"],
+    thai: "การคืนเงิน",
+    alternatives: ["ค่าธรรมเนียม", "บัตรของขวัญ", "การคิดดอกเบี้ย"],
     example: "The airline issued a full cash refund following the unexpected flight cancellation.",
-    exampleThai: "สายการบินได้ออกการคืนเงินเต็มจำนวนเป็นเงินสดหลังจากการยกเลิกเที่ยวบินที่ไม่คาดคิด"
+    exampleThai: "สายการบินได้ทำการคืนเงินเต็มจำนวนหลังจากการยกเลิกเที่ยวบินที่ไม่คาดคิด"
   },
   {
     id: "v_b1_shop_02",
@@ -713,10 +737,10 @@ export const shoppingMoneyVocab = [
     level: "B1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "รายการธุรกรรมทางการเงิน",
-    alternatives: ["การโฆษณาสินค้า", "การสัมภาษณ์งาน", "การจัดส่งพัสดุ"],
+    thai: "ธุรกรรม",
+    alternatives: ["โฆษณา", "สัมภาษณ์งาน", "จัดส่งพัสดุ"],
     example: "Banking apps notify smartphone users immediately for every processed debit transaction.",
-    exampleThai: "แอปพลิเคชันธนาคารแจ้งเตือนผู้ใช้สมาร์ตโฟนทันทีสำหรับทุกรายการธุรกรรมทางการเงินตัดบัญชี"
+    exampleThai: "แอปพลิเคชันธนาคารแจ้งเตือนผู้ใช้สมาร์ตโฟนทันทีสำหรับทุกธุรกรรมตัดบัญชี"
   },
   {
     id: "v_b1_shop_03",
@@ -725,10 +749,10 @@ export const shoppingMoneyVocab = [
     level: "B1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "การลงทุนเพื่อหวังผลกำไร",
-    alternatives: ["การพนันเสี่ยงโชค", "การใช้จ่ายสุรุ่ยสุร่าย", "การกักตุนเงินสด"],
+    thai: "การลงทุน",
+    alternatives: ["การพนัน", "การใช้จ่าย", "การกักตุน"],
     example: "Diversifying investments across mutual funds and gold mitigates economic portfolio volatility.",
-    exampleThai: "การกระจายการลงทุนเพื่อหวังผลกำไรในกองทุนรวมและทองคำช่วยลดความผันผวนของพอร์ตการเงิน"
+    exampleThai: "การกระจายการลงทุนในกองทุนรวมและทองคำช่วยลดความผันผวนของพอร์ตการเงิน"
   },
   {
     id: "v_b1_shop_04",
@@ -738,9 +762,9 @@ export const shoppingMoneyVocab = [
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
     thai: "งบประมาณ",
-    alternatives: ["ใบเสร็จค่าน้ำมัน","ยอดหนี้สินบัตรเครดิต","อัตราภาษีมูลค่าเพิ่ม"],
+    alternatives: ["ใบเสร็จ", "ยอดหนี้สิน", "อัตราภาษี"],
     example: "Setting a strict monthly personal budget keeps unexpected household expenses under control.",
-    exampleThai: "การตั้งแผนงบประมาณรายรับรายจ่ายส่วนตัวรายเดือนที่เข้มงวดช่วยควบคุมรายจ่ายในครัวเรือน"
+    exampleThai: "การตั้งงบประมาณส่วนตัวรายเดือนที่เข้มงวดช่วยควบคุมรายจ่ายในครัวเรือน"
   },
   {
     id: "v_b1_shop_05",
@@ -750,9 +774,9 @@ export const shoppingMoneyVocab = [
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
     thai: "สกุลเงิน",
-    alternatives: ["ตั๋วจำนำ","สลากกินแบ่งรัฐบาล","หุ้นสามัญ"],
+    alternatives: ["ตั๋วจำนำ", "สลากกินแบ่ง", "หุ้นสามัญ"],
     example: "International traders constantly monitor foreign currency exchange rate fluctuations.",
-    exampleThai: "ผู้ค้าสินค้าระหว่างประเทศติดตามความผันผวนของอัตราแลกเปลี่ยนสกุลเงินตราแลกเปลี่ยนต่างประเทศตลอดเวลา"
+    exampleThai: "ผู้ค้าสินค้าระหว่างประเทศติดตามความผันผวนของอัตราแลกเปลี่ยนสกุลเงินต่างประเทศตลอดเวลา"
   },
   {
     id: "v_b1_shop_06",
@@ -761,10 +785,10 @@ export const shoppingMoneyVocab = [
     level: "B1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "เกี่ยวกับด้านการเงินการธนาคาร",
-    alternatives: ["เกี่ยวกับกฎหมายอาญา", "เกี่ยวกับวิศวกรรมโยธา", "เกี่ยวกับการแพทย์"],
+    thai: "ทางการเงิน",
+    alternatives: ["ทางกฎหมาย", "ทางวิศวกรรม", "ทางการแพทย์"],
     example: "Seeking certified financial advisory guidance helps families plan securely for retirement.",
-    exampleThai: "การขอคำแนะนำเกี่ยวกับด้านการเงินการธนาคารจากผู้เชี่ยวชาญช่วยให้ครอบครัววางแผนการเกษียณได้อย่างมั่นคง"
+    exampleThai: "การขอคำแนะนำทางการเงินจากผู้เชี่ยวชาญช่วยให้ครอบครัววางแผนการเกษียณได้อย่างมั่นคง"
   },
   {
     id: "v_b1_shop_07",
@@ -773,10 +797,10 @@ export const shoppingMoneyVocab = [
     level: "B1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "ภาวะเงินเฟ้อ",
-    alternatives: ["ภาวะฟองสบู่แตก","อัตราดอกเบี้ยคงที่","ดุลการค้าเกินดุล"],
+    thai: "เงินเฟ้อ",
+    alternatives: ["ฟองสบู่แตก", "ดอกเบี้ยคงที่", "ดุลการค้า"],
     example: "Persistent high inflation reduces the purchasing power of middle-class consumer wages.",
-    exampleThai: "ภาวะเงินเฟ้อข้าวของแพงที่ยืดเยื้อลดทอนอำนาจการซื้อของค่าจ้างแรงงานชนชั้นกลาง"
+    exampleThai: "ภาวะเงินเฟ้อที่ยืดเยื้อลดทอนอำนาจการซื้อของค่าจ้างแรงงานชนชั้นกลาง"
   },
   {
     id: "v_b1_shop_08",
@@ -785,10 +809,10 @@ export const shoppingMoneyVocab = [
     level: "B1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "จัดซื้อจัดหาเป็นทางการ",
-    alternatives: ["เช่าใช้ชั่วคราว", "ประมูลทิ้ง", "ปฏิเสธสินค้า"],
+    thai: "จัดซื้อ",
+    alternatives: ["เช่าใช้", "ประมูล", "ปฏิเสธ"],
     example: "The school board voted to purchase sixty new interactive smartboards for classrooms.",
-    exampleThai: "คณะกรรมการโรงเรียนลงมติจัดซื้อจัดหาเป็นทางการกระดานอัจฉริยะแบบโต้ตอบใหม่หกสิบเครื่อง"
+    exampleThai: "คณะกรรมการโรงเรียนลงมติจัดซื้อกระดานอัจฉริยะใหม่หกสิบเครื่องสำหรับห้องเรียน"
   },
   {
     id: "v_b1_shop_09",
@@ -797,10 +821,10 @@ export const shoppingMoneyVocab = [
     level: "B1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "ธุรกิจการค้าปลีกหน้าร้าน",
-    alternatives: ["อุตสาหกรรมหนัก", "การเกษตรส่งออก", "การขนส่งทางเรือ"],
+    thai: "ค้าปลีก",
+    alternatives: ["อุตสาหกรรม", "การเกษตร", "ขนส่งทางเรือ"],
     example: "The traditional retail clothing sector faces fierce competition from cheap online storefronts.",
-    exampleThai: "ภาคธุรกิจการค้าปลีกหน้าร้านเสื้อผ้าแบบดั้งเดิมเผชิญการแข่งขันอันดุเดือดจากร้านค้าออนไลน์ราคาถูก"
+    exampleThai: "ภาคธุรกิจค้าปลีกเสื้อผ้าแบบดั้งเดิมเผชิญการแข่งขันอันดุเดือดจากร้านค้าออนไลน์ราคาถูก"
   },
   {
     id: "v_b1_shop_10",
@@ -809,10 +833,10 @@ export const shoppingMoneyVocab = [
     level: "B1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "ธุรกิจการค้าส่งยกล็อต",
-    alternatives: ["การขายปลีกชิ้นเดียว", "การประมูลของสะสม", "การขายฝากจำนำ"],
+    thai: "ค้าส่ง",
+    alternatives: ["ขายปลีก", "ประมูล", "ขายฝาก"],
     example: "Supermarket chains buy produce in bulk directly from farmers at wholesale rates.",
-    exampleThai: "เครือซูเปอร์มาร์เก็ตซื้อผลผลิตทางการเกษตรจำนวนมากจากชาวนาโดยตรงในราคาธุรกิจการค้าส่งยกล็อต"
+    exampleThai: "เครือซูเปอร์มาร์เก็ตซื้อผลผลิตทางการเกษตรจำนวนมากจากชาวนาโดยตรงในราคาค้าส่ง"
   },
   {
     id: "v_b1_shop_11",
@@ -821,10 +845,10 @@ export const shoppingMoneyVocab = [
     level: "B1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "อัตราดอกเบี้ยเงินกู้เงินฝาก",
-    alternatives: ["เงินต้นที่ยืม", "ค่าธรรมเนียมถอนเงิน", "ภาษีมูลค่าเพิ่ม"],
+    thai: "ดอกเบี้ย",
+    alternatives: ["เงินต้น", "ค่าธรรมเนียม", "ภาษีขาย"],
     example: "Central banks elevated the benchmark policy interest rate to tame rising living costs.",
-    exampleThai: "ธนาคารกลางปรับขึ้นอัตราดอกเบี้ยเงินกู้เงินฝากนโยบายอ้างอิงเพื่อชะลอค่าครองชีพที่สูงขึ้น"
+    exampleThai: "ธนาคารกลางปรับขึ้นอัตราดอกเบี้ยนโยบายอ้างอิงเพื่อชะลอค่าครองชีพที่สูงขึ้น"
   },
   {
     id: "v_b1_shop_12",
@@ -833,10 +857,10 @@ export const shoppingMoneyVocab = [
     level: "B1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "ยอดเงินคงเหลือในบัญชี",
-    alternatives: ["วงเงินที่กู้ได้", "ดอกเบี้ยค้างจ่าย", "ค่าธรรมเนียมรายปี"],
+    thai: "ยอดคงเหลือ",
+    alternatives: ["วงเงินกู้", "ดอกเบี้ยค้าง", "ค่าธรรมเนียม"],
     example: "Log in to check your savings account balance before transferring large sums.",
-    exampleThai: "เข้าสู่ระบบเพื่อตรวจสอบยอดเงินคงเหลือในบัญชีเงินฝากออมทรัพย์ก่อนโอนเงินจำนวนมาก"
+    exampleThai: "เข้าสู่ระบบเพื่อตรวจสอบยอดคงเหลือในบัญชีเงินฝากออมทรัพย์ก่อนโอนเงินจำนวนมาก"
   },
   {
     id: "v_b1_shop_13",
@@ -845,10 +869,10 @@ export const shoppingMoneyVocab = [
     level: "B1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "ระบบเศรษฐกิจภาพรวม",
-    alternatives: ["การคลังส่วนบุคคล", "การเมืองการปกครอง", "การศึกษาพื้นฐาน"],
+    thai: "เศรษฐกิจ",
+    alternatives: ["การคลัง", "การเมือง", "การศึกษา"],
     example: "Tourism revenue is an indispensable pillar driving Thailand's national economy.",
-    exampleThai: "รายได้จากการท่องเที่ยวเป็นเสาหลักที่ขาดไม่ได้ในการขับเคลื่อนระบบเศรษฐกิจภาพรวมของไทย"
+    exampleThai: "รายได้จากการท่องเที่ยวเป็นเสาหลักที่ขาดไม่ได้ในการขับเคลื่อนเศรษฐกิจของไทย"
   },
   {
     id: "v_b1_shop_14",
@@ -857,10 +881,10 @@ export const shoppingMoneyVocab = [
     level: "B1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "ผู้บริโภคในตลาด",
-    alternatives: ["ผู้ผลิตสินค้าในโรงงาน", "ผู้ค้าส่งสินค้ารายใหญ่", "ผู้ตรวจสอบบัญชี"],
+    thai: "ผู้บริโภค",
+    alternatives: ["ผู้ผลิตสินค้า", "ผู้ค้าส่ง", "ผู้ตรวจบัญชี"],
     example: "Consumer watchdog agencies safeguard shoppers against deceptive marketing claims.",
-    exampleThai: "หน่วยงานพิทักษ์สิทธิผู้บริโภคในตลาดปกป้องผู้ซื้อจากการกล่าวอ้างทางการตลาดที่หลอกลวง"
+    exampleThai: "หน่วยงานพิทักษ์สิทธิผู้บริโภคปกป้องผู้ซื้อจากการกล่าวอ้างทางการตลาดที่หลอกลวง"
   },
   {
     id: "v_b1_shop_15",
@@ -869,10 +893,10 @@ export const shoppingMoneyVocab = [
     level: "B1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "คูปองส่วนลดพิเศษ",
+    thai: "คูปองส่วนลด",
     alternatives: ["ใบเสร็จรับเงิน", "ใบกำกับภาษี", "ใบแจ้งหนี้"],
     example: "Enter this promotional digital coupon code during checkout for ten percent off.",
-    exampleThai: "กรอกรหัสคูปองส่วนลดพิเศษดิจิทัลสำหรับโปรโมชันนี้ระหว่างชำระเงินเพื่อรับส่วนลดร้อยละสิบ"
+    exampleThai: "กรอกรหัสคูปองส่วนลดนี้ระหว่างชำระเงินเพื่อรับส่วนลดร้อยละสิบ"
   },
   {
     id: "v_b1_shop_16",
@@ -881,10 +905,10 @@ export const shoppingMoneyVocab = [
     level: "B1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "ราคาสมเหตุสมผลจับต้องได้",
-    alternatives: ["ราคาแพงเกินเอื้อม", "หรูหราราคาเกินตัว", "สินค้ามีตำหนิ"],
+    thai: "ราคาจับต้องได้",
+    alternatives: ["ราคาแพงเกินไป", "หรูหราเกินตัว", "สินค้ามีตำหนิ"],
     example: "The government launched housing initiatives to provide affordable apartments for young families.",
-    exampleThai: "รัฐบาลเปิดตัวโครงการที่อยู่อาศัยเพื่อจัดหาอพาร์ตเมนต์ที่ราคาสมเหตุสมผลจับต้องได้สำหรับครอบครัวคนรุ่นใหม่"
+    exampleThai: "รัฐบาลเปิดตัวโครงการที่อยู่อาศัยเพื่อจัดหาอพาร์ตเมนต์ที่ราคาจับต้องได้สำหรับครอบครัวคนรุ่นใหม่"
   },
   {
     id: "v_b1_shop_17",
@@ -893,10 +917,10 @@ export const shoppingMoneyVocab = [
     level: "B1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "ล้มละลายทางการเงิน",
-    alternatives: ["ร่ำรวยมั่งคั่ง", "มีกำไรมหาศาล", "ขยายกิจการ"],
+    thai: "ล้มละลาย",
+    alternatives: ["ร่ำรวย", "มีกำไรสูง", "ขยายกิจการ"],
     example: "Mismanagement and crushing mounting debts drove the regional airline bankrupt.",
-    exampleThai: "การบริหารงานผิดพลาดและหนี้สินที่พอกพูนขับเคลื่อนให้สายการบินระดับภูมิภาคล้มละลายทางการเงิน"
+    exampleThai: "การบริหารงานผิดพลาดและหนี้สินที่พอกพูนทำให้สายการบินระดับภูมิภาคล้มละลาย"
   },
   {
     id: "v_b1_shop_18",
@@ -905,10 +929,22 @@ export const shoppingMoneyVocab = [
     level: "B1",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "ฝากเงินเข้าบัญชี",
-    alternatives: ["ถอนเงินสดออก", "โอนเงินชำระหนี้", "ปิดบัญชี"],
+    thai: "ฝากเงิน",
+    alternatives: ["ถอนเงิน", "โอนเงิน", "ปิดบัญชี"],
     example: "He stops by the automated cash machine weekly to deposit his earnings into savings.",
-    exampleThai: "เขาแวะที่ตู้ฝากเงินสดอัตโนมัติทุกสัปดาห์เพื่อฝากเงินเข้าบัญชีรายได้ลงในบัญชีออมทรัพย์"
+    exampleThai: "เขาแวะที่ตู้ฝากเงินสดอัตโนมัติทุกสัปดาห์เพื่อฝากเงินรายได้ลงในบัญชีออมทรัพย์"
+  },
+  {
+    id: "v_b1_shop_allowance",
+    word: "allowance",
+    pos: "n.",
+    level: "B1",
+    category: "shopping-money",
+    categoryLabel: "ซื้อของ & การเงิน",
+    thai: "ค่าขนมประจำ",
+    alternatives: ["เงินเดือน", "ค่าปรับ", "เงินปันผล"],
+    example: "She saves half of her weekly allowance to buy a new guitar.",
+    exampleThai: "เธอเก็บออมครึ่งหนึ่งของค่าขนมประจำสัปดาห์ไว้ซื้อกีตาร์ตัวใหม่"
   },
 
   // ==========================================
@@ -921,10 +957,10 @@ export const shoppingMoneyVocab = [
     level: "B2",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "ที่ทำกำไรงดงามเป็นกอบเป็นกำ",
-    alternatives: ["ที่ขาดทุนป่นปี้", "ที่ไม่คุ้มค่าเหนื่อย", "ที่เสมอทุนพอดี"],
+    thai: "ทำกำไรงาม",
+    alternatives: ["ขาดทุนยับ", "ไม่คุ้มทุน", "เสมอตัว"],
     example: "Investing early in commercial cloud infrastructure proved to be an immensely lucrative venture.",
-    exampleThai: "การลงทุนตั้งแต่เนิ่นๆ ในโครงสร้างพื้นฐานคลาวด์เชิงพาณิชย์พิสูจน์แล้วว่าเป็นการลงทุนที่ทำกำไรงดงามเป็นกอบเป็นกำ"
+    exampleThai: "การลงทุนตั้งแต่เนิ่นๆ ในโครงสร้างพื้นฐานคลาวด์เชิงพาณิชย์เป็นการลงทุนที่ทำกำไรงาม"
   },
   {
     id: "v_b2_shop_02",
@@ -933,10 +969,10 @@ export const shoppingMoneyVocab = [
     level: "B2",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "เกี่ยวกับนโยบายการคลังและภาษี",
-    alternatives: ["เกี่ยวกับนโยบายการศึกษา", "เกี่ยวกับการทูตต่างประเทศ", "เกี่ยวกับสาธารณสุข"],
+    thai: "ด้านการคลัง",
+    alternatives: ["ด้านการศึกษา", "ด้านการทูต", "ด้านสาธารณสุข"],
     example: "The finance ministry introduced prudent fiscal measures to rein in ballooning public deficits.",
-    exampleThai: "กระทรวงการคลังได้นำมาตรการเกี่ยวกับนโยบายการคลังและภาษีที่รอบคอบมาใช้เพื่อควบคุมการขาดดุลงบประมาณ"
+    exampleThai: "กระทรวงการคลังได้นำมาตรการด้านการคลังที่รอบคอบมาใช้เพื่อควบคุมการขาดดุลงบประมาณ"
   },
   {
     id: "v_b2_shop_03",
@@ -945,10 +981,10 @@ export const shoppingMoneyVocab = [
     level: "B2",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "รายจ่ายงบประมาณทั้งหมด",
-    alternatives: ["รายรับจากภาษี", "เงินบริจาคช่วยเหลือน้ำท่วม", "เงินปันผลสุทธิ"],
+    thai: "รายจ่าย",
+    alternatives: ["รายรับภาษี", "เงินบริจาค", "เงินปันผล"],
     example: "Auditors scrutinized the company's capital expenditure on foreign manufacturing plants.",
-    exampleThai: "ผู้ตรวจสอบบัญชีตรวจสอบรายจ่ายงบประมาณทั้งหมดเพื่อการลงทุนของบริษัทในโรงงานผลิตในต่างประเทศอย่างละเอียด"
+    exampleThai: "ผู้ตรวจสอบบัญชีตรวจสอบรายจ่ายเพื่อการลงทุนของบริษัทในโรงงานผลิตในต่างประเทศอย่างละเอียด"
   },
   {
     id: "v_b2_shop_allocate",
@@ -957,10 +993,10 @@ export const shoppingMoneyVocab = [
     level: "B2",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "จัดสรรงบประมาณ",
-    alternatives: ["ยึดทรัพย์สินคืน","ตัดงบประมาณทิ้ง","ใช้จ่ายอย่างฟุ่มเฟือย"],
+    thai: "จัดสรรงบ",
+    alternatives: ["ยึดทรัพย์คืน", "ตัดงบทิ้ง", "ใช้จ่ายฟุ่มเฟือย"],
     example: "The board agreed to allocate more capital to scientific research and green energy development.",
-    exampleThai: "คณะกรรมการตกลงที่จะจัดสรรงบประมาณเงินทุนเพิ่มเติมให้แก่การวิจัยทางวิทยาศาสตร์และการพัฒนาพลังงานสะอาด"
+    exampleThai: "คณะกรรมการตกลงที่จะจัดสรรงบเพิ่มเติมให้แก่การวิจัยทางวิทยาศาสตร์และการพัฒนาพลังงานสะอาด"
   },
   {
     id: "v_b2_shop_05",
@@ -969,10 +1005,10 @@ export const shoppingMoneyVocab = [
     level: "B2",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "ค่าเสื่อมราคาของทรัพย์สินตามกาลเวลา",
-    alternatives: ["การเพิ่มมูลค่าทางตลาด", "กำไรจากการขายสินทรัพย์", "ดอกเบี้ยทบต้น"],
+    thai: "ค่าเสื่อมราคา",
+    alternatives: ["การเพิ่มมูลค่า", "กำไรสินทรัพย์", "ดอกเบี้ยทบต้น"],
     example: "Vehicles suffer steep monetary depreciation during their first three years of commercial road operation.",
-    exampleThai: "ยานพาหนะประสบกับค่าเสื่อมราคาของทรัพย์สินตามกาลเวลาทางการเงินอย่างรวดเร็วในช่วงสามปีแรกของการใช้งานบนท้องถนน"
+    exampleThai: "ยานพาหนะมีค่าเสื่อมราคาอย่างรวดเร็วในช่วงสามปีแรกของการใช้งานบนท้องถนน"
   },
   {
     id: "v_b2_shop_06",
@@ -981,10 +1017,10 @@ export const shoppingMoneyVocab = [
     level: "B2",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "สัญญาจำนองอสังหาริมทรัพย์",
-    alternatives: ["สัญญาเช่าระยะสั้น", "การซื้อขายเงินสด", "การประกันอัคคีภัย"],
+    thai: "สัญญาจำนอง",
+    alternatives: ["สัญญาเช่า", "ซื้อขายเงินสด", "ประกันอัคคีภัย"],
     example: "The couple secured a thirty-year fixed-rate bank mortgage to finance their suburban home.",
-    exampleThai: "คู่สามีภรรยาได้รับอนุมัติสัญญาจำนองอสังหาริมทรัพย์จากธนาคารอัตราดอกเบี้ยคงที่สามสิบปีเพื่อซื้อบ้านชานเมือง"
+    exampleThai: "คู่สามีภรรยาได้รับอนุมัติสัญญาจำนองจากธนาคารอัตราดอกเบี้ยคงที่สามสิบปีเพื่อซื้อบ้านชานเมือง"
   },
   {
     id: "v_b2_shop_07",
@@ -993,10 +1029,10 @@ export const shoppingMoneyVocab = [
     level: "B2",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "สินค้าโภคภัณฑ์ขั้นปฐม",
-    alternatives: ["สินค้าแฟชั่นหรู", "บริการซอฟต์แวร์", "งานศิลปะโบราณ"],
+    thai: "สินค้าโภคภัณฑ์",
+    alternatives: ["สินค้าแฟชั่น", "บริการซอฟต์แวร์", "งานศิลปะ"],
     example: "Crude oil, copper, and wheat are vital raw commodities traded on international futures exchanges.",
-    exampleThai: "น้ำมันดิบ ทองแดง และข้าวสาลี เป็นสินค้าโภคภัณฑ์ขั้นปฐมดิบสำคัญที่ซื้อขายในตลาดซื้อขายล่วงหน้าระหว่างประเทศ"
+    exampleThai: "น้ำมันดิบ ทองแดง และข้าวสาลี เป็นสินค้าโภคภัณฑ์สำคัญที่ซื้อขายในตลาดล่วงหน้าระหว่างประเทศ"
   },
   {
     id: "v_b2_shop_08",
@@ -1006,9 +1042,9 @@ export const shoppingMoneyVocab = [
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
     thai: "เงินปันผล",
-    alternatives: ["เงินกู้ยืมระยะสั้น","ภาษีมูลค่าเพิ่ม","ค่างวดรายเดือน"],
+    alternatives: ["เงินกู้ยืม", "ภาษีมูลค่าเพิ่ม", "ค่างวดรายเดือน"],
     example: "The profitable telecommunications giant distributed a generous quarterly cash dividend to shareholders.",
-    exampleThai: "บริษัทยักษ์ใหญ่ด้านโทรคมนาคมที่มีกำไรได้จ่ายเงินปันผลตอบแทนผู้ถือหุ้นเป็นเงินสดประจำไตรมาสแก่ผู้ถือหุ้น"
+    exampleThai: "บริษัทยักษ์ใหญ่ด้านโทรคมนาคมที่มีกำไรได้จ่ายเงินปันผลเป็นเงินสดประจำไตรมาสแก่ผู้ถือหุ้น"
   },
   {
     id: "v_b2_shop_09",
@@ -1017,10 +1053,10 @@ export const shoppingMoneyVocab = [
     level: "B2",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "ภาวะมีหนี้สินล้นพ้นตัวไร้สภาพคล่อง",
-    alternatives: ["สภาพคล่องทางการเงินสูง", "ความมั่งคั่งมหาศาล", "การทำกำไรต่อเนื่อง"],
+    thai: "ภาวะล้มละลาย",
+    alternatives: ["สภาพคล่องสูง", "ความมั่งคั่ง", "การทำกำไร"],
     example: "Severe supply chain disruptions pushed several small manufacturing subcontractors into sudden corporate insolvency.",
-    exampleThai: "การหยุดชะงักของห่วงโซ่อุปทานอย่างรุนแรงผลักดันให้ผู้รับเหมาช่วงการผลิตรายย่อยเข้าสู่ภาวะมีหนี้สินล้นพ้นตัวไร้สภาพคล่อง"
+    exampleThai: "การหยุดชะงักของห่วงโซ่อุปทานอย่างรุนแรงผลักดันให้ผู้รับเหมาช่วงการผลิตรายย่อยเข้าสู่ภาวะล้มละลาย"
   },
   {
     id: "v_b2_shop_10",
@@ -1029,10 +1065,10 @@ export const shoppingMoneyVocab = [
     level: "B2",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "การผูกขาดตัดตอนทางการค้า",
-    alternatives: ["การแข่งขันเสรีสมบูรณ์", "ตลาดผู้ซื้อเป็นใหญ่", "สหกรณ์รวมใจ"],
+    thai: "การผูกขาด",
+    alternatives: ["การแข่งขันเสรี", "ตลาดผู้ซื้อ", "สหกรณ์"],
     example: "Antitrust regulators sued the tech conglomerate to break its anti-competitive digital search monopoly.",
-    exampleThai: "หน่วยงานกำกับดูแลการผูกขาดฟ้องร้องกลุ่มบริษัทเทคโนโลยีเพื่อทลายการผูกขาดตัดตอนทางการค้าด้านการค้นหาดิจิทัล"
+    exampleThai: "หน่วยงานกำกับดูแลฟ้องร้องกลุ่มบริษัทเทคโนโลยีเพื่อทลายการผูกขาดด้านการค้นหาออนไลน์"
   },
   {
     id: "v_b2_shop_11",
@@ -1041,10 +1077,10 @@ export const shoppingMoneyVocab = [
     level: "B2",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "การตรวจสอบบัญชีอย่างเป็นทางการ",
-    alternatives: ["การคาดการณ์ยอดขาย", "การสัมภาษณ์งานใหม่", "การจัดเลี้ยงพนักงาน"],
+    thai: "ตรวจสอบบัญชี",
+    alternatives: ["คาดการณ์ยอดขาย", "สัมภาษณ์งาน", "จัดเลี้ยง"],
     example: "An independent forensic financial audit exposed hidden off-balance-sheet corporate liabilities.",
-    exampleThai: "การตรวจสอบบัญชีอย่างเป็นทางการทางนิติวิทยาศาสตร์ที่เป็นอิสระได้เปิดโปงหนี้สินนอกงบดุลของบริษัทที่ถูกซุกซ่อนไว้"
+    exampleThai: "การตรวจสอบบัญชีที่เป็นอิสระได้เปิดโปงหนี้สินนอกงบดุลของบริษัทที่ถูกซุกซ่อนไว้"
   },
   {
     id: "v_b2_shop_12",
@@ -1053,10 +1089,10 @@ export const shoppingMoneyVocab = [
     level: "B2",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "ภาวะเศรษฐกิจถดถอยซบเซา",
-    alternatives: ["การเติบโตทางเศรษฐกิจอย่างก้าวกระโดด", "ยุคทองของการค้า", "การลงทุนเฟื่องฟู"],
+    thai: "เศรษฐกิจถดถอย",
+    alternatives: ["เศรษฐกิจเติบโต", "ยุคทองการค้า", "ลงทุนเฟื่องฟู"],
     example: "Rising interest rates and reduced consumer expenditure tipped the national economy into a mild recession.",
-    exampleThai: "อัตราดอกเบี้ยที่เพิ่มขึ้นและรายจ่ายผู้บริโภคที่ลดลงทำให้เศรษฐกิจของประเทศเข้าสู่ภาวะเศรษฐกิจถดถอยซบเซาเล็กน้อย"
+    exampleThai: "อัตราดอกเบี้ยที่เพิ่มขึ้นและรายจ่ายผู้บริโภคที่ลดลงทำให้ประเทศเข้าสู่ภาวะเศรษฐกิจถดถอยเล็กน้อย"
   },
   {
     id: "v_b2_shop_fluctuate",
@@ -1066,9 +1102,9 @@ export const shoppingMoneyVocab = [
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
     thai: "ผันผวนขึ้นลง",
-    alternatives: ["หยุดนิ่งคงที่","รักษาระดับสม่ำเสมอ","พุ่งสูงขึ้นไม่หยุด"],
+    alternatives: ["หยุดนิ่งคงที่", "รักษาระดับเดิม", "พุ่งสูงไม่หยุด"],
     example: "Fuel prices continue to fluctuate wildly in response to shifting geopolitical conflicts.",
-    exampleThai: "ราคาเชื้อเพลิงยังคงผันผวนขึ้นลงอย่างมากเพื่อตอบสนองต่อความขัดแย้งทางภูมิรัฐศาสตร์ที่เปลี่ยนแปลงไป"
+    exampleThai: "ราคาเชื้อเพลิงยังคงผันผวนขึ้นลงอย่างมากตามความขัดแย้งทางภูมิรัฐศาสตร์ที่เปลี่ยนแปลงไป"
   },
   {
     id: "v_b2_shop_14",
@@ -1077,10 +1113,10 @@ export const shoppingMoneyVocab = [
     level: "B2",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "หลักทรัพย์ค้ำประกันเงินกู้",
-    alternatives: ["หนังสือรับรองเงินเดือน", "ประวัติการทำงาน", "ลายมือชื่อพยาน"],
+    thai: "หลักค้ำประกัน",
+    alternatives: ["หนังสือรับรอง", "ประวัติทำงาน", "ลายมือชื่อพยาน"],
     example: "Commercial banks demand physical real estate deed deeds as secure collateral for multimillion-dollar corporate loans.",
-    exampleThai: "ธนาคารพาณิชย์ต้องการโฉนดอสังหาริมทรัพย์เป็นหลักทรัพย์ค้ำประกันเงินกู้ที่มั่นคงสำหรับเงินกู้ธุรกิจหลายล้านดอลลาร์"
+    exampleThai: "ธนาคารพาณิชย์ต้องการโฉนดอสังหาริมทรัพย์เป็นหลักค้ำประกันสำหรับเงินกู้ธุรกิจหลายล้านดอลลาร์"
   },
   {
     id: "v_b2_shop_compensate",
@@ -1090,9 +1126,9 @@ export const shoppingMoneyVocab = [
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
     thai: "ชดเชยค่าเสียหาย",
-    alternatives: ["เรียกเก็บค่าปรับ","ริบเงินมัดจำ","ปฏิเสธความรับผิดชอบ"],
+    alternatives: ["เรียกเก็บค่าปรับ", "ริบเงินมัดจำ", "ปฏิเสธความผิด"],
     example: "The airline offered cash vouchers to compensate passengers for the extended flight delay.",
-    exampleThai: "สายการบินเสนอบัตรกำนัลเงินสดเพื่อชดเชยค่าเสียหายให้แก่ผู้โดยสารสำหรับเที่ยวบินที่ล่าช้าเป็นเวลานาน"
+    exampleThai: "สายการบินเสนอบัตรกำนัลเงินสดเพื่อชดเชยค่าเสียหายให้แก่ผู้โดยสารสำหรับเที่ยวบินที่ล่าช้า"
   },
   {
     id: "v_b2_shop_16",
@@ -1101,10 +1137,10 @@ export const shoppingMoneyVocab = [
     level: "B2",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "การเข้าซื้อและครอบงำกิจการ",
-    alternatives: ["การขายทรัพย์สินทอดตลาด", "การปิดสาขาย่อย", "การเลิกจ้างพนักงาน"],
+    thai: "การเข้าซื้อกิจการ",
+    alternatives: ["ขายทรัพย์สิน", "ปิดสาขาย่อย", "เลิกจ้างพนักงาน"],
     example: "The telecommunications giant completed the multi-billion-dollar strategic acquisition of its chief competitor.",
-    exampleThai: "บริษัทยักษ์ใหญ่ด้านโทรคมนาคมเสร็จสิ้นการเข้าซื้อและครอบงำกิจการเชิงกลยุทธ์มูลค่าหลายพันล้านดอลลาร์ของคู่แข่งรายสำคัญ"
+    exampleThai: "บริษัทยักษ์ใหญ่ด้านโทรคมนาคมเสร็จสิ้นการเข้าซื้อกิจการมูลค่าหลายพันล้านดอลลาร์ของคู่แข่งรายสำคัญ"
   },
   {
     id: "v_b2_shop_diminish",
@@ -1113,9 +1149,9 @@ export const shoppingMoneyVocab = [
     level: "B2",
     category: "shopping-money",
     categoryLabel: "ซื้อของ & การเงิน",
-    thai: "ลดน้อยถอยลง",
-    alternatives: ["เพิ่มพูนมหาศาล","ขยายตัวอย่างรวดเร็ว","คงที่มั่นคง"],
+    thai: "ลดน้อยลง",
+    alternatives: ["เพิ่มพูนขึ้น", "ขยายตัวเร็ว", "คงที่มั่นคง"],
     example: "High inflation rates can rapidly diminish the real purchasing power of household savings.",
-    exampleThai: "อัตราเงินเฟ้อที่สูงสามารถทำให้กำลังซื้อที่แท้จริงของเงินออมในครัวเรือนลดน้อยถอยลงอย่างรวดเร็ว"
+    exampleThai: "อัตราเงินเฟ้อที่สูงสามารถทำให้กำลังซื้อที่แท้จริงของเงินออมในครัวเรือนลดน้อยลงอย่างรวดเร็ว"
   }
 ];

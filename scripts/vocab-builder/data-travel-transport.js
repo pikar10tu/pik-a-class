@@ -1,6 +1,6 @@
 export const travelTransportVocab = [
   // ==========================================
-  // LEVEL A1: 30 WORDS (Beginner / Elementary)
+  // LEVEL A1: 32 WORDS (Beginner / Elementary)
   // ==========================================
   {
     id: "v_a1_travel_01",
@@ -9,10 +9,10 @@ export const travelTransportVocab = [
     level: "A1",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "รถโดยสารประจำทาง",
-    alternatives: ["รถไฟใต้ดิน", "เครื่องบินโดยสาร", "เรือข้ามฟาก"],
+    thai: "รถเมล์",
+    alternatives: ["รถไฟ", "เครื่องบิน", "เรือข้ามฟาก"],
     example: "The blue bus stops directly outside the school gates.",
-    exampleThai: "รถโดยสารประจำทางสีน้ำเงินจอดเทียบหน้าประตูโรงเรียนพอดี"
+    exampleThai: "รถเมล์สีน้ำเงินจอดเทียบหน้าประตูโรงเรียนพอดี"
   },
   {
     id: "v_a1_travel_02",
@@ -22,7 +22,7 @@ export const travelTransportVocab = [
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
     thai: "รถไฟ",
-    alternatives: ["รถแท็กซี่", "เฮลิคอปเตอร์", "เรือพาย"],
+    alternatives: ["รถแท็กซี่", "เรือพาย", "รถเมล์"],
     example: "Taking the morning train to Chiang Mai is very scenic.",
     exampleThai: "การนั่งรถไฟเที่ยวเช้าไปเชียงใหม่มีวิวทิวทัศน์สวยงามมาก"
   },
@@ -34,7 +34,7 @@ export const travelTransportVocab = [
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
     thai: "รถยนต์",
-    alternatives: ["รถจักรยานยนต์", "รถบรรทุกสินค้า", "รถพยาบาล"],
+    alternatives: ["มอเตอร์ไซค์", "รถบรรทุก", "รถพยาบาล"],
     example: "His father drives an electric car to work every day.",
     exampleThai: "พ่อของเขาขับรถยนต์ไฟฟ้าไปทำงานทุกวัน"
   },
@@ -45,10 +45,10 @@ export const travelTransportVocab = [
     level: "A1",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "รถจักรยาน",
-    alternatives: ["สกู๊ตเตอร์ไฟฟ้า", "รถกระบะ", "รถสามล้อ"],
+    thai: "จักรยาน",
+    alternatives: ["สกู๊ตเตอร์", "รถกระบะ", "รถสามล้อ"],
     example: "She rides her red bicycle around the quiet park in the evening.",
-    exampleThai: "เธอปั่นรถจักรยานสีแดงรอบสวนสาธารณะอันเงียบสงบในตอนเย็น"
+    exampleThai: "เธอปั่นจักรยานสีแดงรอบสวนสาธารณะอันเงียบสงบในตอนเย็น"
   },
   {
     id: "v_a1_travel_05",
@@ -57,10 +57,10 @@ export const travelTransportVocab = [
     level: "A1",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "เดินเท้า",
-    alternatives: ["วิ่งกระโดด", "ว่ายน้ำ", "พายเรือ"],
+    thai: "เดิน",
+    alternatives: ["วิ่ง", "ว่ายน้ำ", "พายเรือ"],
     example: "We prefer to walk to the grocery store when the weather is cool.",
-    exampleThai: "พวกเราชอบเดินเท้าไปร้านขายของชำเมื่ออากาศเย็นสบาย"
+    exampleThai: "พวกเราชอบเดินไปร้านขายของชำเมื่ออากาศเย็นสบาย"
   },
   {
     id: "v_a1_travel_06",
@@ -69,10 +69,10 @@ export const travelTransportVocab = [
     level: "A1",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "บินข้ามฟากฟ้า",
-    alternatives: ["ล่องเรือ", "ดำน้ำ", "ปีนหน้าผา"],
+    thai: "บิน",
+    alternatives: ["ล่องเรือ", "ดำน้ำ", "ปีนเขา"],
     example: "Modern jumbo passenger planes fly above the clouds safely.",
-    exampleThai: "เครื่องบินโดยสารขนาดใหญ่สมัยใหม่บินข้ามฟากฟ้าเหนือเมฆได้อย่างปลอดภัย"
+    exampleThai: "เครื่องบินโดยสารขนาดใหญ่สมัยใหม่บินเหนือเมฆได้อย่างปลอดภัย"
   },
   {
     id: "v_a1_travel_07",
@@ -81,10 +81,10 @@ export const travelTransportVocab = [
     level: "A1",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "สถานีรถไฟ",
-    alternatives: ["ท่าอากาศยาน", "อู่ซ่อมรถ", "ลานจอดเฮลิคอปเตอร์"],
+    thai: "สถานี",
+    alternatives: ["สนามบิน", "อู่ซ่อมรถ", "ท่าเรือ"],
     example: "Let us meet near the ticket counter inside the central station.",
-    exampleThai: "มาเจอกันใกล้เคาน์เตอร์ขายตั๋วภายในสถานีรถไฟกลางนะ"
+    exampleThai: "มาเจอกันใกล้เคาน์เตอร์ขายตั๋วภายในสถานีกลางนะ"
   },
   {
     id: "v_a1_travel_08",
@@ -93,10 +93,10 @@ export const travelTransportVocab = [
     level: "A1",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "ท่าอากาศยาน",
-    alternatives: ["ท่าเทียบเรือ", "สถานีขนส่ง", "จุดพักรถ"],
+    thai: "สนามบิน",
+    alternatives: ["ท่าเรือ", "สถานีขนส่ง", "จุดพักรถ"],
     example: "We arrived at Suvarnabhumi Airport two hours before the flight.",
-    exampleThai: "พวกเรามาถึงท่าอากาศยานสุวรรณภูมิก่อนเวลาเดินทางสองชั่วโมง"
+    exampleThai: "พวกเรามาถึงสนามบินสุวรรณภูมิก่อนเวลาเดินทางสองชั่วโมง"
   },
   {
     id: "v_a1_travel_09",
@@ -105,10 +105,10 @@ export const travelTransportVocab = [
     level: "A1",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "ตั๋วโดยสาร",
-    alternatives: ["ใบเสร็จชำระเงิน", "หนังสือเดินทาง", "บัตรประชาชน"],
+    thai: "ตั๋ว",
+    alternatives: ["ใบเสร็จ", "พาสปอร์ต", "บัตรคิว"],
     example: "Keep your bus ticket ready for the inspector to verify.",
-    exampleThai: "เตรียมตั๋วโดยสารของคุณให้พร้อมสำหรับพนักงานตรวจตั๋วเพื่อตรวจสอบ"
+    exampleThai: "เตรียมตั๋วรถเมล์ของคุณให้พร้อมสำหรับพนักงานตรวจตั๋ว"
   },
   {
     id: "v_a1_travel_10",
@@ -117,10 +117,10 @@ export const travelTransportVocab = [
     level: "A1",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "ป้ายหยุดรถ",
-    alternatives: ["ทางม้าลาย", "ไฟสัญญาณจราจร", "สะพานลอยคนข้าม"],
+    thai: "ป้ายรถเมล์",
+    alternatives: ["ทางม้าลาย", "ไฟจราจร", "สะพานลอย"],
     example: "There is a sheltered bus stop right in front of the supermarket.",
-    exampleThai: "มีป้ายหยุดรถประจำทางพร้อมที่บังแดดฝนอยู่ตรงหน้าซูเปอร์มาร์เก็ตพอดี"
+    exampleThai: "มีป้ายรถเมล์พร้อมหลังคากันแดดฝนอยู่ตรงหน้าซูเปอร์มาร์เก็ตพอดี"
   },
   {
     id: "v_a1_travel_11",
@@ -130,9 +130,9 @@ export const travelTransportVocab = [
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
     thai: "ถนน",
-    alternatives: ["ทางรถไฟ","แม่น้ำ","รันเวย์"],
+    alternatives: ["ทางรถไฟ", "แม่น้ำ", "รันเวย์"],
     example: "Workers are paving the main road through the rural village.",
-    exampleThai: "คนงานกำลังลาดยางถนนหนทางสายหลักที่ตัดผ่านหมู่บ้านชนบท"
+    exampleThai: "คนงานกำลังลาดยางถนนสายหลักที่ตัดผ่านหมู่บ้านชนบท"
   },
   {
     id: "v_a1_travel_12",
@@ -141,10 +141,10 @@ export const travelTransportVocab = [
     level: "A1",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "ถนนในย่านชุมชน",
-    alternatives: ["ซอยเปลี่ยว", "ทางหลวงข้ามจังหวัด", "คลองลัด"],
+    thai: "ถนนในเมือง",
+    alternatives: ["ซอยเปลี่ยว", "ทางหลวง", "คลองลัด"],
     example: "The narrow street is lined with colorful souvenir shops.",
-    exampleThai: "ถนนในย่านชุมชนสายแคบๆ เรียงรายไปด้วยร้านขายของที่ระลึกสีสันสดใส"
+    exampleThai: "ถนนสายแคบๆ เรียงรายไปด้วยร้านขายของที่ระลึกสีสันสดใส"
   },
   {
     id: "v_a1_travel_13",
@@ -153,10 +153,10 @@ export const travelTransportVocab = [
     level: "A1",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "แผนที่นำทาง",
-    alternatives: ["เข็มทิศพกพา", "ตารางเวลาเดินรถ", "คู่มือนักท่องเที่ยว"],
+    thai: "แผนที่",
+    alternatives: ["เข็มทิศ", "ตารางรถ", "คู่มือ"],
     example: "The tourist opened a pocket map to locate the national museum.",
-    exampleThai: "นักท่องเที่ยวเปิดแผนที่นำทางฉบับพกพาเพื่อหาตำแหน่งพิพิธภัณฑ์แห่งชาติ"
+    exampleThai: "นักท่องเที่ยวเปิดแผนที่ฉบับพกพาเพื่อหาตำแหน่งพิพิธภัณฑ์แห่งชาติ"
   },
   {
     id: "v_a1_travel_14",
@@ -165,10 +165,10 @@ export const travelTransportVocab = [
     level: "A1",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "โรงแรมที่พัก",
-    alternatives: ["หอพักนักศึกษา", "บ้านเช่ารายเดือน", "แคมป์คนงาน"],
+    thai: "โรงแรม",
+    alternatives: ["หอพัก", "บ้านเช่า", "ค่ายพัก"],
     example: "They booked a seaside hotel room overlooking the blue ocean.",
-    exampleThai: "พวกเขาจองห้องโรงแรมที่พักริมทะเลที่มองเห็นมหาสมุทรสีคราม"
+    exampleThai: "พวกเขาจองห้องโรงแรมริมทะเลที่มองเห็นมหาสมุทรสีฟ้า"
   },
   {
     id: "v_a1_travel_15",
@@ -178,9 +178,9 @@ export const travelTransportVocab = [
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
     thai: "ห้องพัก",
-    alternatives: ["ห้องโถงใหญ่", "ระเบียงกลางแจ้ง", "ลิฟต์โดยสาร"],
+    alternatives: ["ห้องโถง", "ระเบียง", "ลิฟต์"],
     example: "Our hotel room was clean and had two comfortable single beds.",
-    exampleThai: "ห้องพักโรงแรมของเราสะอาดและมีเตียงเดี่ยวแสนสบายสองเตียง"
+    exampleThai: "ห้องพักโรงแรมของเราสะอาดและมีเตียงเดี่ยวสบายๆ สองเตียง"
   },
   {
     id: "v_a1_travel_16",
@@ -189,10 +189,10 @@ export const travelTransportVocab = [
     level: "A1",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "ไปเยือน",
-    alternatives: ["ย้ายถิ่นฐาน", "อพยพหลบหนี", "เดินทางผ่าน"],
+    thai: "ไปเยี่ยม",
+    alternatives: ["ย้ายบ้าน", "อพยพ", "เดินผ่าน"],
     example: "Many foreign tourists visit the Grand Palace in Bangkok each year.",
-    exampleThai: "นักท่องเที่ยวต่างชาติจำนวนมากไปเยือนวัดพระแก้วในกรุงเทพฯ ทุกปี"
+    exampleThai: "นักท่องเที่ยวต่างชาติจำนวนมากไปเยี่ยมชมวัดพระแก้วในกรุงเทพฯ ทุกปี"
   },
   {
     id: "v_a1_travel_17",
@@ -201,10 +201,10 @@ export const travelTransportVocab = [
     level: "A1",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "ออกเดินทาง",
-    alternatives: ["มาถึงปลายทาง", "หยุดพักผ่อน", "จอดแวะ"],
+    thai: "ออกไป",
+    alternatives: ["มาถึง", "หยุดพัก", "จอดแวะ"],
     example: "The express coach will leave the station at precisely seven sharp.",
-    exampleThai: "รถทัวร์ด่วนจะออกเดินทางจากสถานีเวลาเจ็ดโมงเช้าตรงเป๊ะ"
+    exampleThai: "รถทัวร์ด่วนจะออกจากสถานีเวลาเจ็ดโมงเช้าตรง"
   },
   {
     id: "v_a1_travel_18",
@@ -213,10 +213,10 @@ export const travelTransportVocab = [
     level: "A1",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "มาถึงปลายทาง",
-    alternatives: ["ออกเดินทาง", "หลงทิศทาง", "แวะเติมน้ำมัน"],
+    thai: "มาถึง",
+    alternatives: ["ออกไป", "หลงทาง", "แวะพัก"],
     example: "What time did your night flight arrive in Singapore?",
-    exampleThai: "เที่ยวบินกลางคืนของคุณมาถึงปลายทางที่สิงคโปร์เวลากี่โมง"
+    exampleThai: "เที่ยวบินกลางคืนของคุณมาถึงสิงคโปร์เวลากี่โมง"
   },
   {
     id: "v_a1_travel_19",
@@ -226,7 +226,7 @@ export const travelTransportVocab = [
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
     thai: "ท่องเที่ยว",
-    alternatives: ["ทำงานประจำ", "อยู่บ้าน", "นอนหลับพัก"],
+    alternatives: ["ทำงาน", "อยู่บ้าน", "นอนหลับ"],
     example: "They plan to travel around southern Thailand during the school holidays.",
     exampleThai: "พวกเขาวางแผนท่องเที่ยวรอบภาคใต้ของไทยช่วงปิดเทอม"
   },
@@ -237,10 +237,10 @@ export const travelTransportVocab = [
     level: "A1",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "ทริปท่องเที่ยว",
-    alternatives: ["งานสัมมนาวิชาการ", "การประชุมลับ", "การสอบวัดระดับ"],
+    thai: "ทริปเที่ยว",
+    alternatives: ["งานสัมมนา", "การประชุม", "การสอบ"],
     example: "Our weekend beach trip was filled with sunshine and swimming.",
-    exampleThai: "ทริปท่องเที่ยวชายหาดช่วงวันหยุดสุดสัปดาห์ของเราเต็มไปด้วยแสงแดดและการว่ายน้ำ"
+    exampleThai: "ทริปเที่ยวชายหาดช่วงวันหยุดสุดสัปดาห์ของเราเต็มไปด้วยแสงแดดและการว่ายน้ำ"
   },
   {
     id: "v_a1_travel_21",
@@ -250,7 +250,7 @@ export const travelTransportVocab = [
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
     thai: "รถแท็กซี่",
-    alternatives: ["รถสามล้อถีบ", "รถบรรทุกเทรลเลอร์", "รถดับเพลิง"],
+    alternatives: ["รถสามล้อ", "รถบรรทุก", "รถดับเพลิง"],
     example: "It was pouring rain so we flagged down a passing yellow taxi.",
     exampleThai: "ฝนตกหนักมากพวกเราจึงโบกรถแท็กซี่สีเหลืองที่แล่นผ่านมา"
   },
@@ -262,7 +262,7 @@ export const travelTransportVocab = [
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
     thai: "เครื่องบิน",
-    alternatives: ["เรือเดินสมุทร", "รถไฟความเร็วสูง", "บอลลูน"],
+    alternatives: ["เรือสำราญ", "รถไฟด่วน", "บอลลูน"],
     example: "The passenger plane touched down gently on the airport runway.",
     exampleThai: "เครื่องบินโดยสารร่อนลงจอดอย่างนุ่มนวลบนรันเวย์สนามบิน"
   },
@@ -273,10 +273,10 @@ export const travelTransportVocab = [
     level: "A1",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "เรือพายโดยสาร",
-    alternatives: ["แพชูชีพ", "เรือดำน้ำรบ", "เรือบรรทุกน้ำมัน"],
+    thai: "เรือ",
+    alternatives: ["แพ", "รถไฟ", "รถยนต์"],
     example: "We took a wooden longtail boat across the quiet river.",
-    exampleThai: "พวกเรานั่งเรือพายโดยสารหางยาวไม้ข้ามแม่น้ำอันเงียบสงบ"
+    exampleThai: "พวกเรานั่งเรือหางยาวไม้ข้ามแม่น้ำอันเงียบสงบ"
   },
   {
     id: "v_a1_travel_24",
@@ -285,10 +285,10 @@ export const travelTransportVocab = [
     level: "A1",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "ขับขี่ยานยนต์",
-    alternatives: ["เดินสำรวจ", "พายเรือเล่น", "กระโดดข้าม"],
+    thai: "ขับรถ",
+    alternatives: ["เดินเล่น", "พายเรือ", "กระโดด"],
     example: "Always wear your safety seatbelt whenever you drive a car.",
-    exampleThai: "คาดเข็มขัดนิรภัยเสมอทุกครั้งที่คุณขับขี่ยานยนต์"
+    exampleThai: "คาดเข็มขัดนิรภัยเสมอทุกครั้งที่คุณขับรถ"
   },
   {
     id: "v_a1_travel_25",
@@ -297,10 +297,10 @@ export const travelTransportVocab = [
     level: "A1",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "หนังสือเดินทาง",
-    alternatives: ["ใบขับขี่สากล", "บัตรประชาชน", "วีซ่าท่องเที่ยว"],
+    thai: "พาสปอร์ต",
+    alternatives: ["ใบขับขี่", "บัตรประชาชน", "วีซ่า"],
     example: "You must present your valid passport at international immigration counters.",
-    exampleThai: "คุณต้องแสดงหนังสือเดินทางที่ยังไม่หมดอายุ ณ เคาน์เตอร์ตรวจคนเข้าเมืองระหว่างประเทศ"
+    exampleThai: "คุณต้องแสดงพาสปอร์ตที่ยังไม่หมดอายุ ณ เคาน์เตอร์ตรวจคนเข้าเมือง"
   },
   {
     id: "v_a1_travel_26",
@@ -309,10 +309,10 @@ export const travelTransportVocab = [
     level: "A1",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "กระเป๋าถือ",
-    alternatives: ["กล่องพัสดุ", "หีบไม้โบราณ", "ถุงพลาสติก"],
+    thai: "กระเป๋า",
+    alternatives: ["กล่อง", "หีบไม้", "ถุงผ้า"],
     example: "He slung his lightweight travel shoulder bag over his back.",
-    exampleThai: "เขาสะพายกระเป๋าถือสำหรับการเดินทางน้ำหนักเบาไว้ข้างหลัง"
+    exampleThai: "เขาสะพายกระเป๋าเดินทางน้ำหนักเบาไว้ข้างหลัง"
   },
   {
     id: "v_a1_travel_27",
@@ -321,10 +321,10 @@ export const travelTransportVocab = [
     level: "A1",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "ท้องทะเล",
-    alternatives: ["แม่น้ำสายหลัก", "ทะเลสาบน้ำจืด", "น้ำตกจำลอง"],
+    thai: "ทะเล",
+    alternatives: ["แม่น้ำ", "ทะเลสาบ", "น้ำตก"],
     example: "The calm blue sea stretched out to the distant horizon.",
-    exampleThai: "ท้องทะเลสีฟ้าอันเงียบสงบทอดยาวไปจนสุดขอบฟ้าไกลโพ้น"
+    exampleThai: "ทะเลสีฟ้าอันเงียบสงบทอดยาวไปจนสุดขอบฟ้า"
   },
   {
     id: "v_a1_travel_28",
@@ -334,7 +334,7 @@ export const travelTransportVocab = [
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
     thai: "ชายหาด",
-    alternatives: ["หน้าผาหิน", "ยอดเขา", "เกาะร้าง"],
+    alternatives: ["หน้าผา", "ยอดเขา", "เกาะร้าง"],
     example: "Children were happily building sandcastles on the sunny white beach.",
     exampleThai: "เด็กๆ กำลังก่อปราสาททรายอย่างสนุกสนานบนชายหาดสีขาวใต้แสงแดด"
   },
@@ -345,10 +345,10 @@ export const travelTransportVocab = [
     level: "A1",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "เมืองขนาดเล็ก",
-    alternatives: ["มหานครใหญ่", "หมู่บ้านชนบท", "เขตอุตสาหกรรม"],
+    thai: "เมืองเล็ก",
+    alternatives: ["เมืองหลวง", "หมู่บ้าน", "นิคม"],
     example: "Hua Hin is a charming seaside town popular with local vacationers.",
-    exampleThai: "หัวหินเป็นเมืองขนาดเล็กริมทะเลที่มีเสน่ห์และเป็นที่นิยมของนักท่องเที่ยวในประเทศ"
+    exampleThai: "หัวหินเป็นเมืองเล็กริมทะเลที่มีเสน่ห์และเป็นที่นิยมของนักท่องเที่ยวในประเทศ"
   },
   {
     id: "v_a1_travel_30",
@@ -357,14 +357,38 @@ export const travelTransportVocab = [
     level: "A1",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "มหานคร",
-    alternatives: ["เมืองเล็ก", "ชนบทห่างไกล", "ป่าสงวน"],
+    thai: "เมืองใหญ่",
+    alternatives: ["เมืองเล็ก", "ชนบท", "ป่าไม้"],
     example: "Bangkok is a vibrant and bustling capital city full of historic temples.",
-    exampleThai: "กรุงเทพฯ เป็นมหานครหลวงที่มีชีวิตชีวาและคึกคัก เต็มไปด้วยวัดวาอารามเก่าแก่"
+    exampleThai: "กรุงเทพฯ เป็นเมืองใหญ่ที่มีชีวิตชีวาและคึกคัก เต็มไปด้วยวัดวาอารามเก่าแก่"
+  },
+  {
+    id: "v_a1_travel_backpack",
+    word: "backpack",
+    pos: "n.",
+    level: "A1",
+    category: "travel-transport",
+    categoryLabel: "การเดินทาง & คมนาคม",
+    thai: "กระเป๋าเป้",
+    alternatives: ["กระเป๋าลาก", "ถุงช้อปปิ้ง", "กระเป๋าตังค์"],
+    example: "He put his water bottle and camera inside his blue backpack.",
+    exampleThai: "เขาใส่ขวดน้ำและกล้องถ่ายรูปไว้ในกระเป๋าเป้สีน้ำเงิน"
+  },
+  {
+    id: "v_a1_travel_scooter",
+    word: "scooter",
+    pos: "n.",
+    level: "A1",
+    category: "travel-transport",
+    categoryLabel: "การเดินทาง & คมนาคม",
+    thai: "สกู๊ตเตอร์",
+    alternatives: ["จักรยาน", "รถแท็กซี่", "เรือพาย"],
+    example: "She rides an electric scooter along the bike path near the park.",
+    exampleThai: "เธอขี่สกู๊ตเตอร์ไฟฟ้าไปตามทางจักรยานใกล้สวนสาธารณะ"
   },
 
   // ==========================================
-  // LEVEL A2: 27 WORDS (Elementary / Pre-intermediate)
+  // LEVEL A2: 29 WORDS (Elementary / Pre-intermediate)
   // ==========================================
   {
     id: "v_a2_travel_01",
@@ -373,10 +397,10 @@ export const travelTransportVocab = [
     level: "A2",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "สัมภาระเดินทาง",
-    alternatives: ["ตั๋วเครื่องบิน", "ใบเสร็จโรงแรม", "ของฝาก"],
+    thai: "สัมภาระ",
+    alternatives: ["ตั๋วเครื่องบิน", "ใบเสร็จ", "ของฝาก"],
     example: "Airport handlers loaded all passenger luggage onto the cargo trolley.",
-    exampleThai: "เจ้าหน้าที่สนามบินขนสัมภาระเดินทางของผู้โดยสารทุกคนขึ้นรถเข็นสัมภาระ"
+    exampleThai: "เจ้าหน้าที่สนามบินขนสัมภาระของผู้โดยสารทุกคนขึ้นรถเข็น"
   },
   {
     id: "v_a2_travel_02",
@@ -386,7 +410,7 @@ export const travelTransportVocab = [
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
     thai: "ชานชาลา",
-    alternatives: ["รางรถไฟ", "ห้องขายตั๋ว", "ทางเดินยกระดับ"],
+    alternatives: ["รางรถไฟ", "ห้องขายตั๋ว", "สะพานลอย"],
     example: "The bullet train for Osaka will depart from platform number four.",
     exampleThai: "รถไฟหัวกระสุนไปโอซาก้าจะออกจากชานชาลาหมายเลขสี่"
   },
@@ -409,10 +433,10 @@ export const travelTransportVocab = [
     level: "A2",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "การเดินทางไกล",
-    alternatives: ["การแวะพัก", "การจองตั๋ว", "การเดินทางรอบเมือง"],
+    thai: "การเดินทาง",
+    alternatives: ["การแวะพัก", "การจองตั๋ว", "การหลงทาง"],
     example: "Our road journey across the countryside took roughly six peaceful hours.",
-    exampleThai: "การเดินทางไกลข้ามชนบทของเราใช้เวลาประมาณหกชั่วโมงอันแสนสงบ"
+    exampleThai: "การเดินทางข้ามชนบทของเราใช้เวลาประมาณหกชั่วโมงอย่างสงบ"
   },
   {
     id: "v_a2_travel_05",
@@ -421,10 +445,10 @@ export const travelTransportVocab = [
     level: "A2",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "กระเป๋าเดินทางล้อลาก",
-    alternatives: ["เป้สะพายหลัง", "ถุงผ้าช้อปปิ้ง", "กระเป๋าสตางค์"],
+    thai: "กระเป๋าเดินทาง",
+    alternatives: ["เป้สะพายหลัง", "ถุงผ้า", "กระเป๋าตังค์"],
     example: "She packed warm jackets and sturdy shoes into her large rolling suitcase.",
-    exampleThai: "เธอจัดเสื้อแจ็คเก็ตหนาและรองเท้าที่ทนทานลงในกระเป๋าเดินทางล้อลากใบใหญ่"
+    exampleThai: "เธอจัดเสื้อแจ็คเก็ตหนาและรองเท้าที่ทนทานลงในกระเป๋าเดินทางใบใหญ่"
   },
   {
     id: "v_a2_travel_06",
@@ -433,10 +457,10 @@ export const travelTransportVocab = [
     level: "A2",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "ล่าช้ากว่ากำหนด",
-    alternatives: ["ตรงต่อเวลา", "ยกเลิกถาวร", "มาถึงก่อนเวลา"],
+    thai: "ล่าช้า",
+    alternatives: ["ตรงเวลา", "ยกเลิก", "มาก่อนเวลา"],
     example: "Due to heavy thunderstorms, our morning flight was delayed by two hours.",
-    exampleThai: "เนื่องจากพายุฝนฟ้าคะนองรุนแรง เที่ยวบินเช้าของเราจึงล่าช้ากว่ากำหนดสองชั่วโมง"
+    exampleThai: "เนื่องจากพายุฝนฟ้าคะนองรุนแรง เที่ยวบินเช้าของเราจึงล่าช้าสองชั่วโมง"
   },
   {
     id: "v_a2_travel_07",
@@ -445,10 +469,10 @@ export const travelTransportVocab = [
     level: "A2",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "เที่ยวขาออก",
-    alternatives: ["เที่ยวขาเข้า", "การเปลี่ยนเครื่อง", "การยกเลิกไฟลต์"],
+    thai: "ขาออก",
+    alternatives: ["ขาเข้า", "ต่อเครื่อง", "ยกเลิก"],
     example: "Passengers should check the digital departure board for final gate updates.",
-    exampleThai: "ผู้โดยสารควรตรวจดูหน้าจอดิจิทัลเที่ยวขาออกเพื่อทราบข้อมูลประตูล่าสุด"
+    exampleThai: "ผู้โดยสารควรตรวจดูป้ายเที่ยวบินขาออกเพื่อทราบข้อมูลประตูล่าสุด"
   },
   {
     id: "v_a2_travel_08",
@@ -457,10 +481,10 @@ export const travelTransportVocab = [
     level: "A2",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "เที่ยวขาเข้า",
-    alternatives: ["เที่ยวขาออก", "จุดเช็กอิน", "ด่านตรวจค้น"],
+    thai: "ขาเข้า",
+    alternatives: ["ขาออก", "เช็กอิน", "ด่านตรวจ"],
     example: "Families were waiting excitedly in the international arrival hall.",
-    exampleThai: "ครอบครัวต่างๆ กำลังรอคอยอย่างตื่นเต้นในห้องโถงเที่ยวขาเข้าระหว่างประเทศ"
+    exampleThai: "ครอบครัวต่างๆ กำลังรอคอยอย่างตื่นเต้นในห้องโถงขาเข้าระหว่างประเทศ"
   },
   {
     id: "v_a2_travel_09",
@@ -469,10 +493,10 @@ export const travelTransportVocab = [
     level: "A2",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "การสำรองที่พัก",
-    alternatives: ["การยกเลิกห้อง", "การขอเงินคืน", "การชำระภาษี"],
+    thai: "การจองล่วงหน้า",
+    alternatives: ["การยกเลิกห้อง", "การขอเงินคืน", "การจ่ายภาษี"],
     example: "We made an online reservation for a boutique hotel in historic Kyoto.",
-    exampleThai: "พวกเราทำการสำรองที่พักออนไลน์สำหรับโรงแรมบูทีคในเกียวโตเมืองประวัติศาสตร์"
+    exampleThai: "พวกเราทำการจองล่วงหน้าออนไลน์สำหรับโรงแรมบูทีคในเกียวโต"
   },
   {
     id: "v_a2_travel_10",
@@ -481,10 +505,10 @@ export const travelTransportVocab = [
     level: "A2",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "พนักงานตรวจตั๋ว",
-    alternatives: ["พนักงานขับรถไฟ", "เจ้าหน้าที่รักษาความปลอดภัย", "ช่างซ่อมบำรุง"],
+    thai: "คนตรวจตั๋ว",
+    alternatives: ["คนขับรถไฟ", "รปภ.", "ช่างซ่อมรถ"],
     example: "The polite train conductor punched our tickets as we left the station.",
-    exampleThai: "พนักงานตรวจตั๋วรถไฟผู้สุภาพเจาะตั๋วของเราขณะที่รถไฟเคลื่อนออกจากสถานี"
+    exampleThai: "คนตรวจตั๋วรถไฟผู้สุภาพเจาะตั๋วของเราขณะที่รถไฟเคลื่อนออกจากสถานี"
   },
   {
     id: "v_a2_travel_11",
@@ -494,7 +518,7 @@ export const travelTransportVocab = [
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
     thai: "เที่ยวบิน",
-    alternatives: ["การเดินเรือ", "เส้นทางเดินรถ", "ขบวนรถไฟ"],
+    alternatives: ["เที่ยวเรือ", "สายรถเมล์", "ขบวนรถไฟ"],
     example: "Our direct flight from Bangkok to Tokyo took roughly six smooth hours.",
     exampleThai: "เที่ยวบินตรงจากกรุงเทพฯ ไปโตเกียวของเราใช้เวลาประมาณหกชั่วโมงอย่างราบรื่น"
   },
@@ -505,10 +529,10 @@ export const travelTransportVocab = [
     level: "A2",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "ยกเลิกการเดินทาง",
-    alternatives: ["เลื่อนการเดินทาง", "ยืนยันที่นั่ง", "เพิ่มเที่ยวบิน"],
+    thai: "ยกเลิก",
+    alternatives: ["เลื่อนเวลา", "ยืนยัน", "เพิ่มเที่ยว"],
     example: "The ferry company had to cancel all trips due to rough sea waves.",
-    exampleThai: "บริษัทเรือข้ามฟากต้องยกเลิกการเดินทางทุกเที่ยวเนื่องจากคลื่นลมทะเลแรงจัด"
+    exampleThai: "บริษัทเรือข้ามฟากต้องยกเลิกทุกเที่ยวเนื่องจากคลื่นลมทะเลแรงจัด"
   },
   {
     id: "v_a2_travel_13",
@@ -517,8 +541,8 @@ export const travelTransportVocab = [
     level: "A2",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "ตั๋วเที่ยวเดียว",
-    alternatives: ["ตั๋วไปกลับ", "ตั๋วรายเดือน", "ตั๋วครอบครัว"],
+    thai: "เที่ยวเดียว",
+    alternatives: ["ไปกลับ", "รายเดือน", "ครอบครัว"],
     example: "I only need a single bus ticket since my friend will pick me up later.",
     exampleThai: "ฉันต้องการเพียงตั๋วเที่ยวเดียวเพราะเพื่อนจะขับรถมารับฉันในภายหลัง"
   },
@@ -529,8 +553,8 @@ export const travelTransportVocab = [
     level: "A2",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "ตั๋วไปกลับ",
-    alternatives: ["ตั๋วเที่ยวเดียว", "ตั๋วผ่านประตู", "ตั๋วลดราคา"],
+    thai: "ไปกลับ",
+    alternatives: ["เที่ยวเดียว", "ผ่านประตู", "ลดราคา"],
     example: "Buying a return train ticket is generally cheaper than two separate singles.",
     exampleThai: "การซื้อตั๋วไปกลับรถไฟโดยทั่วไปจะถูกกว่าตั๋วเที่ยวเดียวสองใบแยกกัน"
   },
@@ -541,10 +565,10 @@ export const travelTransportVocab = [
     level: "A2",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "ประตูทางออกขึ้นเครื่อง",
-    alternatives: ["สายพานรับกระเป๋า", "จุดตรวจสัมภาระ", "ด่านกักกันโรค"],
+    thai: "ประตูขึ้นเครื่อง",
+    alternatives: ["สายพานกระเป๋า", "จุดตรวจกระเป๋า", "ด่านตรวจโรค"],
     example: "Please proceed immediately to boarding gate twelve for your flight.",
-    exampleThai: "กรุณาตรงไปยังประตูทางออกขึ้นเครื่องหมายเลขสิบสองสำหรับเที่ยวบินของคุณทันที"
+    exampleThai: "กรุณาตรงไปยังประตูขึ้นเครื่องหมายเลขสิบสองสำหรับเที่ยวบินของคุณทันที"
   },
   {
     id: "v_a2_travel_16",
@@ -554,9 +578,9 @@ export const travelTransportVocab = [
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
     thai: "รถไฟใต้ดิน",
-    alternatives: ["รถรางลอยฟ้า", "รถมินิบัส", "รถแท็กซี่มิเตอร์"],
+    alternatives: ["รถรางลอยฟ้า", "รถมินิบัส", "รถแท็กซี่"],
     example: "The Tokyo subway network is exceptionally clean and punctual.",
-    exampleThai: "โครงข่ายรถไฟใต้ดินในโตเกียวสะอาดเป็นพิเศษและตรงต่อเวลาอย่างยิ่ง"
+    exampleThai: "โครงข่ายรถไฟใต้ดินในโตเกียวสะอาดเป็นพิเศษและตรงต่อเวลามาก"
   },
   {
     id: "v_a2_travel_17",
@@ -565,10 +589,10 @@ export const travelTransportVocab = [
     level: "A2",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "ตารางเวลาเดินรถ",
-    alternatives: ["แผนผังเส้นทาง", "ใบเสร็จค่าตั๋ว", "คู่มือท่องเที่ยว"],
+    thai: "ตารางเดินรถ",
+    alternatives: ["แผนผังเส้นทาง", "ใบเสร็จค่าตั๋ว", "คู่มือเที่ยว"],
     example: "Always check the weekend bus timetable before planning your day trip.",
-    exampleThai: "ตรวจดูตารางเวลาเดินรถโดยสารประจำทางช่วงวันหยุดสุดสัปดาห์เสมอก่อนวางแผนไปเที่ยว"
+    exampleThai: "ตรวจดูตารางเดินรถประจำทางช่วงวันหยุดสุดสัปดาห์เสมอก่อนวางแผนไปเที่ยว"
   },
   {
     id: "v_a2_travel_18",
@@ -578,7 +602,7 @@ export const travelTransportVocab = [
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
     thai: "นักท่องเที่ยว",
-    alternatives: ["ผู้อยู่อาศัยในพื้นที่", "เจ้าหน้าที่ตรวจคนเข้าเมือง", "พ่อค้าแม่ขาย"],
+    alternatives: ["คนในพื้นที่", "เจ้าหน้าที่ตม.", "พ่อค้าแม่ขาย"],
     example: "Millions of tourists visit famous historical temples in Ayutthaya annually.",
     exampleThai: "นักท่องเที่ยวหลายล้านคนเดินทางมาชมวัดวาอารามประวัติศาสตร์ชื่อดังในอยุธยาทุกปี"
   },
@@ -589,10 +613,10 @@ export const travelTransportVocab = [
     level: "A2",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "สถานที่น่าเที่ยวชม",
-    alternatives: ["โรงแรมหรูหรา", "ห้างสรรพสินค้า", "ย่านที่พักอาศัย"],
+    thai: "ที่ท่องเที่ยว",
+    alternatives: ["โรงแรมหรู", "ห้างสรรพสินค้า", "ย่านที่พัก"],
     example: "The Eiffel Tower is certainly the most iconic sight in Paris.",
-    exampleThai: "หอไอเฟลเป็นสถานที่น่าเที่ยวชมที่โดดเด่นและเป็นเอกลักษณ์ที่สุดในปารีสอย่างแน่นอน"
+    exampleThai: "หอไอเฟลเป็นที่ท่องเที่ยวที่โดดเด่นและเป็นเอกลักษณ์ที่สุดในปารีสอย่างแน่นอน"
   },
   {
     id: "v_a2_travel_20",
@@ -601,10 +625,10 @@ export const travelTransportVocab = [
     level: "A2",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "มัคคุเทศก์",
-    alternatives: ["คนขับเรือ", "ผู้จัดการโรงแรม", "คนขายของที่ระลึก"],
+    thai: "ไกด์นำเที่ยว",
+    alternatives: ["คนขับเรือ", "เจ้าของโรงแรม", "คนขายของฝาก"],
     example: "Our knowledgeable tour guide explained the history of Angkor Wat in detail.",
-    exampleThai: "มัคคุเทศก์ผู้มีความรู้ของเราอธิบายประวัติศาสตร์ของนครวัดอย่างละเอียดลึกซึ้ง"
+    exampleThai: "ไกด์นำเที่ยวผู้มีความรู้ของเราอธิบายประวัติศาสตร์ของนครวัดอย่างละเอียด"
   },
   {
     id: "v_a2_travel_21",
@@ -614,7 +638,7 @@ export const travelTransportVocab = [
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
     thai: "ของที่ระลึก",
-    alternatives: ["อาหารสด", "เอกสารเดินทาง", "เงินตราต่างประเทศ"],
+    alternatives: ["อาหารสด", "เอกสารเดินทาง", "เงินต่างประเทศ"],
     example: "I bought a small handcrafted wooden elephant as a souvenir from Chiang Mai.",
     exampleThai: "ฉันซื้อช้างไม้แกะสลักทำมือตัวเล็กๆ เป็นของที่ระลึกจากเชียงใหม่"
   },
@@ -626,7 +650,7 @@ export const travelTransportVocab = [
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
     thai: "จัดกระเป๋า",
-    alternatives: ["รื้อค้นสิ่งของ", "ซื้อกระเป๋าใหม่", "ทำความสะอาดห้อง"],
+    alternatives: ["รื้อของ", "ซื้อกระเป๋า", "เช็ดห้อง"],
     example: "Remember to pack sunscreen and swimming goggles for our island holiday.",
     exampleThai: "อย่าลืมจัดกระเป๋าโดยใส่ครีมกันแดดและแว่นว่ายน้ำสำหรับวันหยุดบนเกาะของเรา"
   },
@@ -637,10 +661,10 @@ export const travelTransportVocab = [
     level: "A2",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "ขึ้นยานพาหนะ",
+    thai: "ขึ้นเครื่อง",
     alternatives: ["ลงจากรถ", "จองที่นั่ง", "ยกเลิกตั๋ว"],
     example: "Passengers with infant children are invited to board the plane first.",
-    exampleThai: "ผู้โดยสารที่มีเด็กทารกได้รับเชิญให้ขึ้นยานพาหนะเครื่องบินเป็นกลุ่มแรก"
+    exampleThai: "ผู้โดยสารที่มีเด็กทารกได้รับเชิญให้ขึ้นเครื่องบินเป็นกลุ่มแรก"
   },
   {
     id: "v_a2_travel_24",
@@ -649,10 +673,10 @@ export const travelTransportVocab = [
     level: "A2",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "ทางหลวงสายหลัก",
-    alternatives: ["ทางเดินเท้า", "ซอยในหมู่บ้าน", "เส้นทางเลียบคลอง"],
+    thai: "ทางหลวง",
+    alternatives: ["ทางเท้า", "ซอยเล็ก", "ทางเลียบคลอง"],
     example: "The toll highway cuts driving time between the two major cities in half.",
-    exampleThai: "ทางหลวงสายหลักที่มีด่านเก็บค่าผ่านทางช่วยลดเวลาขับรถระหว่างสองเมืองใหญ่ลงครึ่งหนึ่ง"
+    exampleThai: "ทางหลวงที่มีด่านเก็บค่าผ่านทางช่วยลดเวลาขับรถระหว่างสองเมืองใหญ่ลงครึ่งหนึ่ง"
   },
   {
     id: "v_a2_travel_25",
@@ -661,10 +685,10 @@ export const travelTransportVocab = [
     level: "A2",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "การจราจรบนท้องถนน",
-    alternatives: ["สภาพอากาศฝนตก", "มลพิษทางอากาศ", "ความเร็วลม"],
+    thai: "การจราจร",
+    alternatives: ["สภาพอากาศ", "มลพิษฝุ่น", "ความเร็วลม"],
     example: "Heavy rush hour traffic delayed many commuters in downtown Bangkok.",
-    exampleThai: "การจราจรบนท้องถนนที่หนาแน่นช่วงชั่วโมงเร่งด่วนทำให้ผู้เดินทางในกรุงเทพฯ ช้าไปตามกัน"
+    exampleThai: "การจราจรที่หนาแน่นช่วงชั่วโมงเร่งด่วนทำให้ผู้เดินทางในกรุงเทพฯ ช้าไปตามกัน"
   },
   {
     id: "v_a2_travel_26",
@@ -673,10 +697,10 @@ export const travelTransportVocab = [
     level: "A2",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "ทางแยกสี่แยก",
-    alternatives: ["วงเวียนจราจร", "ทางตัน", "สะพานลอย"],
+    thai: "สี่แยก",
+    alternatives: ["วงเวียน", "ทางตัน", "สะพานลอย"],
     example: "Carefully look both ways before turning left at the busy crossroad.",
-    exampleThai: "มองซ้ายขวาอย่างรอบคอบก่อนเลี้ยวซ้ายตรงทางแยกสี่แยกที่พลุกพล่าน"
+    exampleThai: "มองซ้ายขวาอย่างรอบคอบก่อนเลี้ยวซ้ายตรงสี่แยกที่พลุกพล่าน"
   },
   {
     id: "v_a2_travel_27",
@@ -685,14 +709,38 @@ export const travelTransportVocab = [
     level: "A2",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "สะพานข้ามแม่น้ำ",
-    alternatives: ["อุโมงค์ลอดใต้ดิน", "เขื่อนกักเก็บน้ำ", "ท่าเทียบเรือ"],
+    thai: "สะพาน",
+    alternatives: ["อุโมงค์", "เขื่อน", "ท่าเรือ"],
     example: "The suspension bridge provides breathtaking panoramic views of the river harbor.",
-    exampleThai: "สะพานข้ามแม่น้ำแบบแขวนให้ทัศนียภาพกว้างไกลอันตระการตาของท่าเรือริมแม่น้ำ"
+    exampleThai: "สะพานแขวนให้ทัศนียภาพกว้างไกลอันตระการตาของท่าเรือริมแม่น้ำ"
+  },
+  {
+    id: "v_a2_travel_ferry",
+    word: "ferry",
+    pos: "n.",
+    level: "A2",
+    category: "travel-transport",
+    categoryLabel: "การเดินทาง & คมนาคม",
+    thai: "เรือข้ามฟาก",
+    alternatives: ["เรือดำน้ำ", "รถไฟด่วน", "เฮลิคอปเตอร์"],
+    example: "We boarded the morning ferry to cross over to Koh Samui.",
+    exampleThai: "พวกเราขึ้นเรือข้ามฟากรอบเช้าเพื่อข้ามไปยังเกาะสมุย"
+  },
+  {
+    id: "v_a2_travel_compass",
+    word: "compass",
+    pos: "n.",
+    level: "A2",
+    category: "travel-transport",
+    categoryLabel: "การเดินทาง & คมนาคม",
+    thai: "เข็มทิศ",
+    alternatives: ["แผนที่", "กล้องส่อง", "นาฬิกา"],
+    example: "Hikers carry a compass so they always know which way is north.",
+    exampleThai: "นักเดินป่าพกเข็มทิศติดตัวเพื่อจะได้รู้เสมอว่าทิศเหนืออยู่ทางไหน"
   },
 
   // ==========================================
-  // LEVEL B1: 18 WORDS (Intermediate / TGAT 1)
+  // LEVEL B1: 20 WORDS (Intermediate / TGAT 1)
   // ==========================================
   {
     id: "v_b1_travel_01",
@@ -702,7 +750,7 @@ export const travelTransportVocab = [
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
     thai: "จุดหมายปลายทาง",
-    alternatives: ["จุดเริ่มต้นเดินทาง", "จุดแวะพักเติมน้ำมัน", "ทางเลี่ยงเมือง"],
+    alternatives: ["จุดเริ่มต้น", "จุดแวะพักรถ", "ทางเลี่ยงเมือง"],
     example: "Phuket remains the top tropical destination for international holidaymakers.",
     exampleThai: "ภูเก็ตยังคงเป็นจุดหมายปลายทางเมืองร้อนยอดนิยมอันดับหนึ่งสำหรับนักท่องเที่ยวทั่วโลก"
   },
@@ -713,10 +761,10 @@ export const travelTransportVocab = [
     level: "B1",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "เดินทางไปกลับที่ทำงาน",
-    alternatives: ["ย้ายที่อยู่อาศัย", "ไปท่องเที่ยวต่างแดน", "ทำงานจากที่บ้าน"],
+    thai: "เดินทางไปทำงาน",
+    alternatives: ["ย้ายที่อยู่", "ไปเที่ยวต่างแดน", "ทำงานที่บ้าน"],
     example: "Thousands of office workers commute into central London by train daily.",
-    exampleThai: "พนักงานออฟฟิศหลายพันคนเดินทางไปกลับที่ทำงานในใจกลางลอนดอนด้วยรถไฟทุกวัน"
+    exampleThai: "พนักงานออฟฟิศหลายพันคนเดินทางไปทำงานในใจกลางลอนดอนด้วยรถไฟทุกวัน"
   },
   {
     id: "v_b1_travel_03",
@@ -726,7 +774,7 @@ export const travelTransportVocab = [
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
     thai: "กำหนดการเดินทาง",
-    alternatives: ["ใบเสร็จค่าใช้จ่าย", "บัตรโดยสารรถไฟ", "สมุดคู่มือภาษา"],
+    alternatives: ["ใบเสร็จค่าใช้จ่าย", "บัตรโดยสารรถไฟ", "คู่มือภาษา"],
     example: "Our travel agency drafted an exciting ten-day European tour itinerary.",
     exampleThai: "บริษัททัวร์ของเราได้ร่างกำหนดการเดินทางท่องเที่ยวทั่วยุโรปสิบวันที่น่าตื่นเต้น"
   },
@@ -737,10 +785,10 @@ export const travelTransportVocab = [
     level: "B1",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "ระบบขนส่งมวลชน",
-    alternatives: ["การสื่อสารโทรคมนาคม", "การจัดส่งสินค้าด่วน", "การบำรุงรักษาถนน"],
+    thai: "การขนส่ง",
+    alternatives: ["การสื่อสาร", "การก่อสร้าง", "การซ่อมบำรุง"],
     example: "Public transportation in Singapore is extraordinarily efficient and affordable.",
-    exampleThai: "ระบบขนส่งมวลชนสาธารณะในสิงคโปร์มีประสิทธิภาพสูงเป็นพิเศษและราคาย่อมเยา"
+    exampleThai: "การขนส่งสาธารณะในสิงคโปร์มีประสิทธิภาพสูงและราคาย่อมเยา"
   },
   {
     id: "v_b1_travel_05",
@@ -750,7 +798,7 @@ export const travelTransportVocab = [
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
     thai: "ที่พักแรม",
-    alternatives: ["การเดินทางท่องเที่ยว", "ตั๋วโดยสารรวม", "ร้านอาหารท้องถิ่น"],
+    alternatives: ["การท่องเที่ยว", "ตั๋วโดยสาร", "ร้านอาหาร"],
     example: "Finding budget accommodation during peak holiday seasons can be challenging.",
     exampleThai: "การหาที่พักแรมราคาย่อมเยาในช่วงฤดูท่องเที่ยวหนาแน่นอาจเป็นเรื่องท้าทาย"
   },
@@ -762,7 +810,7 @@ export const travelTransportVocab = [
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
     thai: "ยานพาหนะ",
-    alternatives: ["เครื่องกำเนิดไฟฟ้า", "อุปกรณ์สื่อสาร", "เครื่องมือช่าง"],
+    alternatives: ["เครื่องปั่นไฟ", "อุปกรณ์สื่อสาร", "เครื่องมือช่าง"],
     example: "Zero-emission electric vehicles are replacing older diesel buses across capital cities.",
     exampleThai: "ยานพาหนะไฟฟ้าที่ไร้มลพิษกำลังเข้ามาแทนที่รถบัสดีเซลรุ่นเก่าทั่วเมืองหลวงต่างๆ"
   },
@@ -773,10 +821,10 @@ export const travelTransportVocab = [
     level: "B1",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "พรมแดนประเทศ",
-    alternatives: ["ใจกลางเมือง", "ท่าเรือน้ำลึก", "เขตการค้าเสรี"],
+    thai: "พรมแดน",
+    alternatives: ["ใจกลางเมือง", "ท่าเรือน้ำลึก", "เขตการค้า"],
     example: "Trucks queued up for customs inspection at the international land border.",
-    exampleThai: "รถบรรทุกเข้าแถวรอการตรวจศุลกากร ณ ด่านพรมแดนประเทศทางบกระหว่างประเทศ"
+    exampleThai: "รถบรรทุกเข้าแถวรอการตรวจศุลกากร ณ ด่านพรมแดนทางบกระหว่างประเทศ"
   },
   {
     id: "v_b1_travel_08",
@@ -786,7 +834,7 @@ export const travelTransportVocab = [
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
     thai: "อาคารผู้โดยสาร",
-    alternatives: ["หอบังคับการบิน", "ลานจอดเครื่องบิน", "ศูนย์ซ่อมเครื่องยนต์"],
+    alternatives: ["หอบังคับการบิน", "ลานจอดเครื่องบิน", "ศูนย์ซ่อมรถ"],
     example: "Terminal 2 handles domestic departures for budget airline carriers.",
     exampleThai: "อาคารผู้โดยสารหลังที่สองรองรับเที่ยวบินขาออกภายในประเทศสำหรับสายการบินต้นทุนต่ำ"
   },
@@ -812,7 +860,7 @@ export const travelTransportVocab = [
     thai: "ระหว่างประเทศ",
     alternatives: ["ภายในท้องถิ่น", "ระดับจังหวัด", "เฉพาะภูมิภาค"],
     example: "All international passengers must carry an unexpired passport and valid entry visa.",
-    exampleThai: "ผู้โดยสารระหว่างประเทศทุกคนต้องพกหนังสือเดินทางที่ยังไม่หมดอายุและวีซ่าเข้าเมืองที่ถูกต้อง"
+    exampleThai: "ผู้โดยสารระหว่างประเทศทุกคนต้องพกพาสปอร์ตที่ยังไม่หมดอายุและวีซ่าเข้าเมืองที่ถูกต้อง"
   },
   {
     id: "v_b1_travel_11",
@@ -821,10 +869,10 @@ export const travelTransportVocab = [
     level: "B1",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "การล่องเรือสำราญ",
-    alternatives: ["การเดินทางด้วยรถไฟ", "การปีนเขาผจญภัย", "การตั้งแคมป์กลางป่า"],
+    thai: "ล่องเรือสำราญ",
+    alternatives: ["นั่งรถไฟเที่ยว", "ปีนเขาผจญภัย", "ตั้งแคมป์ป่า"],
     example: "The luxury Mediterranean cruise stopped at historic ports in Greece and Italy.",
-    exampleThai: "การล่องเรือสำราญสุดหรูในแถบเมดิเตอร์เรเนียนแวะจอดเทียบท่าประวัติศาสตร์ในกรีซและอิตาลี"
+    exampleThai: "ทริปล่องเรือสำราญสุดหรูในแถบเมดิเตอร์เรเนียนแวะจอดเทียบท่าประวัติศาสตร์ในกรีซและอิตาลี"
   },
   {
     id: "v_b1_travel_12",
@@ -833,10 +881,10 @@ export const travelTransportVocab = [
     level: "B1",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "การจราจรติดขัดสะสม",
-    alternatives: ["การเดินทางที่คล่องตัว", "ถนนที่ว่างเปล่า", "การก่อสร้างสะพาน"],
+    thai: "จราจรติดขัด",
+    alternatives: ["ถนนคล่องตัว", "ถนนว่างเปล่า", "การสร้างสะพาน"],
     example: "The city council implemented congestion charges to discourage peak-hour driving.",
-    exampleThai: "สภาเทศบาลเมืองเรียกเก็บค่าธรรมเนียมการจราจรติดขัดสะสมเพื่อลดการขับรถช่วงเวลาเร่งด่วน"
+    exampleThai: "สภาเทศบาลเมืองเรียกเก็บค่าธรรมเนียมจราจรติดขัดเพื่อลดการขับรถช่วงเวลาเร่งด่วน"
   },
   {
     id: "v_b1_travel_13",
@@ -845,10 +893,10 @@ export const travelTransportVocab = [
     level: "B1",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "เปลี่ยนขบวนเดินทาง",
-    alternatives: ["สิ้นสุดการเดินทาง", "จองตั๋วเพิ่ม", "พักค้างคืน"],
+    thai: "เปลี่ยนขบวน",
+    alternatives: ["สิ้นสุดทาง", "จองตั๋วเพิ่ม", "พักค้างคืน"],
     example: "Commuters must transfer from the blue subway line to the skytrain at Siam station.",
-    exampleThai: "ผู้เดินทางต้องเปลี่ยนขบวนเดินทางจากรถไฟใต้ดินสายสีน้ำเงินไปยังรถไฟฟ้าที่สถานีสยาม"
+    exampleThai: "ผู้เดินทางต้องเปลี่ยนขบวนจากรถไฟใต้ดินสายสีน้ำเงินไปยังรถไฟฟ้าที่สถานีสยาม"
   },
   {
     id: "v_b1_travel_14",
@@ -857,10 +905,10 @@ export const travelTransportVocab = [
     level: "B1",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "เส้นทางสัญจร",
-    alternatives: ["จุดจอดรถฉุกเฉิน", "อัตราค่าโดยสาร", "ชนิดยานพาหนะ"],
+    thai: "เส้นทาง",
+    alternatives: ["จุดจอดรถ", "ค่าโดยสาร", "พาหนะ"],
     example: "The scenic coastal driving route offers stunning panoramic cliffs and sandy coves.",
-    exampleThai: "เส้นทางสัญจรเลียบชายฝั่งอันงดงามให้ทิวทัศน์หน้าผาตระการตาและเวิ้งอ่าวหาดทรายขาว"
+    exampleThai: "เส้นทางขับรถเลียบชายฝั่งอันงดงามให้ทิวทัศน์หน้าผาตระการตาและเวิ้งอ่าวหาดทรายขาว"
   },
   {
     id: "v_b1_travel_15",
@@ -870,9 +918,9 @@ export const travelTransportVocab = [
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
     thai: "ด่านศุลกากร",
-    alternatives: ["จุดประชาสัมพันธ์","ห้องรับรองพิเศษ","จุดแลกเปลี่ยนเงินตรา"],
+    alternatives: ["ประชาสัมพันธ์", "ห้องรับรอง", "จุดแลกเงิน"],
     example: "Officers at airport customs examined imported luxury goods thoroughly.",
-    exampleThai: "เจ้าหน้าที่ ณ ด่านศุลกากรตรวจคนเข้าเมืองของสนามบินตรวจสอบสินค้านำเข้าหรูหราอย่างละเอียด"
+    exampleThai: "เจ้าหน้าที่ ณ ด่านศุลกากรของสนามบินตรวจสอบสินค้านำเข้าหรูหราอย่างละเอียด"
   },
   {
     id: "v_b1_travel_16",
@@ -881,10 +929,10 @@ export const travelTransportVocab = [
     level: "B1",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "สำแดงของเสียภาษี",
-    alternatives: ["ซุกซ่อนสัมภาระ","ทิ้งสิ่งของลงถัง","ส่งพัสดุล่วงหน้า"],
+    thai: "สำแดงสิ่งของ",
+    alternatives: ["ซ่อนสัมภาระ", "ทิ้งสิ่งของ", "ส่งพัสดุ"],
     example: "Travelers must declare agricultural plant products upon landing in Australia.",
-    exampleThai: "นักเดินทางต้องสำแดงสิ่งของต้องห้ามประเภทพืชผลทางการเกษตรเมื่อเดินทางถึงออสเตรเลีย"
+    exampleThai: "นักเดินทางต้องสำแดงสิ่งของประเภทพืชผลทางการเกษตรเมื่อเดินทางถึงออสเตรเลีย"
   },
   {
     id: "v_b1_travel_17",
@@ -893,10 +941,10 @@ export const travelTransportVocab = [
     level: "B1",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "การเดินทางสำรวจพื้นที่",
-    alternatives: ["การพักผ่อนชายทะเล", "การช้อปปิ้งในเมือง", "การสัมมนาธุรกิจ"],
+    thai: "การสำรวจพื้นที่",
+    alternatives: ["การเที่ยวทะเล", "การเดินห้าง", "การสัมมนา"],
     example: "The scientific polar expedition collected crucial ice core samples in Antarctica.",
-    exampleThai: "การเดินทางสำรวจพื้นที่แถบขั้วโลกทางวิทยาศาสตร์ได้เก็บตัวอย่างแกนน้ำแข็งสำคัญในแอนตาร์กติกา"
+    exampleThai: "คณะสำรวจพื้นที่แถบขั้วโลกทางวิทยาศาสตร์ได้เก็บตัวอย่างแกนน้ำแข็งสำคัญในแอนตาร์กติกา"
   },
   {
     id: "v_b1_travel_18",
@@ -905,14 +953,38 @@ export const travelTransportVocab = [
     level: "B1",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "เส้นทางลัด",
-    alternatives: ["ทางอ้อมรอบนอก", "ทางปิดปรับปรุง", "ทางหลวงเก็บค่าผ่านทาง"],
+    thai: "ทางลัด",
+    alternatives: ["ทางอ้อม", "ทางปิดซ่อม", "ทางด่วน"],
     example: "The experienced taxi driver took a quiet back-alley shortcut to avoid the gridlock.",
-    exampleThai: "คนขับแท็กซี่ผู้มีประสบการณ์ใช้เส้นทางลัดในซอยสงบเพื่อหลีกเลี่ยงรถติดขัดสาหัส"
+    exampleThai: "คนขับแท็กซี่ผู้มีประสบการณ์ใช้ทางลัดในซอยสงบเพื่อหลีกเลี่ยงรถติดขัด"
+  },
+  {
+    id: "v_b1_travel_landmark",
+    word: "landmark",
+    pos: "n.",
+    level: "B1",
+    category: "travel-transport",
+    categoryLabel: "การเดินทาง & คมนาคม",
+    thai: "สถานที่สำคัญ",
+    alternatives: ["ซอยเปลี่ยว", "ลานจอดรถ", "ป้ายโฆษณา"],
+    example: "Wat Arun is a famous riverside landmark that every visitor photographs.",
+    exampleThai: "วัดอรุณเป็นสถานที่สำคัญริมแม่น้ำชื่อดังที่นักท่องเที่ยวทุกคนมักถ่ายรูป"
+  },
+  {
+    id: "v_b1_travel_shuttle",
+    word: "shuttle",
+    pos: "n.",
+    level: "B1",
+    category: "travel-transport",
+    categoryLabel: "การเดินทาง & คมนาคม",
+    thai: "รถรับส่ง",
+    alternatives: ["รถบรรทุก", "เรือสำราญ", "รถดับเพลิง"],
+    example: "The airport offers a free shuttle bus between Terminal 1 and Terminal 2.",
+    exampleThai: "สนามบินมีบริการรถรับส่งฟรีระหว่างอาคารผู้โดยสาร 1 และ 2"
   },
 
   // ==========================================
-  // LEVEL B2: 17 WORDS (Upper-Intermediate / A-Level 82)
+  // LEVEL B2: 19 WORDS (Upper-Intermediate / A-Level 82)
   // ==========================================
   {
     id: "v_b2_travel_01",
@@ -921,10 +993,10 @@ export const travelTransportVocab = [
     level: "B2",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "การหยุดพักรอต่อเครื่อง",
-    alternatives: ["เที่ยวบินตรงดิ่ง", "การยกเลิกการเดินทาง", "การตกเครื่องบิน"],
+    thai: "พักรอต่อเครื่อง",
+    alternatives: ["บินตรงรวดเดียว", "ยกเลิกเที่ยวบิน", "ตกเครื่องบิน"],
     example: "During our eight-hour Doha layover, we toured the famous Museum of Islamic Art.",
-    exampleThai: "ระหว่างการหยุดพักรอต่อเครื่องแปดชั่วโมงที่โดฮา พวกเราได้เที่ยวชมพิพิธภัณฑ์ศิลปะอิสลามชื่อดัง"
+    exampleThai: "ระหว่างพักรอต่อเครื่องแปดชั่วโมงที่โดฮา พวกเราได้เที่ยวชมพิพิธภัณฑ์ศิลปะอิสลามชื่อดัง"
   },
   {
     id: "v_b2_travel_02",
@@ -933,10 +1005,10 @@ export const travelTransportVocab = [
     level: "B2",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "ความหลงใหลในการท่องโลก",
-    alternatives: ["ความกลัวการเดินทาง", "ความคิดถึงบ้าน", "ความเกลียดชังความแปลกใหม่"],
+    thai: "ใจรักการเดินทาง",
+    alternatives: ["กลัวการเดินทาง", "ความคิดถึงบ้าน", "ความเบื่อหน่าย"],
     example: "Her intense wanderlust drove her to quit her corporate job and backpack across South America.",
-    exampleThai: "ความหลงใหลในการท่องโลกอันแรงกล้าผลักดันให้เธอลาออกจากงานบริษัทแล้วสะพายเป้เที่ยวทั่วอเมริกาใต้"
+    exampleThai: "ใจรักการเดินทางอันแรงกล้าผลักดันให้เธอลาออกจากงานบริษัทแล้วสะพายเป้เที่ยวทั่วอเมริกาใต้"
   },
   {
     id: "v_b2_travel_03",
@@ -945,10 +1017,10 @@ export const travelTransportVocab = [
     level: "B2",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "การทัศนศึกษาระยะสั้น",
-    alternatives: ["การย้ายถิ่นฐาน","การกักตัว","การเดินทางรอบโลก"],
+    thai: "ทัศนศึกษาสั้นๆ",
+    alternatives: ["การย้ายถิ่นฐาน", "การกักตัว", "การเดินทางรอบโลก"],
     example: "The biology university students took a weekend excursion to study mangrove ecosystems.",
-    exampleThai: "นักศึกษามหาวิทยาลัยภาควิชาชีววิทยาไปร่วมการทัศนศึกษาท่องเที่ยวระยะสั้นเพื่อศึกษาระบบนิเวศป่าชายเลน"
+    exampleThai: "นักศึกษาชีววิทยาไปทัศนศึกษาสั้นๆ ช่วงสุดสัปดาห์เพื่อศึกษาระบบนิเวศป่าชายเลน"
   },
   {
     id: "v_b2_travel_04",
@@ -957,10 +1029,10 @@ export const travelTransportVocab = [
     level: "B2",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "การเดินทางผ่านแดน",
-    alternatives: ["การตั้งถิ่นฐานถาวร", "การยื่นขอสัญชาติ", "การพักร้อนระยะยาว"],
+    thai: "การผ่านแดน",
+    alternatives: ["การตั้งถิ่นฐาน", "การขอสัญชาติ", "การพักร้อนยาว"],
     example: "Passengers staying strictly in transit do not need to apply for a standard tourist entry visa.",
-    exampleThai: "ผู้โดยสารที่อยู่เฉพาะในเขตการเดินทางผ่านแดนไม่จำเป็นต้องยื่นขอวีซ่าเข้าเมืองประเภทนักท่องเที่ยวทั่วไป"
+    exampleThai: "ผู้โดยสารที่อยู่เฉพาะในเขตการผ่านแดนไม่จำเป็นต้องยื่นขอวีซ่าท่องเที่ยวทั่วไป"
   },
   {
     id: "v_b2_travel_05",
@@ -969,10 +1041,10 @@ export const travelTransportVocab = [
     level: "B2",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "ขึ้นยานพาหนะเดินทาง",
-    alternatives: ["ลงจากยานพาหนะ","ยกเลิกการเดินทาง","พักค้างคืน"],
+    thai: "ขึ้นเรือออกเดินทาง",
+    alternatives: ["ลงจากพาหนะ", "ยกเลิกการเดินทาง", "พักค้างคืน"],
     example: "Eager passengers prepared to embark on the transatlantic ocean voyage across the sea.",
-    exampleThai: "ผู้โดยสารผู้กระตือรือร้นเตรียมตัวขึ้นยานพาหนะเริ่มต้นการเดินทางข้ามมหาสมุทรแอตแลนติก"
+    exampleThai: "ผู้โดยสารผู้กระตือรือร้นเตรียมตัวขึ้นเรือออกเดินทางข้ามมหาสมุทรแอตแลนติก"
   },
   {
     id: "v_b2_travel_divert",
@@ -981,10 +1053,10 @@ export const travelTransportVocab = [
     level: "B2",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "เปลี่ยนเส้นทางชั่วคราว",
-    alternatives: ["เดินทางตามกำหนดการเดิม","ลงจอดฉุกเฉิน","บินตรงสู่จุดหมาย"],
+    thai: "เปลี่ยนเส้นทาง",
+    alternatives: ["ไปตามเส้นทางเดิม", "ลงจอดฉุกเฉิน", "บินตรงสู่จุดหมาย"],
     example: "Heavy fog forced air traffic control to divert several incoming flights to a nearby airport.",
-    exampleThai: "หมอกหนาจัดบีบให้เจ้าหน้าที่ควบคุมการจราจรทางอากาศต้องเปลี่ยนเส้นทางชั่วคราวของหลายเที่ยวบินไปยังสนามบินใกล้เคียง"
+    exampleThai: "หมอกหนาจัดทำให้หอบังคับการบินต้องเปลี่ยนเส้นทางหลายเที่ยวบินไปยังสนามบินใกล้เคียง"
   },
   {
     id: "v_b2_travel_07",
@@ -993,10 +1065,10 @@ export const travelTransportVocab = [
     level: "B2",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "การนำทางและกำหนดทิศทาง",
-    alternatives: ["การคาดเดาสภาพอากาศ", "การสื่อสารทางวิทยุ", "การจัดการสัมภาระ"],
+    thai: "การนำทาง",
+    alternatives: ["การพยากรณ์อากาศ", "การสื่อสารวิทยุ", "การจัดสัมภาระ"],
     example: "Modern marine satellite navigation enables giant cargo ships to cross turbulent oceans safely.",
-    exampleThai: "ระบบการนำทางและกำหนดทิศทางผ่านดาวเทียมทางทะเลสมัยใหม่ช่วยให้เรือสินค้าขนาดใหญ่ข้ามมหาสมุทรได้อย่างปลอดภัย"
+    exampleThai: "ระบบการนำทางผ่านดาวเทียมทางทะเลสมัยใหม่ช่วยให้เรือสินค้าขนาดใหญ่ข้ามมหาสมุทรได้อย่างปลอดภัย"
   },
   {
     id: "v_b2_travel_08",
@@ -1005,10 +1077,10 @@ export const travelTransportVocab = [
     level: "B2",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "ตกค้างไร้ยานพาหนะเดินทาง",
-    alternatives: ["เดินทางราบรื่น", "ถึงที่หมายล่วงหน้า", "ได้รับการอำนวยความสะดวก"],
+    thai: "ติดค้างกลางทาง",
+    alternatives: ["เดินทางราบรื่น", "ถึงก่อนกำหนด", "สะดวกสบาย"],
     example: "Hundreds of holidaymakers were stranded at the mountain terminal following a severe snow blizzard.",
-    exampleThai: "นักท่องเที่ยวหลายร้อยคนต้องตกค้างไร้ยานพาหนะเดินทาง ณ ท่ารถบนภูเขาหลังเกิดพายุหิมะรุนแรง"
+    exampleThai: "นักท่องเที่ยวหลายร้อยคนต้องติดค้างกลางทาง ณ ท่ารถบนภูเขาหลังเกิดพายุหิมะรุนแรง"
   },
   {
     id: "v_b2_travel_09",
@@ -1017,10 +1089,10 @@ export const travelTransportVocab = [
     level: "B2",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "ที่ยังไม่เคยสำรวจ",
-    alternatives: ["ที่มีคนพลุกพล่าน","ที่พัฒนาแล้ว","ที่มีชื่อเสียงระดับโลก"],
+    thai: "ยังไม่เคยสำรวจ",
+    alternatives: ["มีคนพลุกพล่าน", "พัฒนาแล้ว", "มีชื่อเสียงมาก"],
     example: "Pioneering deep-sea ocean explorers sailed through perilous and uncharted polar waters.",
-    exampleThai: "นักสำรวจใต้ทะเลลึกผู้บุกเบิกได้ล่องเรือผ่านน่านน้ำขั้วโลกที่อันตรายและยังไม่เคยปรากฏในแผนที่สำรวจ"
+    exampleThai: "นักสำรวจใต้ทะเลลึกผู้บุกเบิกได้ล่องเรือผ่านน่านน้ำขั้วโลกที่อันตรายและยังไม่เคยสำรวจ"
   },
   {
     id: "v_b2_travel_10",
@@ -1029,10 +1101,10 @@ export const travelTransportVocab = [
     level: "B2",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "ลงจากยานพาหนะ",
-    alternatives: ["ขึ้นสู่ยานพาหนะ", "จองตั๋วโดยสาร", "เปลี่ยนที่นั่ง"],
+    thai: "ลงจากพาหนะ",
+    alternatives: ["ขึ้นสู่พาหนะ", "จองตั๋วโดยสาร", "เปลี่ยนที่นั่ง"],
     example: "Cruise ship passengers queued on deck five to disembark onto the sunny Greek island.",
-    exampleThai: "ผู้โดยสารเรือสำราญเข้าแถวบนดาดฟ้าชั้นห้าเพื่อลงจากยานพาหนะสู่เกาะกรีซอันอบอุ่นด้วยแสงแดด"
+    exampleThai: "ผู้โดยสารเรือสำราญเข้าแถวบนดาดฟ้าชั้นห้าเพื่อลงจากเรือสู่เกาะกรีซอันอบอุ่น"
   },
   {
     id: "v_b2_travel_11",
@@ -1042,7 +1114,7 @@ export const travelTransportVocab = [
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
     thai: "ถนนเลี่ยงเมือง",
-    alternatives: ["ถนนใจกลางย่านการค้า", "ซอยตันในชุมชน", "ถนนคนเดินวันหยุด"],
+    alternatives: ["ถนนย่านการค้า", "ซอยตันในชุมชน", "ถนนคนเดิน"],
     example: "Constructing the four-lane western bypass relieved intense truck traffic through the old town.",
     exampleThai: "การสร้างถนนเลี่ยงเมืองฝั่งตะวันตกขนาดสี่ช่องจราจรช่วยบรรเทาการจราจรของรถบรรทุกผ่านเขตเมืองเก่า"
   },
@@ -1053,10 +1125,10 @@ export const travelTransportVocab = [
     level: "B2",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "สินค้าขนส่งเชิงพาณิชย์",
-    alternatives: ["สัมภาระติดตัวผู้โดยสาร", "กระเป๋าถือส่วนบุคคล", "ของฝากนักท่องเที่ยว"],
+    thai: "สินค้าขนส่ง",
+    alternatives: ["สัมภาระติดตัว", "กระเป๋าถือ", "ของฝากเที่ยว"],
     example: "Heavy railway locomotives haul tons of industrial freight across the North American continent.",
-    exampleThai: "หัวรถจักรขบวนรถไฟขนาดใหญ่ลากจูงสินค้าขนส่งเชิงพาณิชย์ทางอุตสาหกรรมหลายตันข้ามทวีปอเมริกาเหนือ"
+    exampleThai: "หัวรถจักรขบวนรถไฟขนาดใหญ่ลากจูงสินค้าขนส่งทางอุตสาหกรรมหลายตันข้ามทวีปอเมริกาเหนือ"
   },
   {
     id: "v_b2_travel_13",
@@ -1065,10 +1137,10 @@ export const travelTransportVocab = [
     level: "B2",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "ระบบการจัดการขนส่งและห่วงโซ่อุปทาน",
-    alternatives: ["การทำการตลาดออนไลน์", "การออกแบบตกแต่งภายใน", "การประชาสัมพันธ์องค์กร"],
+    thai: "ระบบโลจิสติกส์",
+    alternatives: ["การตลาดออนไลน์", "การตกแต่งภายใน", "การประชาสัมพันธ์"],
     example: "E-commerce giants invest billions into automated warehouses to optimize delivery logistics.",
-    exampleThai: "บริษัทยักษ์ใหญ่อีคอมเมิร์ซลงทุนหลายพันล้านในคลังสินค้าอัตโนมัติเพื่อเพิ่มประสิทธิภาพระบบการจัดการขนส่งและห่วงโซ่อุปทาน"
+    exampleThai: "บริษัทยักษ์ใหญ่อีคอมเมิร์ซลงทุนหลายพันล้านในคลังสินค้าอัตโนมัติเพื่อเพิ่มประสิทธิภาพระบบโลจิสติกส์"
   },
   {
     id: "v_b2_travel_14",
@@ -1077,10 +1149,10 @@ export const travelTransportVocab = [
     level: "B2",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "จุดคอขวดกีดขวางการจราจร",
-    alternatives: ["ทางด่วนโล่งโปร่ง", "ลานจอดรถกว้างขวาง", "สะพานเชื่อมสองฝั่ง"],
+    thai: "คอขวดจราจร",
+    alternatives: ["ทางด่วนโล่ง", "ลานจอดรถกว้าง", "สะพานข้ามแยก"],
     example: "The narrow one-lane suspension bridge creates a severe traffic bottleneck every evening.",
-    exampleThai: "สะพานแขวนช่องทางเดียวที่แคบสร้างจุดคอขวดกีดขวางการจราจรอย่างรุนแรงในทุกเย็น"
+    exampleThai: "สะพานแขวนช่องทางเดียวที่แคบสร้างคอขวดจราจรอย่างรุนแรงในทุกเย็น"
   },
   {
     id: "v_b2_travel_navigate",
@@ -1089,10 +1161,10 @@ export const travelTransportVocab = [
     level: "B2",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "นำทางค้นหาเส้นทาง",
-    alternatives: ["หลงทางในป่า","หยุดนิ่งอยู่กับที่","ละทิ้งยานพาหนะ"],
+    thai: "นำทางหาเส้นทาง",
+    alternatives: ["หลงทางในป่า", "หยุดนิ่งกับที่", "ละทิ้งพาหนะ"],
     example: "Captains rely on advanced radar and sonar technology to navigate hazardous coastal reefs.",
-    exampleThai: "กัปตันพึ่งพาเทคโนโลยีเรดาร์และโซนาร์ขั้นสูงเพื่อนำทางค้นหาเส้นทางผ่านแนวปะการังชายฝั่งที่อันตราย"
+    exampleThai: "กัปตันพึ่งพาเทคโนโลยีเรดาร์และโซนาร์ขั้นสูงเพื่อนำทางผ่านแนวปะการังชายฝั่งที่อันตราย"
   },
   {
     id: "v_b2_travel_16",
@@ -1102,9 +1174,9 @@ export const travelTransportVocab = [
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
     thai: "วีซ่าเข้าเมือง",
-    alternatives: ["ตั๋วเครื่องบิน","ใบขับขี่สากล","บัตรเครดิต"],
+    alternatives: ["ตั๋วเครื่องบิน", "ใบขับขี่สากล", "บัตรเครดิต"],
     example: "Working professionals must secure a sponsored business visa before taking up overseas employment.",
-    exampleThai: "คนทำงานมืออาชีพต้องได้รับเอกสารตราประทับตรวจลงตราเข้าเมืองประเภทธุรกิจก่อนเริ่มทำงานในต่างประเทศ"
+    exampleThai: "คนทำงานมืออาชีพต้องได้รับวีซ่าธุรกิจก่อนเริ่มทำงานในต่างประเทศ"
   },
   {
     id: "v_b2_travel_17",
@@ -1113,9 +1185,33 @@ export const travelTransportVocab = [
     level: "B2",
     category: "travel-transport",
     categoryLabel: "การเดินทาง & คมนาคม",
-    thai: "เกี่ยวกับการเดินเรือทางทะเล",
-    alternatives: ["เกี่ยวกับอวกาศ","เกี่ยวกับทางรถไฟ","เกี่ยวกับการบินพลเรือน"],
+    thai: "เกี่ยวกับทางทะเล",
+    alternatives: ["เกี่ยวกับอวกาศ", "เกี่ยวกับทางรถไฟ", "เกี่ยวกับการบิน"],
     example: "Singapore and Rotterdam serve as vital global hubs for international maritime trade.",
-    exampleThai: "สิงคโปร์และรอตเทอร์ดัมทำหน้าที่เป็นศูนย์กลางสำคัญระดับโลกสำหรับการค้าเกี่ยวกับการเดินเรือและการพาณิชย์ทางทะเล"
+    exampleThai: "สิงคโปร์และรอตเทอร์ดัมเป็นศูนย์กลางสำคัญระดับโลกสำหรับการค้าทางทะเลระหว่างประเทศ"
+  },
+  {
+    id: "v_b2_travel_detour",
+    word: "detour",
+    pos: "n.",
+    level: "B2",
+    category: "travel-transport",
+    categoryLabel: "การเดินทาง & คมนาคม",
+    thai: "ทางอ้อมเลี่ยง",
+    alternatives: ["ทางลัดตรง", "ทางด่วนพิเศษ", "ทางตันแคบ"],
+    example: "Drivers had to follow a short detour while crews repaired the main bridge.",
+    exampleThai: "ผู้ขับขี่ต้องใช้ทางอ้อมเลี่ยงระยะสั้นระหว่างที่ช่างซ่อมสะพานสายหลัก"
+  },
+  {
+    id: "v_b2_travel_pedestrian",
+    word: "pedestrian",
+    pos: "n.",
+    level: "B2",
+    category: "travel-transport",
+    categoryLabel: "การเดินทาง & คมนาคม",
+    thai: "คนเดินเท้า",
+    alternatives: ["คนขับรถ", "นักปั่นจักรยาน", "กัปตันเรือ"],
+    example: "Cars must always slow down and yield to pedestrians at the crosswalk.",
+    exampleThai: "รถยนต์ต้องชะลอความเร็วและให้ทางคนเดินเท้าตรงทางม้าลายเสมอ"
   }
 ];

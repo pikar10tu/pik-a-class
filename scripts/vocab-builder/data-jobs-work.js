@@ -1,6 +1,6 @@
 export const jobsWorkVocab = [
   // ==========================================
-  // LEVEL A1: 30 WORDS (Beginner / Elementary)
+  // LEVEL A1: 33 WORDS (Beginner / Elementary)
   // ==========================================
   {
     id: "v_a1_job_01",
@@ -9,8 +9,8 @@ export const jobsWorkVocab = [
     level: "A1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "งานอาชีพ",
-    alternatives: ["งานอดิเรก", "วันหยุดยาว", "การพักผ่อน"],
+    thai: "งาน",
+    alternatives: ["กีฬา", "บ้าน", "เกม"],
     example: "She loves her creative new job as a graphic designer.",
     exampleThai: "เธอรักงานอาชีพที่เต็มไปด้วยความคิดสร้างสรรค์ใหม่ของเธอในฐานะนักออกแบบกราฟิก"
   },
@@ -22,7 +22,7 @@ export const jobsWorkVocab = [
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
     thai: "ทำงาน",
-    alternatives: ["นอนหลับ", "เล่นเกม", "ท่องเที่ยว"],
+    alternatives: ["นอนหลับ", "เล่นเกม", "เที่ยว"],
     example: "My parents work at a busy international bank downtown.",
     exampleThai: "พ่อแม่ของฉันทำงานที่ธนาคารระหว่างประเทศอันคึกคักใจกลางเมือง"
   },
@@ -33,8 +33,8 @@ export const jobsWorkVocab = [
     level: "A1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "ครูอาจารย์",
-    alternatives: ["นักเรียน", "ภารโรง", "คนขับรถโรงเรียน"],
+    thai: "คุณครู",
+    alternatives: ["นักเรียน", "คุณหมอ", "ตำรวจ"],
     example: "Our English teacher explains difficult grammar with clear examples.",
     exampleThai: "ครูอาจารย์สอนภาษาอังกฤษของเราอธิบายไวยากรณ์ยากๆ ด้วยตัวอย่างที่ชัดเจน"
   },
@@ -45,8 +45,8 @@ export const jobsWorkVocab = [
     level: "A1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "นักเรียนนักศึกษา",
-    alternatives: ["ครูผู้สอน", "ผู้อำนวยการ", "ผู้ปกครอง"],
+    thai: "นักเรียน",
+    alternatives: ["คุณครู", "ผู้ปกครอง", "อาจารย์"],
     example: "Every diligent student listened attentively to the morning lecture.",
     exampleThai: "นักเรียนนักศึกษาที่ขยันทุกคนตั้งใจฟังการบรรยายช่วงเช้าอย่างจดจ่อ"
   },
@@ -57,8 +57,8 @@ export const jobsWorkVocab = [
     level: "A1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "เกษตรกรชาวนา",
-    alternatives: ["พ่อค้าคนกลาง", "ช่างก่อสร้าง", "คนขับรถบรรทุก"],
+    thai: "ชาวนา",
+    alternatives: ["พ่อค้า", "ช่างไม้", "คนขับรถ"],
     example: "The hardworking farmer harvests golden paddy fields in November.",
     exampleThai: "เกษตรกรชาวนาผู้ขยันขันแข็งเก็บเกี่ยวรวงข้าวสีทองในเดือนพฤศจิกายน"
   },
@@ -69,8 +69,8 @@ export const jobsWorkVocab = [
     level: "A1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "พนักงานขับรถ",
-    alternatives: ["ผู้โดยสาร", "ช่างซ่อมถนน", "พนักงานตรวจตั๋ว"],
+    thai: "คนขับรถ",
+    alternatives: ["ผู้โดยสาร", "ช่างซ่อม", "ตำรวจ"],
     example: "The experienced bus driver navigated the heavy rain safely.",
     exampleThai: "พนักงานขับรถโดยสารประจำทางผู้มีประสบการณ์ขับฝ่าสายฝนหนักได้อย่างปลอดภัย"
   },
@@ -81,8 +81,8 @@ export const jobsWorkVocab = [
     level: "A1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "พ่อครัวแม่ครัว",
-    alternatives: ["บริกรเสิร์ฟ", "ลูกค้า", "คนล้างจาน"],
+    thai: "พ่อครัว",
+    alternatives: ["เด็กเสิร์ฟ", "ลูกค้า", "คนล้างจาน"],
     example: "The head cook prepared three delicious signature noodle bowls.",
     exampleThai: "พ่อครัวแม่ครัวหัวหน้าแผนกปรุงก๋วยเตี๋ยวชามเด็ดแสนอร่อยสามชาม"
   },
@@ -93,8 +93,8 @@ export const jobsWorkVocab = [
     level: "A1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "คนงานฝ่ายผลิต",
-    alternatives: ["ผู้จัดการใหญ่", "เจ้าของกิจการ", "ผู้ตรวจสอบบัญชี"],
+    thai: "คนงาน",
+    alternatives: ["เจ้านาย", "ผู้จัดการ", "เจ้าของ"],
     example: "Factory workers assemble electronic appliances with great speed.",
     exampleThai: "คนงานฝ่ายผลิตในโรงงานประกอบเครื่องใช้ไฟฟ้าด้วยความรวดเร็วอย่างยิ่ง"
   },
@@ -106,7 +106,7 @@ export const jobsWorkVocab = [
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
     thai: "สำนักงาน",
-    alternatives: ["โรงงานผลิต", "โกดังเก็บของ", "ร้านค้าปลีก"],
+    alternatives: ["โรงงาน", "โกดัง", "ร้านค้า"],
     example: "Our modern office is located on the twentieth floor of the glass tower.",
     exampleThai: "สำนักงานอันทันสมัยของเราตั้งอยู่บนชั้นยี่สิบของอาคารกระจก"
   },
@@ -117,8 +117,8 @@ export const jobsWorkVocab = [
     level: "A1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "ร้านค้าปลีก",
-    alternatives: ["โรงเรียน", "โรงพยาบาล", "สนามบิน"],
+    thai: "ร้านค้า",
+    alternatives: ["โรงเรียน", "สนามบิน", "ตลาดสด"],
     example: "My uncle runs a small flower shop near the bustling train station.",
     exampleThai: "ลุงของฉันเปิดร้านค้าปลีกดอกไม้เล็กๆ ใกล้สถานีรถไฟอันคึกคัก"
   },
@@ -130,7 +130,7 @@ export const jobsWorkVocab = [
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
     thai: "โต๊ะทำงาน",
-    alternatives: ["ตู้เอกสาร", "เก้าอี้หมุน", "กระดานไวท์บอร์ด"],
+    alternatives: ["ตู้เอกสาร", "เก้าอี้", "กระดาน"],
     example: "Keep your computer desk organized and free of clutter.",
     exampleThai: "จัดโต๊ะทำงานคอมพิวเตอร์ของคุณให้เป็นระเบียบและไม่มีของเกะกะ"
   },
@@ -141,8 +141,8 @@ export const jobsWorkVocab = [
     level: "A1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "ปากกาเขียนหนังสือ",
-    alternatives: ["ดินสอดำ", "ไม้บรรทัด", "ยางลบ"],
+    thai: "ปากกา",
+    alternatives: ["ดินสอ", "ยางลบ", "ไม้บรรทัด"],
     example: "Sign the official contract using a blue ink pen.",
     exampleThai: "ลงนามในสัญญาทางการโดยใช้ปากกาเขียนหนังสือหมึกสีน้ำเงิน"
   },
@@ -153,8 +153,8 @@ export const jobsWorkVocab = [
     level: "A1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "เครื่องคอมพิวเตอร์",
-    alternatives: ["เครื่องพิมพ์เอกสาร", "โทรศัพท์ตั้งโต๊ะ", "เครื่องสแกน"],
+    thai: "คอมพิวเตอร์",
+    alternatives: ["เครื่องพิมพ์", "โทรศัพท์", "เครื่องสแกน"],
     example: "She uses her laptop computer to analyze quarterly sales spreadsheets.",
     exampleThai: "เธอใช้เครื่องคอมพิวเตอร์โน้ตบุ๊กเพื่อวิเคราะห์ตารางคำนวณยอดขายประจำไตรมาส"
   },
@@ -165,8 +165,8 @@ export const jobsWorkVocab = [
     level: "A1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "เจ้าหน้าที่ตำรวจ",
-    alternatives: ["ทหารผ่านศึก", "เจ้าหน้าที่ดับเพลิง", "รปภประจำอาคาร"],
+    thai: "ตำรวจ",
+    alternatives: ["ทหาร", "คุณหมอ", "พยาบาล"],
     example: "The traffic police officer directed cars safely through the intersection.",
     exampleThai: "เจ้าหน้าที่ตำรวจจราจรโบกรถให้ผ่านสี่แยกได้อย่างปลอดภัย"
   },
@@ -177,8 +177,8 @@ export const jobsWorkVocab = [
     level: "A1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "นักร้องอาชีพ",
-    alternatives: ["นักเต้นรำ", "นักดนตรีเบื้องหลัง", "โปรดิวเซอร์"],
+    thai: "นักร้อง",
+    alternatives: ["นักเต้น", "นักดนตรี", "นักแสดง"],
     example: "The talented singer performed a popular pop ballad on stage.",
     exampleThai: "นักร้องอาชีพผู้มีความสามารถร้องเพลงป๊อปบัลลาดยอดนิยมบนเวที"
   },
@@ -189,8 +189,8 @@ export const jobsWorkVocab = [
     level: "A1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "นักเต้นระบำ",
-    alternatives: ["นักแสดงละคร", "ผู้กำกับเวที", "คนออกแบบฉาก"],
+    thai: "นักเต้น",
+    alternatives: ["นักแสดง", "นักร้อง", "ผู้กำกับ"],
     example: "Graceful traditional dancers wore magnificent golden headdresses.",
     exampleThai: "เหล่านักเต้นระบำตามแบบประเพณีอันสง่างามสวมชฎาสีทองอันวิจิตรงดงาม"
   },
@@ -201,7 +201,7 @@ export const jobsWorkVocab = [
     level: "A1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "ช่วยเหลือเกื้อกูล",
+    thai: "ช่วยเหลือ",
     alternatives: ["ขัดขวาง", "เพิกเฉย", "ปฏิเสธ"],
     example: "Good teammates always help one another finish pressing tasks.",
     exampleThai: "เพื่อนร่วมทีมที่ดีจะคอยช่วยเหลือเกื้อกูลกันทำงานด่วนให้เสร็จเสมอ"
@@ -213,8 +213,8 @@ export const jobsWorkVocab = [
     level: "A1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "เขียนบันทึก",
-    alternatives: ["อ่านออกเสียง", "พิมพ์ดีด", "วาดภาพร่าง"],
+    thai: "เขียน",
+    alternatives: ["อ่าน", "พิมพ์", "วาดภาพ"],
     example: "Please write a concise project summary for our afternoon meeting.",
     exampleThai: "กรุณาเขียนบันทึกสรุปโครงการแบบกระชับสำหรับการประชุมช่วงบ่ายของเรา"
   },
@@ -225,8 +225,8 @@ export const jobsWorkVocab = [
     level: "A1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "อ่านเอกสาร",
-    alternatives: ["เขียนตอบ", "ฉีกทำลาย", "จัดเก็บ"],
+    thai: "อ่าน",
+    alternatives: ["เขียน", "ฉีก", "เก็บ"],
     example: "Take fifteen minutes to carefully read the employment guidelines.",
     exampleThai: "สละเวลาสิบห้านาทีเพื่ออ่านเอกสารแนวทางการจ้างงานอย่างรอบคอบ"
   },
@@ -237,8 +237,8 @@ export const jobsWorkVocab = [
     level: "A1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "ประดิษฐ์สร้าง",
-    alternatives: ["ทำลายทิ้ง", "ซื้อหามา", "เช่าใช้"],
+    thai: "สร้าง",
+    alternatives: ["ทำลาย", "ซื้อ", "เช่า"],
     example: "Artisans make traditional bamboo baskets with incredible skill.",
     exampleThai: "ช่างฝีมือประดิษฐ์สร้างตะกร้าไม้ไผ่แบบดั้งเดิมด้วยทักษะอันน่าทึ่ง"
   },
@@ -249,8 +249,8 @@ export const jobsWorkVocab = [
     level: "A1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "ก่อสร้างอาคาร",
-    alternatives: ["รื้อถอน", "ทาสีใหม่", "ขายทอดตลาด"],
+    thai: "ก่อสร้าง",
+    alternatives: ["รื้อถอน", "ทาสีใหม่", "ซ่อมแซม"],
     example: "Engineers plan to build an eco-friendly community center.",
     exampleThai: "วิศวกรวางแผนที่จะก่อสร้างอาคารศูนย์ชุมชนที่เป็นมิตรต่อสิ่งแวดล้อม"
   },
@@ -261,8 +261,8 @@ export const jobsWorkVocab = [
     level: "A1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "บริษัทห้างร้าน",
-    alternatives: ["หน่วยงานรัฐ", "มูลนิธิการกุศล", "สหกรณ์ออมทรัพย์"],
+    thai: "บริษัท",
+    alternatives: ["โรงงาน", "มูลนิธิ", "สหกรณ์"],
     example: "The software company employs over five hundred developers worldwide.",
     exampleThai: "บริษัทห้างร้านด้านซอฟต์แวร์แห่งนี้จ้างนักพัฒนามากกว่าห้าร้อยคนทั่วโลก"
   },
@@ -274,7 +274,7 @@ export const jobsWorkVocab = [
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
     thai: "ทีมงาน",
-    alternatives: ["บุคคลเดี่ยว", "คู่แข่งทางการค้า", "คณะกรรมการกลาง"],
+    alternatives: ["คู่แข่ง", "ลูกค้า", "เจ้านาย"],
     example: "Our marketing team launched a creative nationwide social media campaign.",
     exampleThai: "ทีมงานฝ่ายการตลาดของเราได้เปิดตัวแคมเปญโซเชียลมีเดียสุดสร้างสรรค์ระดับประเทศ"
   },
@@ -285,8 +285,8 @@ export const jobsWorkVocab = [
     level: "A1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "เงินค่าตอบแทน",
-    alternatives: ["หนี้สินค้างชำระ", "ภาษีโรงเรือน", "ค่าธรรมเนียมปรับ"],
+    thai: "เงิน",
+    alternatives: ["หนี้", "ภาษี", "ราคา"],
     example: "He saves money every month to support his younger sister's schooling.",
     exampleThai: "เขาเก็บออมเงินค่าตอบแทนทุกเดือนเพื่อสนับสนุนการศึกษาของน้องสาว"
   },
@@ -297,8 +297,8 @@ export const jobsWorkVocab = [
     level: "A1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "ยุ่งกับภารกิจ",
-    alternatives: ["ว่างงาน", "เกียจคร้าน", "ผ่อนคลาย"],
+    thai: "ยุ่ง",
+    alternatives: ["ว่าง", "ขี้เกียจ", "สบาย"],
     example: "The accounting department is exceptionally busy during annual audit week.",
     exampleThai: "แผนกบัญชียุ่งกับภารกิจเป็นพิเศษในช่วงสัปดาห์การตรวจสอบบัญชีประจำปี"
   },
@@ -309,8 +309,8 @@ export const jobsWorkVocab = [
     level: "A1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "ง่ายดายไม่ซับซ้อน",
-    alternatives: ["ยากลำบาก", "สับสนวุ่นวาย", "อันตราย"],
+    thai: "ง่าย",
+    alternatives: ["ยาก", "สับสน", "อันตราย"],
     example: "Entering basic data into the database is a very easy job.",
     exampleThai: "การกรอกข้อมูลพื้นฐานลงในฐานข้อมูลเป็นงานที่ง่ายดายไม่ซับซ้อนมาก"
   },
@@ -321,8 +321,8 @@ export const jobsWorkVocab = [
     level: "A1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "ยากลำบากท้าทาย",
-    alternatives: ["ง่ายดาย", "น่าเบื่อหน่าย", "ธรรมดา"],
+    thai: "ยาก",
+    alternatives: ["ง่าย", "น่าเบื่อ", "เบา"],
     example: "Physical construction work in the tropical heat is extremely hard.",
     exampleThai: "งานก่อสร้างที่ต้องใช้แรงกายท่ามกลางความร้อนของแดดเมืองร้อนนั้นยากลำบากท้าทายอย่างยิ่ง"
   },
@@ -333,8 +333,8 @@ export const jobsWorkVocab = [
     level: "A1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "เริ่มต้นเข้างาน",
-    alternatives: ["เลิกงานกลับบ้าน", "ลาพักผ่อน", "หยุดพักกลางวัน"],
+    thai: "เริ่มต้น",
+    alternatives: ["เลิกงาน", "ลาพัก", "หยุดพัก"],
     example: "We start work at eight-thirty every Monday morning sharp.",
     exampleThai: "พวกเราเริ่มต้นเข้างานเวลาแปดโมงครึ่งตรงในทุกเช้าวันจันทร์"
   },
@@ -345,8 +345,8 @@ export const jobsWorkVocab = [
     level: "A1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "ทำงานเสร็จสิ้น",
-    alternatives: ["เพิ่งเริ่มต้น", "เลื่อนเวลาออกไป", "หยุดชะงัก"],
+    thai: "เสร็จสิ้น",
+    alternatives: ["เริ่มต้น", "เลื่อนเวลา", "หยุดพัก"],
     example: "She aims to finish the monthly report before heading home tonight.",
     exampleThai: "เธอตั้งเป้าที่จะทำงานเสร็จสิ้นรายงานประจำเดือนก่อนกลับบ้านในคืนนี้"
   },
@@ -357,14 +357,50 @@ export const jobsWorkVocab = [
     level: "A1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "พบปะหารือ",
-    alternatives: ["แยกย้ายกลับ", "หลบหน้า", "สื่อสารทางอีเมล"],
+    thai: "พบปะ",
+    alternatives: ["แยกย้าย", "หลบหน้า", "โทรหา"],
     example: "The project managers meet every Friday to track milestone progress.",
     exampleThai: "เหล่าผู้จัดการโครงการพบปะหารือกันทุกวันศุกร์เพื่อติดตามความคืบหน้าของงาน"
   },
+  {
+    id: "v_a1_job_baker",
+    word: "baker",
+    pos: "n.",
+    level: "A1",
+    category: "jobs-work",
+    categoryLabel: "อาชีพ & การทำงาน",
+    thai: "คนทำขนมปัง",
+    alternatives: ["คนขายผัก", "คนชงกาแฟ", "คนขับรถ"],
+    example: "The friendly baker wakes up at dawn to bake warm croissants.",
+    exampleThai: "คนทำขนมปังใจดีตื่นแต่เช้าตรู่เพื่ออบครัวซองต์อุ่นๆ"
+  },
+  {
+    id: "v_a1_job_barista",
+    word: "barista",
+    pos: "n.",
+    level: "A1",
+    category: "jobs-work",
+    categoryLabel: "อาชีพ & การทำงาน",
+    thai: "บาริสต้า",
+    alternatives: ["พ่อครัว", "เด็กเสิร์ฟ", "แคชเชียร์"],
+    example: "The skilled barista poured a heart shape into my iced latte.",
+    exampleThai: "บาริสต้าฝีมือดีเทฟองนมเป็นรูปหัวใจลงในลาเต้เย็นของฉัน"
+  },
+  {
+    id: "v_a1_job_pilot",
+    word: "pilot",
+    pos: "n.",
+    level: "A1",
+    category: "jobs-work",
+    categoryLabel: "อาชีพ & การทำงาน",
+    thai: "นักบิน",
+    alternatives: ["คนขับรถ", "กะลาสี", "ช่างเครื่อง"],
+    example: "The airline pilot greeted passengers warmly before takeoff.",
+    exampleThai: "นักบินสายการบินกล่าวทักทายผู้โดยสารอย่างอบอุ่นก่อนนำเครื่องขึ้น"
+  },
 
   // ==========================================
-  // LEVEL A2: 27 WORDS (Elementary / Pre-intermediate)
+  // LEVEL A2: 29 WORDS (Elementary / Pre-intermediate)
   // ==========================================
   {
     id: "v_a2_job_01",
@@ -373,8 +409,8 @@ export const jobsWorkVocab = [
     level: "A2",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "ผู้จัดการแผนก",
-    alternatives: ["พนักงานฝึกงาน", "ผู้ช่วยทั่วไป", "รปภประจำตึก"],
+    thai: "ผู้จัดการ",
+    alternatives: ["เด็กฝึกงาน", "ผู้ช่วย", "พนักงาน"],
     example: "The store manager solved the customer's return issue efficiently.",
     exampleThai: "ผู้จัดการแผนกร้านค้าแก้ปัญหาการคืนสินค้าของลูกค้าได้อย่างมีประสิทธิภาพ"
   },
@@ -385,8 +421,8 @@ export const jobsWorkVocab = [
     level: "A2",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "วิศวกรผู้เชี่ยวชาญ",
-    alternatives: ["สถาปนิกออกแบบ", "ช่างไม้", "คนขับรถเครน"],
+    thai: "วิศวกร",
+    alternatives: ["สถาปนิก", "ช่างไม้", "ช่างไฟ"],
     example: "A civil engineer inspects the structural integrity of the highway bridge.",
     exampleThai: "วิศวกรผู้เชี่ยวชาญโยธาตรวจสอบความสมบูรณ์เชิงโครงสร้างของสะพานทางหลวง"
   },
@@ -397,8 +433,8 @@ export const jobsWorkVocab = [
     level: "A2",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "ทนายความว่าความ",
-    alternatives: ["ผู้พิพากษาศาล", "พยานในคดี", "เจ้าหน้าที่ตำรวจ"],
+    thai: "ทนายความ",
+    alternatives: ["ผู้พิพากษา", "พยาน", "ตำรวจ"],
     example: "The corporate lawyer drafted the partnership agreement carefully.",
     exampleThai: "ทนายความว่าความด้านบรรษัทได้ร่างข้อตกลงการเป็นหุ้นส่วนอย่างรอบคอบ"
   },
@@ -410,7 +446,7 @@ export const jobsWorkVocab = [
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
     thai: "นักบัญชี",
-    alternatives: ["พนักงานขาย", "นายหน้าอสังหา", "นักการตลาด"],
+    alternatives: ["พนักงานขาย", "นายหน้า", "นักการตลาด"],
     example: "Our certified accountant files the firm's business taxes each April.",
     exampleThai: "นักบัญชีผู้ได้รับใบอนุญาตของเรายื่นแบบภาษีธุรกิจของบริษัทในทุกเดือนเมษายน"
   },
@@ -421,8 +457,8 @@ export const jobsWorkVocab = [
     level: "A2",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "สถาปนิกผู้ออกแบบ",
-    alternatives: ["วิศวกรโยธา", "ช่างก่ออิฐ", "มัณฑนากรตกแต่ง"],
+    thai: "สถาปนิก",
+    alternatives: ["วิศวกร", "ช่างก่อสร้าง", "มัณฑนากร"],
     example: "The architect drew innovative blueprints for the sustainable wooden villa.",
     exampleThai: "สถาปนิกผู้ออกแบบได้เขียนพิมพ์เขียวอันล้ำสมัยสำหรับวิลล่าไม้ยั่งยืน"
   },
@@ -433,8 +469,8 @@ export const jobsWorkVocab = [
     level: "A2",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "ช่างซ่อมเครื่องยนต์",
-    alternatives: ["พนักงานขายรถ", "คนขับแท็กซี่", "พนักงานเติมน้ำมัน"],
+    thai: "ช่างซ่อมรถ",
+    alternatives: ["คนขายรถ", "คนขับแท็กซี่", "เด็กปั๊ม"],
     example: "The skilled auto mechanic repaired the sputtering truck engine in two hours.",
     exampleThai: "ช่างซ่อมเครื่องยนต์ยานยนต์ผู้ชำนาญซ่อมเครื่องยนต์รถบรรทุกที่กระตุกเสร็จในสองชั่วโมง"
   },
@@ -445,8 +481,8 @@ export const jobsWorkVocab = [
     level: "A2",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "ช่างติดตั้งระบบไฟฟ้า",
-    alternatives: ["ช่างประปา", "ช่างเชื่อมโลหะ", "ช่างทาสี"],
+    thai: "ช่างไฟฟ้า",
+    alternatives: ["ช่างประปา", "ช่างเชื่อม", "ช่างทาสี"],
     example: "Call a licensed electrician immediately if household wiring sparks.",
     exampleThai: "โทรหาช่างติดตั้งระบบไฟฟ้าที่มีใบอนุญาตทันทีหากสายไฟในบ้านเกิดประกายไฟ"
   },
@@ -458,7 +494,7 @@ export const jobsWorkVocab = [
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
     thai: "ช่างประปา",
-    alternatives: ["ช่างไม้", "ช่างกระจก", "ช่างปูกระเบื้อง"],
+    alternatives: ["ช่างไม้", "ช่างกระจก", "ช่างปูน"],
     example: "The emergency plumber tightened the leaking brass pipe under the kitchen sink.",
     exampleThai: "ช่างประปาฉุกเฉินได้ขันข้อต่อท่อทองเหลืองที่รั่วซึมใต้ซิงก์ครัวให้แน่น"
   },
@@ -469,8 +505,8 @@ export const jobsWorkVocab = [
     level: "A2",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "นักข่าวสื่อมวลชน",
-    alternatives: ["โฆษกประจำรายการ", "นักเขียนนิยาย", "ช่างพิมพ์หนังสือ"],
+    thai: "นักข่าว",
+    alternatives: ["พิธีกร", "นักเขียน", "ช่างพิมพ์"],
     example: "An investigative journalist exposed environmental dumping in the local river.",
     exampleThai: "นักข่าวสื่อมวลชนสายสืบสวนได้เปิดโปงการลักลอบทิ้งกากมลพิษลงในแม่น้ำท้องถิ่น"
   },
@@ -481,8 +517,8 @@ export const jobsWorkVocab = [
     level: "A2",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "ช่างภาพอาชีพ",
-    alternatives: ["จิตรกรวาดภาพ", "นักออกแบบเสื้อผ้า", "นางแบบ"],
+    thai: "ช่างภาพ",
+    alternatives: ["จิตรกร", "ดีไซเนอร์", "นางแบบ"],
     example: "The wildlife photographer waited patiently for hours to snap the rare bird.",
     exampleThai: "ช่างภาพอาชีพสายสัตว์ป่ารอคอยอย่างอดทนนานหลายชั่วโมงเพื่อถ่ายภาพนกหายาก"
   },
@@ -493,8 +529,8 @@ export const jobsWorkVocab = [
     level: "A2",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "เงินเดือนประจำ",
-    alternatives: ["เงินทิป", "เงินรางวัลพิเศษ", "ค่าเดินทาง"],
+    thai: "เงินเดือน",
+    alternatives: ["เงินทิป", "โบนัส", "ค่าเดินทาง"],
     example: "The company deposits every employee's monthly salary on the twenty-fifth.",
     exampleThai: "บริษัทโอนเงินเดือนประจำของพนักงานทุกคนเข้าบัญชีในวันที่ยี่สิบห้าของทุกเดือน"
   },
@@ -505,8 +541,8 @@ export const jobsWorkVocab = [
     level: "A2",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "การสัมภาษณ์งาน",
-    alternatives: ["การปฐมนิเทศ", "การเซ็นสัญญา", "การอบรมพนักงาน"],
+    thai: "การสัมภาษณ์",
+    alternatives: ["ปฐมนิเทศ", "การเซ็นสัญญา", "การอบรม"],
     example: "Dress professionally and arrive ten minutes early for your job interview.",
     exampleThai: "แต่งกายอย่างเป็นมืออาชีพและมาถึงก่อนเวลาสิบนาทีสำหรับการสัมภาษณ์งานของคุณ"
   },
@@ -517,8 +553,8 @@ export const jobsWorkVocab = [
     level: "A2",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "เส้นทางอาชีพ",
-    alternatives: ["งานอดิเรกยามว่าง", "การศึกษาขั้นพื้นฐาน", "การเกษียณล่วงหน้า"],
+    thai: "อาชีพการงาน",
+    alternatives: ["งานอดิเรก", "การเรียน", "การเกษียณ"],
     example: "She built a stellar twenty-year career in international diplomatic trade.",
     exampleThai: "เธอได้สร้างเส้นทางอาชีพอันโดดเด่นยาวนานยี่สิบปีในการค้าทางการทูตระหว่างประเทศ"
   },
@@ -529,8 +565,8 @@ export const jobsWorkVocab = [
     level: "A2",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "ประวัติย่อสมัครงาน",
-    alternatives: ["จดหมายแนะนำตัว", "ใบประกาศนียบัตร", "สำเนาทะเบียนบ้าน"],
+    thai: "เรซูเม่",
+    alternatives: ["จดหมายแนะนำ", "ใบประกาศ", "สำเนาบัตร"],
     example: "Highlight your key technical achievements on the first page of your resume.",
     exampleThai: "เน้นย้ำความสำเร็จทางเทคนิคที่สำคัญในหน้าแรกของประวัติย่อสมัครงานของคุณ"
   },
@@ -542,7 +578,7 @@ export const jobsWorkVocab = [
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
     thai: "เพื่อนร่วมงาน",
-    alternatives: ["หัวหน้าฝ่าย", "ลูกค้าประจำ", "หุ้นส่วนใหญ่"],
+    alternatives: ["หัวหน้าฝ่าย", "ลูกค้าประจำ", "หุ้นส่วน"],
     example: "My colleagues and I grab quick lunch together at the noodle stall.",
     exampleThai: "เพื่อนร่วมงานของฉันและฉันแวะไปทานมื้อเที่ยงด่วนด้วยกันที่ร้านก๋วยเตี๋ยว"
   },
@@ -553,8 +589,8 @@ export const jobsWorkVocab = [
     level: "A2",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "เจ้านายหัวหน้างาน",
-    alternatives: ["เพื่อนร่วมงาน", "พนักงานใหม่", "ลูกค้าทั่วไป"],
+    thai: "เจ้านาย",
+    alternatives: ["เพื่อนร่วมงาน", "ลูกน้อง", "ลูกค้า"],
     example: "Our department boss is supportive and encourages continuing education.",
     exampleThai: "เจ้านายหัวหน้างานแผนกของเราคอยสนับสนุนและส่งเสริมการศึกษาต่อเนื่อง"
   },
@@ -565,8 +601,8 @@ export const jobsWorkVocab = [
     level: "A2",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "พนักงานลูกจ้าง",
-    alternatives: ["นายจ้าง", "ผู้ถือหุ้น", "ที่ปรึกษาภายนอก"],
+    thai: "พนักงาน",
+    alternatives: ["นายจ้าง", "ผู้ถือหุ้น", "ที่ปรึกษา"],
     example: "Every full-time employee receives health coverage and paid vacation days.",
     exampleThai: "พนักงานลูกจ้างประจำทุกคนจะได้รับประกันสุขภาพและวันลาพักร้อนที่ได้รับค่าจ้าง"
   },
@@ -577,8 +613,8 @@ export const jobsWorkVocab = [
     level: "A2",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "นายจ้างผู้ประกอบการ",
-    alternatives: ["ลูกจ้างประจำ", "นักศึกษาฝึกงาน", "ผู้สมัครงาน"],
+    thai: "นายจ้าง",
+    alternatives: ["ลูกจ้าง", "เด็กฝึกงาน", "ผู้สมัคร"],
     example: "Fair employers provide safe working conditions and equitable compensation.",
     exampleThai: "นายจ้างผู้ประกอบการที่มีความยุติธรรมจะจัดให้มีสภาพการทำงานที่ปลอดภัยและค่าตอบแทนที่เป็นธรรม"
   },
@@ -589,8 +625,8 @@ export const jobsWorkVocab = [
     level: "A2",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "ลูกค้าผู้ซื้อ",
-    alternatives: ["ผู้ผลิตสินค้า", "คนส่งพัสดุ", "ผู้จัดการร้าน"],
+    thai: "ลูกค้า",
+    alternatives: ["ผู้ผลิต", "คนส่งของ", "ผู้จัดการ"],
     example: "Attentive customer service builds lifelong brand loyalty and trust.",
     exampleThai: "การบริการลูกค้าผู้ซื้อด้วยความเอาใจใส่ช่วยสร้างความภักดีและความเชื่อมั่นต่อแบรนด์ในระยะยาว"
   },
@@ -601,8 +637,8 @@ export const jobsWorkVocab = [
     level: "A2",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "ว่าจ้างเข้าทำงาน",
-    alternatives: ["เลิกจ้าง", "พักงานชั่วคราว", "โยกย้ายตำแหน่ง"],
+    thai: "ว่าจ้าง",
+    alternatives: ["เลิกจ้าง", "พักงาน", "ย้ายแผนก"],
     example: "The booming technology startup plans to hire thirty software engineers.",
     exampleThai: "สตาร์ทอัพเทคโนโลยีที่กำลังเติบโตวางแผนที่จะว่าจ้างเข้าทำงานวิศวกรซอฟต์แวร์สามสิบตำแหน่ง"
   },
@@ -613,8 +649,8 @@ export const jobsWorkVocab = [
     level: "A2",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "เลิกจ้างให้ออกจากงาน",
-    alternatives: ["ปรับขึ้นเงินเดือน", "เลื่อนขั้น", "ให้โบนัส"],
+    thai: "ไล่ออก",
+    alternatives: ["รับเข้างาน", "เลื่อนขั้น", "ให้โบนัส"],
     example: "The firm had to fire the dishonest accountant who stole company funds.",
     exampleThai: "บริษัทต้องเลิกจ้างให้ออกจากงานนักบัญชีที่ไม่ซื่อสัตย์ซึ่งขโมยเงินทุนของบริษัท"
   },
@@ -625,8 +661,8 @@ export const jobsWorkVocab = [
     level: "A2",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "เกษียณอายุการทำงาน",
-    alternatives: ["เริ่มทำงานใหม่", "สมัครงานเสริม", "เพิ่มชั่วโมงงาน"],
+    thai: "เกษียณอายุ",
+    alternatives: ["เริ่มงานใหม่", "สมัครงาน", "ทำงานล่วงเวลา"],
     example: "After forty dedicated years of teaching, Professor Somchai will retire.",
     exampleThai: "หลังจากทุ่มเทสอนหนังสือมายาวนานสี่สิบปี อาจารย์สมชัยจะเกษียณอายุการทำงาน"
   },
@@ -637,7 +673,7 @@ export const jobsWorkVocab = [
     level: "A2",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "เครื่องแบบพนักงาน",
+    thai: "เครื่องแบบ",
     alternatives: ["ชุดลำลอง", "ชุดกีฬา", "เสื้อกันหนาว"],
     example: "Security officers look sharp and identifiable in their crisp navy blue uniform.",
     exampleThai: "เจ้าหน้าที่รักษาความปลอดภัยดูสง่างามและจำแนกได้ชัดเจนในเครื่องแบบพนักงานสีกรมท่า"
@@ -649,8 +685,8 @@ export const jobsWorkVocab = [
     level: "A2",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "การประชุมหารือ",
-    alternatives: ["งานเลี้ยงสังสรรค์", "การทัศนศึกษา", "การอบรมวิชาชีพ"],
+    thai: "การประชุม",
+    alternatives: ["งานเลี้ยง", "ทัศนศึกษา", "การอบรม"],
     example: "We scheduled a virtual team meeting via video conference at two o'clock.",
     exampleThai: "พวกเราจัดตารางการประชุมหารือทีมแบบเสมือนจริงผ่านวิดีโอคอนเฟอเรนซ์ตอนบ่ายสองโมง"
   },
@@ -661,8 +697,8 @@ export const jobsWorkVocab = [
     level: "A2",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "การนำเสนอข้อมูล",
-    alternatives: ["การเจรจาลับ", "การเซ็นเอกสาร", "การตรวจรับพัสดุ"],
+    thai: "การนำเสนอ",
+    alternatives: ["การเจรจา", "การเซ็นชื่อ", "การตรวจงาน"],
     example: "Her slide presentation impressed the prospective corporate investors immensely.",
     exampleThai: "การนำเสนอข้อมูลผ่านสไลด์ของเธอสร้างความประทับใจแก่นักลงทุนองค์กรเป็นอย่างยิ่ง"
   },
@@ -673,8 +709,8 @@ export const jobsWorkVocab = [
     level: "A2",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "โครงการดำเนินงาน",
-    alternatives: ["งบประมาณค้างท่อ", "ภาษีสรรพสามิต", "ระเบียบปฏิบัติ"],
+    thai: "โครงการ",
+    alternatives: ["งบประมาณ", "ภาษี", "ระเบียบ"],
     example: "Managing the smart solar installation project took eight months of effort.",
     exampleThai: "การบริหารโครงการดำเนินงานติดตั้งพลังงานแสงอาทิตย์อัจฉริยะใช้ความพยายามนานถึงแปดเดือน"
   },
@@ -685,14 +721,38 @@ export const jobsWorkVocab = [
     level: "A2",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "สัญญาจ้างงาน",
-    alternatives: ["ใบเสร็จค่าจ้าง", "จดหมายเตือน", "แบบประเมินผล"],
+    thai: "สัญญาจ้าง",
+    alternatives: ["ใบเสร็จ", "ใบเตือน", "แบบประเมิน"],
     example: "Review all legal clauses thoroughly before putting your signature on the employment contract.",
     exampleThai: "ทบทวนข้อกำหนดทางกฎหมายทั้งหมดอย่างละเอียดก่อนลงลายมือชื่อในสัญญาจ้างงาน"
   },
+  {
+    id: "v_a2_job_firefighter",
+    word: "firefighter",
+    pos: "n.",
+    level: "A2",
+    category: "jobs-work",
+    categoryLabel: "อาชีพ & การทำงาน",
+    thai: "นักดับเพลิง",
+    alternatives: ["ตำรวจ", "ทหารเรือ", "บุรุษไปรษณีย์"],
+    example: "The brave firefighter rescued a kitten from the burning house.",
+    exampleThai: "นักดับเพลิงผู้กล้าหาญช่วยลูกแมวออกมาจากบ้านที่ไฟไหม้"
+  },
+  {
+    id: "v_a2_job_intern",
+    word: "intern",
+    pos: "n.",
+    level: "A2",
+    category: "jobs-work",
+    categoryLabel: "อาชีพ & การทำงาน",
+    thai: "เด็กฝึกงาน",
+    alternatives: ["ผู้จัดการ", "หัวหน้างาน", "พนักงานประจำ"],
+    example: "She spent her summer break working as a marketing intern.",
+    exampleThai: "เธอใช้เวลาปิดเทอมฤดูร้อนทำงานเป็นเด็กฝึกงานฝ่ายการตลาด"
+  },
 
   // ==========================================
-  // LEVEL B1: 18 WORDS (Intermediate / TGAT 1)
+  // LEVEL B1: 19 WORDS (Intermediate / TGAT 1)
   // ==========================================
   {
     id: "v_b1_job_01",
@@ -701,8 +761,8 @@ export const jobsWorkVocab = [
     level: "B1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "วิชาชีพเฉพาะทาง",
-    alternatives: ["งานอดิเรกเสริม", "งานอาสาสมัคร", "การค้าขายทั่วไป"],
+    thai: "วิชาชีพ",
+    alternatives: ["งานอดิเรก", "อาสาสมัคร", "การค้าขาย"],
     example: "Practicing medicine is widely considered a highly respected profession worldwide.",
     exampleThai: "การประกอบวิชาชีพเฉพาะทางแพทย์ได้รับการยอมรับอย่างกว้างขวางว่าเป็นอาชีพที่ได้รับความเคารพสูงทั่วโลก"
   },
@@ -713,8 +773,8 @@ export const jobsWorkVocab = [
     level: "B1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "อาชีพหลัก",
-    alternatives: ["สัญชาติเกิด", "สถานะการสมรส", "ระดับการศึกษา"],
+    thai: "อาชีพ",
+    alternatives: ["สัญชาติ", "สถานภาพ", "การศึกษา"],
     example: "Please state your current occupation clearly on the visa application form.",
     exampleThai: "กรุณาระบุอาชีพหลักปัจจุบันของคุณให้ชัดเจนลงในแบบฟอร์มขอวีซ่า"
   },
@@ -725,8 +785,8 @@ export const jobsWorkVocab = [
     level: "B1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "การเลื่อนตำแหน่งหน้าที่",
-    alternatives: ["การปรับลดเงินเดือน", "การตักเตือนทางวินัย", "การโยกย้ายสาขา"],
+    thai: "เลื่อนตำแหน่ง",
+    alternatives: ["ลดเงินเดือน", "ตักเตือน", "ย้ายสาขา"],
     example: "Her exceptional leadership earned her a well-deserved promotion to senior manager.",
     exampleThai: "ความเป็นผู้นำที่ยอดเยี่ยมของเธอทำให้เธอได้รับรางวัลเป็นการเลื่อนตำแหน่งหน้าที่เป็นผู้จัดการอาวุโส"
   },
@@ -737,8 +797,8 @@ export const jobsWorkVocab = [
     level: "B1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "คุณสมบัติและวุฒิการศึกษา",
-    alternatives: ["ประวัติอาชญากรรม", "ความชอบส่วนตัว", "สถานะทางการเงิน"],
+    thai: "คุณสมบัติ",
+    alternatives: ["ประวัติส่วนตัว", "ความชอบ", "ฐานะการเงิน"],
     example: "Candidates must possess relevant academic qualifications and fluent English communication.",
     exampleThai: "ผู้สมัครต้องมีคุณสมบัติและวุฒิการศึกษาที่เกี่ยวข้องและทักษะการสื่อสารภาษาอังกฤษที่คล่องแคล่ว"
   },
@@ -750,7 +810,7 @@ export const jobsWorkVocab = [
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
     thai: "ผู้สมัครงาน",
-    alternatives: ["คณะกรรมการคัดเลือก", "เจ้าหน้าที่ฝ่ายบุคคล", "หัวหน้าแผนก"],
+    alternatives: ["กรรมการคัดเลือก", "ฝ่ายบุคคล", "หัวหน้าแผนก"],
     example: "Over three hundred applicants submitted online resumes for the marketing trainee role.",
     exampleThai: "ผู้สมัครงานมากกว่าสามร้อยคนส่งประวัติย่อสมัครงานออนไลน์สำหรับบทบาทพนักงานฝึกหัดการตลาด"
   },
@@ -761,8 +821,8 @@ export const jobsWorkVocab = [
     level: "B1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "ตำแหน่งงานที่ว่าง",
-    alternatives: ["การเลิกจ้างพนักงาน", "การลาออกกะทันหัน", "การปรับโครงสร้าง"],
+    thai: "ตำแหน่งว่าง",
+    alternatives: ["การเลิกจ้าง", "การลาออก", "การปรับโครงสร้าง"],
     example: "The IT division announced an immediate vacancy for an experienced database administrator.",
     exampleThai: "ฝ่ายไอทีประกาศตำแหน่งงานที่ว่างทันทีสำหรับผู้ดูแลระบบฐานข้อมูลที่มีประสบการณ์"
   },
@@ -773,8 +833,8 @@ export const jobsWorkVocab = [
     level: "B1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "การทำงานล่วงเวลา",
-    alternatives: ["การลากิจส่วนตัว", "การพักร้อนประจำปี", "การเข้างานสาย"],
+    thai: "งานล่วงเวลา",
+    alternatives: ["การลากิจ", "ลาพักร้อน", "เข้างานสาย"],
     example: "Factory staff receive one-and-a-half times their normal wage for working overtime.",
     exampleThai: "พนักงานโรงงานได้รับค่าจ้างหนึ่งเท่าครึ่งของค่าจ้างปกติสำหรับการทำงานล่วงเวลา"
   },
@@ -785,8 +845,8 @@ export const jobsWorkVocab = [
     level: "B1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "กำหนดเวลาส่งงาน",
-    alternatives: ["เวลาเริ่มงาน", "ช่วงพักกลางวัน", "วันประกาศผล"],
+    thai: "กำหนดส่งงาน",
+    alternatives: ["เวลาเริ่มงาน", "พักกลางวัน", "วันประกาศผล"],
     example: "The entire team pulled together to deliver the final prototype before the strict deadline.",
     exampleThai: "ทั้งทีมร่วมแรงร่วมใจกันเพื่อส่งมอบผลงานต้นแบบชิ้นสุดท้ายก่อนถึงกำหนดเวลาส่งงานที่เข้มงวด"
   },
@@ -797,8 +857,8 @@ export const jobsWorkVocab = [
     level: "B1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "ผู้ว่าจ้างหรือลูกค้าองค์กร",
-    alternatives: ["พนักงานฝึกงาน", "ผู้ช่วยงานทั่วไป", "คู่แข่งทางการค้า"],
+    thai: "ผู้ว่าจ้าง",
+    alternatives: ["เด็กฝึกงาน", "ผู้ช่วยงาน", "คู่แข่ง"],
     example: "The architectural consultancy always tailors designs to suit each client's specific aesthetic.",
     exampleThai: "บริษัทที่ปรึกษาด้านสถาปัตยกรรมปรับแต่งการออกแบบให้ตรงใจผู้ว่าจ้างหรือลูกค้าองค์กรแต่ละรายเสมอ"
   },
@@ -809,8 +869,8 @@ export const jobsWorkVocab = [
     level: "B1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "ร่วมมือประสานงานกัน",
-    alternatives: ["แข่งขันเอาชนะ", "ทำงานแยกเดี่ยว", "ขัดขวางการทำงาน"],
+    thai: "ร่วมมือกัน",
+    alternatives: ["แข่งขันกัน", "ทำแยกเดี่ยว", "ขัดขวางงาน"],
     example: "Software developers and UX designers collaborate closely to refine the mobile application.",
     exampleThai: "นักพัฒนาซอฟต์แวร์และนักออกแบบประสบการณ์ผู้ใช้ร่วมมือประสานงานกันอย่างใกล้ชิดเพื่อปรับปรุงแอป"
   },
@@ -821,8 +881,8 @@ export const jobsWorkVocab = [
     level: "B1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "เจรจาต่อรองเงื่อนไข",
-    alternatives: ["ยอมจำนนทันที", "ปฏิเสธไม่รับฟัง", "ยกเลิกข้อตกลง"],
+    thai: "เจรจาต่อรอง",
+    alternatives: ["ยอมจำนน", "ปฏิเสธทันที", "ยกเลิกสัญญา"],
     example: "The union representative met management to negotiate fair annual wage increases.",
     exampleThai: "ตัวแทนสหภาพแรงงานเข้าพบฝ่ายบริหารเพื่อเจรจาต่อรองเงื่อนไขการปรับขึ้นค่าจ้างประจำปีที่เป็นธรรม"
   },
@@ -833,8 +893,8 @@ export const jobsWorkVocab = [
     level: "B1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "การควบคุมดูแลการทำงาน",
-    alternatives: ["การปล่อยปละละเลย", "การทำงานตามลำพัง", "การหยุดงานประท้วง"],
+    thai: "การควบคุมดูแล",
+    alternatives: ["การปล่อยปละ", "การทำงานเดี่ยว", "การประท้วง"],
     example: "Junior lab apprentices work under the direct supervision of an experienced chemist.",
     exampleThai: "เด็กฝึกงานห้องแล็บรุ่นเยาว์ทำงานภายใต้การควบคุมดูแลการทำงานโดยตรงของนักเคมีผู้มีประสบการณ์"
   },
@@ -845,8 +905,8 @@ export const jobsWorkVocab = [
     level: "B1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "ผู้บริหารระดับสูง",
-    alternatives: ["พนักงานระดับปฏิบัติการ", "พนักงานธุรการ", "คนขับรถประจำองค์กร"],
+    thai: "ผู้บริหาร",
+    alternatives: ["พนักงานทั่วไป", "ฝ่ายธุรการ", "นักฝึกงาน"],
     example: "Chief corporate executives convened in Singapore to finalize the global merger deal.",
     exampleThai: "ผู้บริหารระดับสูงขององค์กรประชุมร่วมกันในสิงคโปร์เพื่อสรุปข้อตกลงการควบรวมกิจการระดับโลก"
   },
@@ -857,8 +917,8 @@ export const jobsWorkVocab = [
     level: "B1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "เงินบำนาญยังชีพ",
-    alternatives: ["เงินเดือนทดลองงาน", "เงินกู้ยืมเพื่อการศึกษา", "เงินชดเชยค่าเดินทาง"],
+    thai: "เงินบำนาญ",
+    alternatives: ["เงินเดือน", "เงินกู้ยืม", "ค่าเดินทาง"],
     example: "Government civil servants receive a stable monthly pension upon reaching retirement age.",
     exampleThai: "ข้าราชการพลเรือนได้รับเงินบำนาญยังชีพรายเดือนที่มั่นคงเมื่อถึงวัยเกษียณอายุ"
   },
@@ -869,8 +929,8 @@ export const jobsWorkVocab = [
     level: "B1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "การเลิกจ้างเนื่องจากลดขนาด",
-    alternatives: ["การรับพนักงานเพิ่ม", "การขยายสาขาใหม่", "การเลื่อนขั้นพนักงาน"],
+    thai: "การลดพนักงาน",
+    alternatives: ["การรับคนเพิ่ม", "การขยายสาขา", "การเลื่อนขั้น"],
     example: "Following the bank merger, several branch employees faced involuntary redundancy.",
     exampleThai: "หลังการควบรวมกิจการธนาคาร พนักงานประจำสาขาหลายคนต้องเผชิญกับการเลิกจ้างเนื่องจากลดขนาด"
   },
@@ -881,8 +941,8 @@ export const jobsWorkVocab = [
     level: "B1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "ประกอบอาชีพอิสระ",
-    alternatives: ["บรรจุเป็นข้าราชการ", "ทำงานประจำในออฟฟิศ", "รับมรดกกิจการ"],
+    thai: "อาชีพอิสระ",
+    alternatives: ["งานราชการ", "งานประจำ", "เจ้าของโรงงาน"],
     example: "Many freelance copywriters enjoy flexible working hours from remote co-working spaces.",
     exampleThai: "นักเขียนคำโฆษณาที่ประกอบอาชีพอิสระจำนวนมากเพลิดเพลินกับเวลาทำงานที่ยืดหยุ่นจากโคเวิร์กกิ้งสเปซ"
   },
@@ -893,8 +953,8 @@ export const jobsWorkVocab = [
     level: "B1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "ผู้ประกอบการธุรกิจ",
-    alternatives: ["ผู้จัดการฝ่ายบุคคล", "พนักงานเงินเดือนประจำ", "ผู้ตรวจสอบภาษี"],
+    thai: "ผู้ประกอบการ",
+    alternatives: ["ฝ่ายบุคคล", "พนักงานประจำ", "ผู้ตรวจภาษี"],
     example: "The ambitious young entrepreneur launched an innovative organic beverage startup.",
     exampleThai: "ผู้ประกอบการธุรกิจรุ่นใหม่ผู้มีความทะเยอทะยานได้เปิดตัวสตาร์ทอัพเครื่องดื่มออร์แกนิกอันล้ำสมัย"
   },
@@ -905,10 +965,22 @@ export const jobsWorkVocab = [
     level: "B1",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "ผลิตภาพและประสิทธิภาพการทำงาน",
-    alternatives: ["ความเฉื่อยชาในองค์กร", "การขาดงานของพนักงาน", "ค่าใช้จ่ายสิ้นเปลือง"],
+    thai: "ผลิตภาพงาน",
+    alternatives: ["ความเฉื่อยชา", "การขาดงาน", "ค่าใช้จ่าย"],
     example: "Ergonomic chairs and dual monitors significantly improve software team productivity.",
     exampleThai: "เก้าอี้เพื่อสุขภาพและจอภาพคู่ช่วยเพิ่มผลิตภาพและประสิทธิภาพการทำงานของทีมนักพัฒนาอย่างมาก"
+  },
+  {
+    id: "v_b1_job_mentor",
+    word: "mentor",
+    pos: "n.",
+    level: "B1",
+    category: "jobs-work",
+    categoryLabel: "อาชีพ & การทำงาน",
+    thai: "พี่เลี้ยง",
+    alternatives: ["คู่แข่งงาน", "ลูกค้าใหม่", "ผู้ตรวจสอบ"],
+    example: "A good mentor guides new staff through their first big project.",
+    exampleThai: "พี่เลี้ยงที่ดีจะคอยแนะนำพนักงานใหม่ตลอดโครงการใหญ่ชิ้นแรก"
   },
 
   // ==========================================
@@ -921,8 +993,8 @@ export const jobsWorkVocab = [
     level: "B2",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "ค่าตอบแทนรวมจากการทำงาน",
-    alternatives: ["การลงโทษทางวินัย", "การประเมินผลงานล้มเหลว", "การถูกหักเงินประกัน"],
+    thai: "ค่าตอบแทน",
+    alternatives: ["บทลงโทษ", "การประเมินผล", "เงินประกัน"],
     example: "Executive remuneration packages often combine base salary, performance bonuses, and stock options.",
     exampleThai: "แพ็กเกจค่าตอบแทนรวมจากการทำงานของผู้บริหารมักรวมเงินเดือนพื้นฐาน โบนัสตามผลงาน และหุ้นบริษัท"
   },
@@ -933,8 +1005,8 @@ export const jobsWorkVocab = [
     level: "B2",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "ระยะเวลาทดลองงาน",
-    alternatives: ["การเกษียณอายุถาวร", "การลาหยุดพักผ่อน", "การเลิกจ้างทันที"],
+    thai: "ช่วงทดลองงาน",
+    alternatives: ["การเกษียณอายุ", "การลาพักร้อน", "การเลิกจ้าง"],
     example: "Newly hired engineers must complete a ninety-day probation before receiving permanent benefits.",
     exampleThai: "วิศวกรที่ได้รับการว่าจ้างใหม่ต้องผ่านระยะเวลาทดลองงานเก้าสิบวันก่อนที่จะได้รับสวัสดิการพนักงานประจำ"
   },
@@ -945,8 +1017,8 @@ export const jobsWorkVocab = [
     level: "B2",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "การประเมินผลการปฏิบัติงาน",
-    alternatives: ["การสัมภาษณ์รอบแรก", "การปฐมนิเทศพนักงาน", "การจัดเลี้ยงประจำปี"],
+    thai: "การประเมินผลงาน",
+    alternatives: ["การสัมภาษณ์งาน", "การปฐมนิเทศ", "งานเลี้ยงบริษัท"],
     example: "Constructive feedback during the annual performance appraisal helps employees set career goals.",
     exampleThai: "ข้อเสนอแนะเชิงสร้างสรรค์ระหว่างการประเมินผลการปฏิบัติงานประจำปีช่วยให้พนักงานตั้งเป้าหมายในอาชีพได้ดี"
   },
@@ -957,8 +1029,8 @@ export const jobsWorkVocab = [
     level: "B2",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "แฟ้มสะสมผลงานชิ้นเอก",
-    alternatives: ["สำเนาบัตรประชาชน", "ใบเสร็จค่าธรรมเนียม", "แบบทดสอบสุขภาพจิต"],
+    thai: "แฟ้มสะสมผลงาน",
+    alternatives: ["สำเนาบัตร", "ใบเสร็จรับเงิน", "แบบทดสอบ"],
     example: "The graphic artist curated a digital portfolio showcasing her high-profile branding campaigns.",
     exampleThai: "นักออกแบบกราฟิกได้คัดสรรแฟ้มสะสมผลงานชิ้นเอกดิจิทัลที่แสดงผลงานแคมเปญสร้างแบรนด์ชื่อดังของเธอ"
   },
@@ -969,8 +1041,8 @@ export const jobsWorkVocab = [
     level: "B2",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "เงินชดเชยการเลิกจ้าง",
-    alternatives: ["เงินโบนัสประจำปี", "เงินสะสมกองทุน", "ค่าเบี้ยเลี้ยงรายวัน"],
+    thai: "ค่าชดเชยเลิกจ้าง",
+    alternatives: ["เงินโบนัสประจำปี", "กองทุนสำรอง", "ค่าเบี้ยเลี้ยง"],
     example: "Laid-off factory technicians were granted six months of severance pay under labor union deals.",
     exampleThai: "ช่างเทคนิคโรงงานที่ถูกเลิกจ้างได้รับเงินชดเชยการเลิกจ้างเป็นเวลาหกเดือนตามข้อตกลงของสหภาพแรงงาน"
   },
@@ -982,7 +1054,7 @@ export const jobsWorkVocab = [
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
     thai: "นำไปปฏิบัติจริง",
-    alternatives: ["ละทิ้งแผนงาน","ระงับโครงการไว้ก่อน","คัดค้านนโยบาย"],
+    alternatives: ["ละทิ้งแผนงาน", "ระงับโครงการ", "คัดค้านนโยบาย"],
     example: "The management team worked closely to implement the new environmental policy across all branches.",
     exampleThai: "ทีมผู้บริหารทำงานร่วมกันอย่างใกล้ชิดเพื่อนำนโยบายสิ่งแวดล้อมใหม่ไปปฏิบัติจริงในทุกสาขา"
   },
@@ -993,8 +1065,8 @@ export const jobsWorkVocab = [
     level: "B2",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "ข้อร้องทุกข์เกี่ยวกับความเป็นธรรม",
-    alternatives: ["คำชื่นชมจากผู้บริหาร", "ข้อเสนอแนะการเพิ่มยอดขาย", "การประกาศรางวัลพนักงานดีเด่น"],
+    thai: "ข้อร้องทุกข์",
+    alternatives: ["คำชื่นชม", "ข้อเสนอแนะ", "รางวัลดีเด่น"],
     example: "The human resources panel investigated the formal grievance regarding unfair workplace discrimination.",
     exampleThai: "คณะกรรมการฝ่ายทรัพยากรบุคคลได้ตรวจสอบข้อร้องทุกข์เกี่ยวกับความเป็นธรรมอย่างเป็นทางการเรื่องการเลือกปฏิบัติ"
   },
@@ -1005,8 +1077,8 @@ export const jobsWorkVocab = [
     level: "B2",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "ระบบขั้นตอนที่ซับซ้อนล่าช้า",
-    alternatives: ["การตัดสินใจที่รวดเร็ว", "ความคล่องตัวขององค์กร", "การบริหารแบบโปร่งใส"],
+    thai: "ระบบราชการล่าช้า",
+    alternatives: ["ความคล่องตัว", "การตัดสินใจเร็ว", "ความโปร่งใส"],
     example: "Excessive corporate bureaucracy frustrates innovative employees and delays vital tech launches.",
     exampleThai: "ระบบขั้นตอนที่ซับซ้อนล่าช้าที่มากเกินไปสร้างความอึดอัดแก่พนักงานผู้มีความคิดสร้างสรรค์และทำให้โครงการเทคโนโลยีล่าช้า"
   },
@@ -1017,8 +1089,8 @@ export const jobsWorkVocab = [
     level: "B2",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "กระจายงานให้ผู้อื่นทำแทน",
-    alternatives: ["รวบอำนาจตัดสินใจคนเดียว", "ปฏิเสธความรับผิดชอบ", "ละเลยหน้าที่"],
+    thai: "มอบหมายงาน",
+    alternatives: ["รวบอำนาจ", "ปฏิเสธงาน", "ละเลยหน้าที่"],
     example: "Effective managers know how to delegate routine tasks so they can focus on long-term strategy.",
     exampleThai: "ผู้จัดการที่มีประสิทธิภาพย่อมรู้วิธีการกระจายงานให้ผู้อื่นทำแทนเพื่องานประจำ เพื่อตนเองจะได้มุ่งเน้นกลยุทธ์ระยะยาว"
   },
@@ -1029,8 +1101,8 @@ export const jobsWorkVocab = [
     level: "B2",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "ฉันทามติความเห็นพ้องต้องกัน",
-    alternatives: ["ความขัดแย้งรุนแรง", "การโต้เถียงไม่รู้จบ", "การใช้อำนาจเผด็จการ"],
+    thai: "ฉันทามติ",
+    alternatives: ["ความขัดแย้ง", "การโต้เถียง", "เผด็จการ"],
     example: "After lengthy discussions, the board reached a broad consensus on expanding into Asian markets.",
     exampleThai: "หลังจากการอภิปรายอย่างยาวนาน คณะกรรมการได้บรรลุฉันทามติความเห็นพ้องต้องกันในการขยายสู่ตลาดเอเชีย"
   },
@@ -1041,8 +1113,8 @@ export const jobsWorkVocab = [
     level: "B2",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "ความเชี่ยวชาญชำนาญการขั้นสูง",
-    alternatives: ["ความรู้ผิวเผินเบื้องต้น", "การคาดเดาอย่างไร้หลักการ", "ความไร้ประสบการณ์"],
+    thai: "ความเชี่ยวชาญ",
+    alternatives: ["ความรู้ผิวเผิน", "การคาดเดา", "ความอ่อนหัด"],
     example: "The engineering consultancy is recognized globally for its technical expertise in seismic design.",
     exampleThai: "บริษัทที่ปรึกษาด้านวิศวกรรมได้รับการยอมรับทั่วโลกในด้านความเชี่ยวชาญชำนาญการขั้นสูงในการออกแบบต้านแผ่นดินไหว"
   },
@@ -1053,8 +1125,8 @@ export const jobsWorkVocab = [
     level: "B2",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "ลำดับขั้นการบังคับบัญชา",
-    alternatives: ["ความเท่าเทียมกันทุกคน", "การไม่มีผู้นำ", "การรวมกลุ่มอิสระ"],
+    thai: "ลำดับขั้นอำนาจ",
+    alternatives: ["ความเท่าเทียม", "ไร้ผู้นำ", "กลุ่มอิสระ"],
     example: "Military organizations enforce a strict chain of command and rigid institutional hierarchy.",
     exampleThai: "องค์กรทางทหารบังคับใช้สายการบังคับบัญชาที่เคร่งครัดและลำดับขั้นการบังคับบัญชาของสถาบันที่ตายตัว"
   },
@@ -1065,8 +1137,8 @@ export const jobsWorkVocab = [
     level: "B2",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "ทาบทามดึงตัวผู้บริหารที่มีฝีมือ",
-    alternatives: ["ประกาศรับสมัครทั่วไป", "ปลดพนักงานออกจากตำแหน่ง", "ลดเงินเดือนผู้บริหาร"],
+    thai: "ทาบทามดึงตัว",
+    alternatives: ["รับสมัครทั่วไป", "ปลดพนักงาน", "ลดเงินเดือน"],
     example: "Recruiting specialists were hired to headhunt a seasoned chief financial officer from competitors.",
     exampleThai: "ผู้เชี่ยวชาญด้านการสรรหาบุคลากรได้รับการว่าจ้างเพื่อทาบทามดึงตัวผู้บริหารที่มีฝีมือในตำแหน่งประธานเจ้าหน้าที่ฝ่ายการเงินจากคู่แข่ง"
   },
@@ -1077,8 +1149,8 @@ export const jobsWorkVocab = [
     level: "B2",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "ประสานงานร่วมมือ",
-    alternatives: ["ขัดขวางการทำงาน","ทำงานแบบแยกส่วน","ตัดขาดการสื่อสาร"],
+    thai: "ประสานงาน",
+    alternatives: ["ขัดขวางงาน", "ทำแยกส่วน", "ตัดการติดต่อ"],
     example: "The project manager must coordinate with different departments to ensure timely delivery.",
     exampleThai: "ผู้จัดการโครงการต้องประสานงานร่วมมือกับแผนกต่างๆ เพื่อให้มั่นใจว่าจะส่งมอบงานได้ตรงเวลา"
   },
@@ -1090,7 +1162,7 @@ export const jobsWorkVocab = [
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
     thai: "อำนวยความสะดวก",
-    alternatives: ["สร้างอุปสรรคกีดขวาง","ทำให้ล่าช้าซับซ้อน","ปฏิเสธการช่วยเหลือ"],
+    alternatives: ["สร้างอุปสรรค", "ทำให้ล่าช้า", "ปฏิเสธช่วยเหลือ"],
     example: "Modern digital tools help facilitate communication between remote team members.",
     exampleThai: "เครื่องมือดิจิทัลสมัยใหม่ช่วยอำนวยความสะดวกในการสื่อสารระหว่างสมาชิกในทีมที่ทำงานจากระยะไกล"
   },
@@ -1101,8 +1173,8 @@ export const jobsWorkVocab = [
     level: "B2",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "การแจ้งเบาะแสการทุจริตในองค์กร",
-    alternatives: ["การปกปิดความผิด", "การสมรู้ร่วมคิด", "การทำลายหลักฐาน"],
+    thai: "แจ้งเบาะแสทุจริต",
+    alternatives: ["การปกปิดความผิด", "การสมรู้ร่วมคิด", "ทำลายหลักฐาน"],
     example: "Courageous whistleblowing by internal accountants revealed massive accounting fraud to federal regulators.",
     exampleThai: "การแจ้งเบาะแสการทุจริตในองค์กรอย่างกล้าหาญโดยนักบัญชีภายในได้เปิดเผยการทุจริตทางบัญชีครั้งใหญ่ต่อหน่วยงานกำกับดูแล"
   },
@@ -1113,8 +1185,8 @@ export const jobsWorkVocab = [
     level: "B2",
     category: "jobs-work",
     categoryLabel: "อาชีพ & การทำงาน",
-    thai: "การลาพักงานเพื่อทำวิจัยหรือศึกษาต่อ",
-    alternatives: ["การถูกพักงานลงโทษ", "การลาออกถาวร", "การลาป่วยเรื้อรัง"],
+    thai: "การลาพักศึกษาต่อ",
+    alternatives: ["การถูกพักงาน", "การลาออกถาวร", "การลาป่วย"],
     example: "Professor Davis took a one-year sabbatical in Florence to complete his research monograph.",
     exampleThai: "ศาสตราจารย์เดวิสได้รับอนุมัติการลาพักงานเพื่อทำวิจัยหรือศึกษาต่อเป็นเวลาหนึ่งปีในเมืองฟลอเรนซ์เพื่อเขียนตำราวิจัย"
   }

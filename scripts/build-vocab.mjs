@@ -57,6 +57,7 @@ const seenIds = new Set();
 const errors = [];
 const validLevels = ['A1', 'A2', 'B1', 'B2'];
 const hintCharRegex = /[,()\/]/;
+const MAX_THAI_LENGTH = 20;
 
 for (let i = 0; i < allItems.length; i++) {
   const item = allItems[i];
@@ -103,6 +104,8 @@ for (let i = 0; i < allItems.length; i++) {
     errors.push(`${ref}: Missing thai translation`);
   } else if (hintCharRegex.test(item.thai)) {
     errors.push(`${ref}: Thai translation contains hint characters (, / ( )): "${item.thai}"`);
+  } else if (item.thai.length > MAX_THAI_LENGTH) {
+    errors.push(`${ref}: Thai translation exceeds ${MAX_THAI_LENGTH} chars (${item.thai.length}): "${item.thai}"`);
   }
 
   // 8. Alternatives check
@@ -123,6 +126,8 @@ for (let i = 0; i < allItems.length; i++) {
         errors.push(`${ref}: Alternative is empty or not string`);
       } else if (hintCharRegex.test(alt)) {
         errors.push(`${ref}: Alternative contains hint characters: "${alt}"`);
+      } else if (alt.length > MAX_THAI_LENGTH) {
+        errors.push(`${ref}: Alternative exceeds ${MAX_THAI_LENGTH} chars (${alt.length}): "${alt}"`);
       }
     }
   }
