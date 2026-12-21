@@ -13,6 +13,7 @@ import { readTier } from '../lib/queries.js';
 import { isLevelAllowed, getClearedLevels } from '../lib/user-profile.js';
 import { STAGE_ITEM_TYPES } from '../lib/stage-form.js';
 import { attachUiSounds } from '../lib/ui-sound.js';
+import { bindTextSizeToggleBtn } from '../lib/text-size.js';
 import { getGrammarNote } from '../lib/grammar-notes.js';
 import { calculateStageClearCoins } from '../lib/cafe-meta.js';
 import { recordStreakActivity, addCoinsCapped } from '../lib/streak.js';
@@ -21,6 +22,7 @@ import { recordDailyGoalActivity } from '../lib/daily-goal.js';
 
 const base = import.meta.env.BASE_URL;
 attachUiSounds();
+bindTextSizeToggleBtn(document.getElementById('btn-text-size'));
 const searchParams = new URLSearchParams(window.location.search);
 const stageId = searchParams.get('stage');
 const fromAdmin = searchParams.get('from') === 'admin';

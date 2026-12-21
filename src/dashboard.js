@@ -11,6 +11,7 @@ import {
 import { getFrameKey, getTitleLabel, normalizeCafeState, getDailyOrdersStatus } from './lib/cafe-meta.js';
 import { getDisplayStreak } from './lib/streak.js';
 import { attachUiSounds, triggerMascotReaction } from './lib/ui-sound.js';
+import { bindTextSizeToggleBtn } from './lib/text-size.js';
 import { calculateStudentOverview } from './lib/student-analytics.js';
 import { getDailyGoalProgress } from './lib/daily-goal.js';
 import { fetchStages } from './lib/stage-io.js';
@@ -37,6 +38,7 @@ const userPillLink = document.getElementById('user-pill-link');
 if (userPillLink) userPillLink.href = `${base}profile.html`;
 
 attachUiSounds();
+bindTextSizeToggleBtn(document.getElementById('btn-text-size'));
 
 const MASCOT_TIPS = [
   'วันนี้ลองเก็บดาวเพิ่มอีกสักด่านไหม? 🌟',
@@ -264,6 +266,26 @@ function renderDailyGoalAndCta({ uid, userDoc, submissions = [], stages = [], st
       cafeBonusLink.hidden = false;
     } else {
       cafeBonusLink.hidden = true;
+    }
+  }
+
+  const guidedStep1Link = document.getElementById('guided-step-1-link');
+  const guidedStep1Desc = document.getElementById('guided-step-1-desc');
+  const guidedStep2Link = document.getElementById('guided-step-2-link');
+  const guidedStep3Link = document.getElementById('guided-step-3-link');
+  if (guidedStep2Link) guidedStep2Link.href = `${base}vocab/cafe.html`;
+  if (guidedStep3Link) guidedStep3Link.href = `${base}vocab/index.html`;
+  if (guidedStep1Link) {
+    if (nextStage) {
+      guidedStep1Link.href = `${base}learn/play.html?stage=${encodeURIComponent(nextStage.stage.id)}`;
+      if (guidedStep1Desc) {
+        guidedStep1Desc.textContent = `ต่อด่าน ${nextStage.stage.title || nextStage.level} (${nextStage.level}) ได้เลย`;
+      }
+    } else {
+      guidedStep1Link.href = `${base}learn/index.html`;
+      if (guidedStep1Desc) {
+        guidedStep1Desc.textContent = 'ฝึกทำโจทย์สั้นๆ สะสมดาวปลดล็อกด่าน';
+      }
     }
   }
 }

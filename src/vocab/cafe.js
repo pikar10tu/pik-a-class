@@ -129,7 +129,13 @@ const btnQuitShift = document.getElementById('btn-quit-shift');
 const btnPauseShift = document.getElementById('btn-pause-shift');
 const btnShiftMute = document.getElementById('btn-shift-mute');
 const btnResumeShift = document.getElementById('btn-resume-shift');
+const btnReplayCoach = document.getElementById('btn-replay-coach');
 const btnPauseQuit = document.getElementById('btn-pause-quit');
+const dashCoachBar = document.getElementById('dash-coach-bar');
+const dashCoachStep = document.getElementById('dash-coach-step');
+const dashCoachText = document.getElementById('dash-coach-text');
+const btnCoachNext = document.getElementById('btn-coach-next');
+const dashBaristaRow = document.getElementById('dash-barista-row');
 const dashPauseOverlay = document.getElementById('dash-pause-overlay');
 const pauseOverlayIcon = document.getElementById('pause-overlay-icon');
 const pauseOverlayTitle = document.getElementById('pause-overlay-title');
@@ -204,6 +210,7 @@ let lastPlayedMode = 'campaign';
 let nextSummaryTarget = null;
 let seasonNoticeText = '';
 let lastQueueKey = '';
+let coachStep = 0;
 let activeShopTab = 'upgrade';
 let hasLocalMetaMutation = false;
 let metaActionBusy = false;
@@ -1398,7 +1405,57 @@ function handleDishInteract(btn) {
   }
 }
 
+function hideCoachMark(resume = false) {
+  coachStep = 0;
+  if (dashCoachBar) dashCoachBar.hidden = true;
+  dashBaristaRow?.classList.remove('coach-highlight');
+  dishesContainer?.classList.remove('coach-highlight');
+  if (resume && session?.state === 'playing' && session.paused) {
+    setPaused(session, false);
+    if (!soundMuted) bgmPlayer.start(isRushHour(session));
+  }
+}
+
+function showCoachStep(step) {
+  if (!dashCoachBar || !session || session.state !== 'playing') return;
+  coachStep = step;
+  setPaused(session, true);
+  bgmPlayer.stop();
+  if (dashPauseOverlay) dashPauseOverlay.hidden = true;
+
+  dashBaristaRow?.classList.toggle('coach-highlight', step === 1);
+  dishesContainer?.classList.toggle('coach-highlight', step === 2);
+
+  if (step === 1) {
+    if (dashCoachStep) dashCoachStep.textContent = 'วิธีเล่น 1/2';
+    if (dashCoachText) {
+      dashCoachText.textContent = '👀 อ่านคำศัพท์ภาษาอังกฤษที่ลูกค้าสั่งตรงนี้ (กด 🔊 ฟังเสียงได้ด้วยนะ)';
+    }
+    if (btnCoachNext) btnCoachNext.textContent = 'ถัดไป →';
+  } else {
+    if (dashCoachStep) dashCoachStep.textContent = 'วิธีเล่น 2/2';
+    if (dashCoachText) {
+      dashCoachText.textContent = '🍽️ แตะคำแปลภาษาไทยที่ถูกต้องเพื่อเสิร์ฟและรับเหรียญทิปทันที!';
+    }
+    if (btnCoachNext) btnCoachNext.textContent = 'เข้าใจแล้ว เริ่มเลย! 🚀';
+  }
+
+  dashCoachBar.hidden = false;
+  requestAnimationFrame(() => btnCoachNext?.focus());
+}
+
+function maybeStartFirstTimeCoach() {
+  try {
+    if (localStorage.getItem('pik_cafe_coach_seen') === '1') return false;
+  } catch {
+    return false;
+  }
+  showCoachStep(1);
+  return true;
+}
+
 function cleanupShift() {
+  hideCoachMark(false);
   clearInterval(tickInterval);
   tickInterval = null;
   bgmPlayer.stop();
@@ -1549,6 +1606,19 @@ function setupEvents() {
   btnPauseShift?.addEventListener('click', () => pauseShift('pause'));
   btnQuitShift?.addEventListener('click', () => pauseShift('quit'));
   btnResumeShift?.addEventListener('click', resumeShift);
+  btnReplayCoach?.addEventListener('click', () => {
+    showCoachStep(1);
+  });
+  btnCoachNext?.addEventListener('click', () => {
+    if (coachStep === 1) {
+      showCoachStep(2);
+    } else {
+      try {
+        localStorage.setItem('pik_cafe_coach_seen', '1');
+      } catch {}
+      hideCoachMark(true);
+    }
+  });
   btnPauseQuit?.addEventListener('click', () => {
     if (session?.mode === 'endless' && session.servedOrders > 0) {
       finishEndlessShift(session);
@@ -1774,7 +1844,8 @@ function startShiftWithSession(newSession) {
   renderDoorwayQueue(true);
   patchDashTables();
   renderServingDock(true);
-  if (!soundMuted) {
+  const showingCoach = maybeStartFirstTimeCoach();
+  if (!soundMuted && !showingCoach) {
     playDoorBellSound();
     bgmPlayer.start(false);
   }

@@ -2803,3 +2803,56 @@ body.dash-playing .dash-page {
     animation: none !important;
   }
 }
+
+/* First-Time 2-Step Interactive Coach Mark */
+.dash-coach-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  border: 2px solid #3b82f6;
+  border-radius: 16px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.18);
+}
+
+.dash-coach-copy {
+  flex: 1;
+  min-width: 190px;
+}
+
+.dash-coach-step {
+  display: inline-block;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 3px;
+}
+
+.dash-coach-text {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  line-height: 1.4;
+}
+
+.dash-coach-btn {
+  min-height: 44px;
+  padding: 8px 16px;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.coach-highlight {
+  outline: 3px solid #3b82f6;
+  outline-offset: 4px;
+  border-radius: 16px;
+  box-shadow: 0 0 0 6px rgba(59, 130, 246, 0.22);
+}

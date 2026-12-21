@@ -159,6 +159,9 @@
               <button type="button" id="btn-resume-shift" class="btn-cafe-hero pause-resume-btn">
                 ▶️ เปิดร้านเล่นต่อ
               </button>
+              <button type="button" id="btn-replay-coach" class="chip-btn pause-quit-btn">
+                ❓ ดูวิธีเล่นสั้นๆ (2 ขั้นตอน)
+              </button>
               <button type="button" id="btn-pause-quit" class="chip-btn pause-quit-btn">
                 ✕ ออกจากรอบนี้
               </button>
@@ -172,7 +175,16 @@
 
         <!-- Barista Serving Dock -->
         <div class="dash-serving-dock">
-          <div class="dash-barista-row">
+          <!-- First-Time 2-Step Interactive Coach Mark -->
+          <div id="dash-coach-bar" class="dash-coach-bar" role="status" aria-live="polite" hidden>
+            <div class="dash-coach-copy">
+              <span id="dash-coach-step" class="dash-coach-step">วิธีเล่น 1/2</span>
+              <p id="dash-coach-text" class="dash-coach-text">ดูคำศัพท์ที่ลูกค้าสั่งด้านล่างนี้ (กด 🔊 ฟังเสียงได้ด้วยนะ)</p>
+            </div>
+            <button type="button" id="btn-coach-next" class="btn-chunky dash-coach-btn">ถัดไป →</button>
+          </div>
+
+          <div id="dash-barista-row" class="dash-barista-row">
             <img id="dash-barista-img" class="dash-barista-img" src="../avatars/avatar-8.webp" width="44" height="44" alt="บาริสต้าน้องหยก" onerror="this.onerror=null; this.src='../avatars/avatar-8.png';" />
             <div class="dash-active-order-info">
               <div class="dash-active-meta">

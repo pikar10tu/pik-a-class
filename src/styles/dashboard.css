@@ -514,3 +514,90 @@
   border-bottom-color: #581c87;
   color: #ffffff;
 }
+
+/* 2b. Guided 1-2-3 Daily Path (Kid & Adult Friendly) */
+.guided-path-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.guided-steps-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 640px) {
+  .guided-steps-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.guided-step-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-bottom-width: 4px;
+  text-decoration: none;
+  color: var(--color-text);
+  box-shadow: var(--shadow-xs);
+  transition: transform 0.14s ease, border-color 0.14s ease;
+  min-height: 88px;
+}
+
+.guided-step-card:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .guided-step-card:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.guided-step-card.step-1 {
+  background: linear-gradient(155deg, #ffffff 0%, #f0fdf4 100%);
+  border-color: #86efac;
+  border-bottom-color: #22c55e;
+}
+
+.guided-step-card.step-2 {
+  background: linear-gradient(155deg, #ffffff 0%, #fff7ed 100%);
+  border-color: #fdba74;
+  border-bottom-color: #ea580c;
+}
+
+.guided-step-card.step-3 {
+  background: linear-gradient(155deg, #ffffff 0%, #f5f3ff 100%);
+  border-color: #c4b5fd;
+  border-bottom-color: #7c3aed;
+}
+
+.guided-step-num {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.08);
+  color: #334155;
+}
+
+.guided-step-title {
+  font-size: 0.975rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.guided-step-desc {
+  font-size: 0.8125rem;
+  color: #475569;
+  line-height: 1.4;
+}

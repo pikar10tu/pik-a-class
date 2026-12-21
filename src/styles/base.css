@@ -2452,3 +2452,93 @@ dialog::backdrop {
   gap: 8px;
   flex-wrap: wrap;
 }
+
+/* ==========================================================================
+   Safe Reading Text-Size Scaling (Normal / Large / XLarge)
+   Scales reading & interactive prompt typography cleanly without breaking
+   fixed headers, bottom navigation, or causing horizontal overflow on 360px.
+   ========================================================================== */
+
+.btn-text-size-pill {
+  min-height: 40px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1.5px solid var(--color-border-strong, #cbd5e1);
+  background: #ffffff;
+  color: var(--color-text, #0f172a);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-text-size-pill[data-size="large"],
+.btn-text-size-pill[data-size="xlarge"] {
+  background: #eff6ff;
+  border-color: #60a5fa;
+  color: #1d4ed8;
+}
+
+:root[data-text-size="large"] {
+  --reading-scale: 1.12;
+}
+
+:root[data-text-size="xlarge"] {
+  --reading-scale: 1.24;
+}
+
+:root[data-text-size="large"] .play-question-prompt,
+:root[data-text-size="large"] .answer-card,
+:root[data-text-size="large"] .play-verdict-text,
+:root[data-text-size="large"] .play-mascot-speech,
+:root[data-text-size="large"] .word-chip,
+:root[data-text-size="large"] .note-text,
+:root[data-text-size="large"] .dash-active-word,
+:root[data-text-size="large"] .dish-btn,
+:root[data-text-size="large"] .table-order-word,
+:root[data-text-size="large"] .story-text,
+:root[data-text-size="large"] .dashboard-card p,
+:root[data-text-size="large"] .guided-step-desc,
+:root[data-text-size="large"] .vocab-word-en,
+:root[data-text-size="large"] .vocab-word-th,
+:root[data-text-size="large"] .vocab-example-en,
+:root[data-text-size="large"] .vocab-example-th {
+  font-size: 1.12em;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+:root[data-text-size="xlarge"] .play-question-prompt,
+:root[data-text-size="xlarge"] .answer-card,
+:root[data-text-size="xlarge"] .play-verdict-text,
+:root[data-text-size="xlarge"] .play-mascot-speech,
+:root[data-text-size="xlarge"] .word-chip,
+:root[data-text-size="xlarge"] .note-text,
+:root[data-text-size="xlarge"] .dash-active-word,
+:root[data-text-size="xlarge"] .dish-btn,
+:root[data-text-size="xlarge"] .table-order-word,
+:root[data-text-size="xlarge"] .story-text,
+:root[data-text-size="xlarge"] .dashboard-card p,
+:root[data-text-size="xlarge"] .guided-step-desc,
+:root[data-text-size="xlarge"] .vocab-word-en,
+:root[data-text-size="xlarge"] .vocab-word-th,
+:root[data-text-size="xlarge"] .vocab-example-en,
+:root[data-text-size="xlarge"] .vocab-example-th {
+  font-size: 1.24em;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+/* Keep dish buttons & answer cards comfortably padded when text grows */
+:root[data-text-size="large"] .dish-btn,
+:root[data-text-size="xlarge"] .dish-btn,
+:root[data-text-size="large"] .answer-card,
+:root[data-text-size="xlarge"] .answer-card {
+  height: auto;
+  white-space: normal;
+}

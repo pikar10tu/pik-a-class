@@ -28,6 +28,7 @@ import {
 import { readCache, writeCache, isSameData } from './lib/local-cache.js';
 import { patchSessionUserDoc } from './lib/cache-writes.js';
 import { attachUiSounds } from './lib/ui-sound.js';
+import { loadTextSize, saveTextSize, applyTextSize } from './lib/text-size.js';
 import { showPageError } from './lib/page-error.js';
 import {
   getFavoriteIds,
@@ -42,6 +43,30 @@ const backLink = document.getElementById('back-link');
 if (backLink) backLink.href = `${base}dashboard.html`;
 
 attachUiSounds();
+
+const textSizeButtons = document.querySelectorAll('[data-text-size-opt]');
+function renderTextSizeOptions(activeSize) {
+  textSizeButtons.forEach((btn) => {
+    const isActive = btn.dataset.textSizeOpt === activeSize;
+    btn.classList.toggle('is-active', isActive);
+    btn.setAttribute('aria-pressed', String(isActive));
+  });
+}
+if (textSizeButtons.length > 0) {
+  let storage = null;
+  try {
+    storage = window.localStorage;
+  } catch {}
+  renderTextSizeOptions(loadTextSize(storage));
+  textSizeButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = btn.dataset.textSizeOpt || 'normal';
+      saveTextSize(storage, next);
+      applyTextSize(next);
+      renderTextSizeOptions(next);
+    });
+  });
+}
 
 let currentUid = null;
 let currentUserDoc = null;

@@ -2,6 +2,7 @@ import { playButtonSound, playMascotSound } from './answer-audio.js';
 import { loadMuted } from './sound-prefs.js';
 import { initPwaUpdate, initInstantNavigation } from './pwa-update.js';
 import { initBottomNav } from './bottom-nav.js';
+import { initTextSize } from './text-size.js';
 
 const attachedDocs = new WeakSet();
 
@@ -38,6 +39,7 @@ export function attachUiSounds() {
   initPwaUpdate();
   initInstantNavigation();
   initBottomNav();
+  initTextSize();
 
   if (attachedDocs.has(document)) return;
   attachedDocs.add(document);
