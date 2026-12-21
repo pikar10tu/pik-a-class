@@ -7,6 +7,7 @@ import {
   SEASON_IDS,
   DAYS_PER_SEASON,
   MAX_STARS_PER_SEASON,
+  ENDLESS_WAVE_SIZE,
   CAFE_UPGRADES,
   CAMPAIGN_CHAPTERS,
   CAMPAIGN_DAYS,
@@ -25,6 +26,7 @@ import {
   buyUpgrade,
   createDashSession,
   setPaused,
+  finishEndlessShift,
   isRushHour,
   selectTable,
   serveSelectedTable,
@@ -89,6 +91,8 @@ const seasonBannerTitle = document.getElementById('season-banner-title');
 const seasonBannerSub = document.getElementById('season-banner-sub');
 const campaignMapContainer = document.getElementById('campaign-map-container');
 const btnQuickPlayDay = document.getElementById('btn-quick-play-day');
+const btnEndlessShift = document.getElementById('btn-endless-shift');
+const endlessBestPill = document.getElementById('endless-best-pill');
 
 // Lobby Tabs
 const tabBtnMap = document.getElementById('tab-btn-map');
@@ -141,6 +145,8 @@ const goalMark1 = document.getElementById('goal-mark-1');
 const goalMark2 = document.getElementById('goal-mark-2');
 const goalMark3 = document.getElementById('goal-mark-3');
 const hudRushHour = document.getElementById('hud-rush-hour');
+const cafeStageBox = document.getElementById('cafe-stage-box');
+const dashQueueSlots = document.getElementById('dash-queue-slots');
 const dashTablesGrid = document.getElementById('dash-tables-grid');
 const dashBaristaImg = document.getElementById('dash-barista-img');
 const dashActiveTableLabel = document.getElementById('dash-active-table-label');
@@ -194,8 +200,10 @@ let nextPlayableSeasonId = 'A1';
 let nextPlayableDayNumber = 1;
 let lastPlayedSeasonId = 'A1';
 let lastPlayedDay = 1;
+let lastPlayedMode = 'campaign';
 let nextSummaryTarget = null;
 let seasonNoticeText = '';
+let lastQueueKey = '';
 let activeShopTab = 'upgrade';
 let hasLocalMetaMutation = false;
 let metaActionBusy = false;
@@ -432,6 +440,17 @@ function renderCafeMetaUI() {
 
   const unlockedCount = ALL_CUSTOMERS.filter((c) => (cafeState.album[c.id] || 0) > 0).length;
   if (lobbyAlbumCount) lobbyAlbumCount.textContent = `${unlockedCount}/${ALL_CUSTOMERS.length}`;
+
+  if (endlessBestPill) {
+    let bestDishes = 0;
+    try {
+      bestDishes = parseInt(localStorage.getItem('pik_cafe_endless_best') || '0', 10) || 0;
+    } catch {}
+    endlessBestPill.textContent =
+      bestDishes > 0
+        ? `🏆 สถิติสูงสุด ${bestDishes} จาน · ❤️❤️❤️ ใช้ศัพท์รอบ ${selectedSeasonId}`
+        : `❤️❤️❤️ เสิร์ฟเพลินๆ เก็บเหรียญได้ตลอด (รอบ ${selectedSeasonId})`;
+  }
 
   renderSeasonSelector();
   renderDailyOrders();
@@ -1280,6 +1299,62 @@ function spawnFlyingCoins(count, fromEl, toEl) {
   }
 }
 
+function spawnServeHeartBurst(targetEl, isVip = false) {
+  if (prefersReducedMotion() || !targetEl || typeof targetEl.getBoundingClientRect !== 'function') return;
+  const rect = targetEl.getBoundingClientRect();
+  if (!rect.width) return;
+
+  const symbols = isVip ? ['🌟', '💖', '✨'] : ['💖', '✨'];
+  symbols.forEach((sym, i) => {
+    const el = document.createElement('span');
+    el.className = 'serve-heart-burst';
+    el.textContent = sym;
+    document.body.appendChild(el);
+    const startX = rect.left + rect.width / 2 + (i - (symbols.length - 1) / 2) * 20;
+    const startY = rect.top + rect.height * 0.35;
+    if (typeof el.animate === 'function') {
+      const anim = el.animate(
+        [
+          { transform: `translate(${startX - 10}px, ${startY}px) scale(0.6)`, opacity: 0.95 },
+          { transform: `translate(${startX - 10}px, ${startY - 42}px) scale(1.15)`, opacity: 0 },
+        ],
+        { duration: 520, delay: i * 65, easing: 'ease-out', fill: 'forwards' },
+      );
+      anim.onfinish = () => el.remove();
+    } else {
+      el.remove();
+    }
+  });
+}
+
+function renderDoorwayQueue(force = false) {
+  if (!dashQueueSlots || !session?.queue) return;
+  const key = session.queue.map((q) => q.uid).join(',');
+  if (!force && key === lastQueueKey) return;
+  lastQueueKey = key;
+
+  dashQueueSlots.replaceChildren();
+  session.queue.forEach((entry, idx) => {
+    const slot = document.createElement('span');
+    const isVip = Boolean(entry.customer?.isVip);
+    slot.className = `queue-slot${isVip ? ' vip' : ''}${idx === session.queue.length - 1 ? ' queue-pop' : ''}`;
+    slot.title = isVip ? `VIP ${entry.customer.name} รอคิวอยู่!` : `${entry.customer?.name || 'ลูกค้า'} รอคิว`;
+
+    const emoji = document.createElement('span');
+    emoji.textContent = entry.customer?.emoji || '🐱';
+    slot.appendChild(emoji);
+
+    if (isVip) {
+      const tag = document.createElement('span');
+      tag.className = 'queue-slot-tag';
+      tag.textContent = 'VIP';
+      slot.appendChild(tag);
+    }
+
+    dashQueueSlots.appendChild(slot);
+  });
+}
+
 function handleDishInteract(btn) {
   if (!session || session.state !== 'playing' || session.paused) return;
   if (!btn || btn.disabled || btn.hidden) return;
@@ -1300,12 +1375,14 @@ function handleDishInteract(btn) {
     playSoundIfUnmuted(playCashRegisterSound);
     bounceBarista();
     spawnFlyingDish(servedMenuIcon, dashBaristaImg, servedTableCard);
+    spawnServeHeartBurst(servedTableCard, res.isVip);
     spawnFlyingCoins(res.isVip ? 5 : 3, servedTableCard, hudCoinsCollected);
     const comboText = res.comboBonus > 0 ? ` (+${res.comboBonus} คอมโบ)` : '';
+    const waveText = res.waveUp ? ` 🎉 WAVE ${res.wave}!` : '';
     triggerCoinPop(
       res.isVip
-        ? `🌟 เสิร์ฟ VIP! รับทิป +${res.tipAmount} 🪙`
-        : `รับทิป +${res.tipAmount} 🪙${comboText}`,
+        ? `🌟 เสิร์ฟ VIP! รับทิป +${res.tipAmount} 🪙${waveText}`
+        : `รับทิป +${res.tipAmount} 🪙${comboText}${waveText}`,
     );
     if (dashWrongHint) dashWrongHint.hidden = true;
     renderDashHUD();
@@ -1345,21 +1422,32 @@ function pauseShift(mode = 'pause') {
   }
 
   const isQuitMode = mode === 'quit';
-  if (pauseOverlayIcon) pauseOverlayIcon.textContent = isQuitMode ? '🚪' : '⏸️';
+  const isEndless = session.mode === 'endless';
+  if (pauseOverlayIcon) pauseOverlayIcon.textContent = isQuitMode ? (isEndless ? '💰' : '🚪') : '⏸️';
   if (pauseOverlayTitle) {
-    pauseOverlayTitle.textContent = isQuitMode ? 'ยืนยันออกจากรอบนี้?' : 'พักร้านชั่วคราว';
+    pauseOverlayTitle.textContent = isQuitMode
+      ? isEndless
+        ? 'ปิดร้านและรับเหรียญเลยไหม?'
+        : 'ยืนยันออกจากรอบนี้?'
+      : 'พักร้านชั่วคราว';
   }
   if (pauseOverlayDesc) {
     pauseOverlayDesc.textContent = isQuitMode
-      ? 'หากออกตอนนี้ ยอดขายและดาวในรอบนี้จะยังไม่ถูกบันทึกนะ'
+      ? isEndless
+        ? `ตอนนี้เก็บได้ ${session.coinsCollected} 🪙 (${session.servedOrders} จาน) กดปิดร้านเพื่อรับเหรียญทั้งหมดได้ทันที!`
+        : 'หากออกตอนนี้ ยอดขายและดาวในรอบนี้จะยังไม่ถูกบันทึกนะ'
       : 'เวลานับถอยหลังและอารมณ์ลูกค้าหยุดไว้ให้แล้วครับ';
   }
   if (btnResumeShift) {
     btnResumeShift.textContent = isQuitMode ? '▶️ เล่นต่อ' : '▶️ เปิดร้านเล่นต่อ';
   }
   if (btnPauseQuit) {
-    btnPauseQuit.textContent = isQuitMode ? '✕ ยืนยันออกจากรอบนี้' : '✕ ออกจากรอบนี้';
-    btnPauseQuit.classList.toggle('is-danger', isQuitMode);
+    btnPauseQuit.textContent = isEndless
+      ? '💰 ปิดร้านรับเหรียญเลย'
+      : isQuitMode
+        ? '✕ ยืนยันออกจากรอบนี้'
+        : '✕ ออกจากรอบนี้';
+    btnPauseQuit.classList.toggle('is-danger', isQuitMode && !isEndless);
   }
 
   if (dashPauseOverlay) {
@@ -1397,6 +1485,10 @@ function setupEvents() {
     renderSeasonSelector();
     renderCampaignMap();
     openDayStory(nextPlayableDayNumber, nextPlayableSeasonId);
+  });
+
+  btnEndlessShift?.addEventListener('click', () => {
+    startEndlessShift(selectedSeasonId);
   });
 
   btnOpenShop?.addEventListener('click', openShopModal);
@@ -1457,7 +1549,14 @@ function setupEvents() {
   btnPauseShift?.addEventListener('click', () => pauseShift('pause'));
   btnQuitShift?.addEventListener('click', () => pauseShift('quit'));
   btnResumeShift?.addEventListener('click', resumeShift);
-  btnPauseQuit?.addEventListener('click', quitShiftToLobby);
+  btnPauseQuit?.addEventListener('click', () => {
+    if (session?.mode === 'endless' && session.servedOrders > 0) {
+      finishEndlessShift(session);
+      finishDayShift();
+      return;
+    }
+    quitShiftToLobby();
+  });
 
   btnShiftMute?.addEventListener('click', () => {
     soundMuted = !soundMuted;
@@ -1488,7 +1587,11 @@ function setupEvents() {
   });
 
   btnReplay?.addEventListener('click', () => {
-    startDayShift(lastPlayedDay, lastPlayedSeasonId);
+    if (lastPlayedMode === 'endless') {
+      startEndlessShift(lastPlayedSeasonId);
+    } else {
+      startDayShift(lastPlayedDay, lastPlayedSeasonId);
+    }
   });
 
   btnBackMap?.addEventListener('click', () => {
@@ -1643,39 +1746,32 @@ function buildSmartWordPool(seasonId) {
   return merged;
 }
 
-function startDayShift(dayNumber, seasonId = selectedSeasonId) {
-  if (!isDayUnlocked(dayNumber, cafeCampaign, seasonId)) {
-    return;
-  }
-
-  const wordPool = buildSmartWordPool(seasonId);
-  if (wordPool.length === 0) return;
-
-  cleanupShift();
-  lastPlayedDay = dayNumber;
-  lastPlayedSeasonId = seasonId;
-  session = createDashSession({
-    dayNumber,
-    seasonId,
-    wordPool,
-    upgrades: cafeUpgrades,
-  });
+function startShiftWithSession(newSession) {
+  session = newSession;
   lastSpokenKey = '';
+  lastQueueKey = '';
 
   document.body.classList.add('dash-playing');
   lobbyScreen.hidden = true;
   summaryScreen.hidden = true;
   gameStageScreen.hidden = false;
 
-  const [g1, g2, g3] = session.goals;
-  if (goalMark1) goalMark1.style.left = `${Math.min(95, Math.round((g1 / g3) * 100))}%`;
-  if (goalMark2) goalMark2.style.left = `${Math.min(96, Math.round((g2 / g3) * 100))}%`;
-  if (goalMark3) goalMark3.style.left = '98%';
+  const isEndless = session.mode === 'endless';
+  if (goalMark1) goalMark1.hidden = isEndless;
+  if (goalMark2) goalMark2.hidden = isEndless;
+  if (goalMark3) goalMark3.hidden = isEndless;
+  if (!isEndless) {
+    const [g1, g2, g3] = session.goals;
+    if (goalMark1) goalMark1.style.left = `${Math.min(95, Math.round((g1 / g3) * 100))}%`;
+    if (goalMark2) goalMark2.style.left = `${Math.min(96, Math.round((g2 / g3) * 100))}%`;
+    if (goalMark3) goalMark3.style.left = '98%';
+  }
 
   initDashTables(session.tables.length);
   initDishButtons();
   renderShiftMuteButton();
   renderDashHUD();
+  renderDoorwayQueue(true);
   patchDashTables();
   renderServingDock(true);
   if (!soundMuted) {
@@ -1711,6 +1807,7 @@ function startDayShift(dayNumber, seasonId = selectedSeasonId) {
     }
 
     renderDashHUD();
+    renderDoorwayQueue();
     patchDashTables();
 
     const nextWord = session.tables[session.selectedTable]?.word?.id || '';
@@ -1720,17 +1817,69 @@ function startDayShift(dayNumber, seasonId = selectedSeasonId) {
   }, STEP_MS);
 }
 
+function startDayShift(dayNumber, seasonId = selectedSeasonId) {
+  if (!isDayUnlocked(dayNumber, cafeCampaign, seasonId)) {
+    return;
+  }
+
+  const wordPool = buildSmartWordPool(seasonId);
+  if (wordPool.length === 0) return;
+
+  cleanupShift();
+  lastPlayedMode = 'campaign';
+  lastPlayedDay = dayNumber;
+  lastPlayedSeasonId = seasonId;
+  startShiftWithSession(
+    createDashSession({
+      mode: 'campaign',
+      dayNumber,
+      seasonId,
+      wordPool,
+      upgrades: cafeUpgrades,
+    }),
+  );
+}
+
+function startEndlessShift(seasonId = selectedSeasonId) {
+  const safeSeason = isSeasonUnlocked(seasonId, cafeCampaign) ? seasonId : 'A1';
+  const wordPool = buildSmartWordPool(safeSeason);
+  if (wordPool.length === 0) return;
+
+  cleanupShift();
+  lastPlayedMode = 'endless';
+  lastPlayedSeasonId = safeSeason;
+  startShiftWithSession(
+    createDashSession({
+      mode: 'endless',
+      seasonId: safeSeason,
+      wordPool,
+      upgrades: cafeUpgrades,
+    }),
+  );
+}
+
 function renderDashHUD() {
   if (!session) return;
+  const isEndless = session.mode === 'endless';
   const rush = isRushHour(session);
 
-  if (hudDayPill) hudDayPill.textContent = `${session.season.icon} ${session.season.id} · Day ${session.dayConfig.day}`;
+  if (hudDayPill) {
+    hudDayPill.textContent = isEndless
+      ? `♾️ ${session.season.id} · Wave ${session.wave}`
+      : `${session.season.icon} ${session.season.id} · Day ${session.dayConfig.day}`;
+  }
   if (hudClock) {
-    hudClock.textContent = formatClock(session.remainingMs);
-    hudClock.classList.toggle('urgent', rush);
+    if (isEndless) {
+      hudClock.textContent = '❤️'.repeat(session.lives) + '🤍'.repeat(Math.max(0, session.maxLives - session.lives));
+      hudClock.classList.toggle('urgent', session.lives <= 1);
+    } else {
+      hudClock.textContent = formatClock(session.remainingMs);
+      hudClock.classList.toggle('urgent', rush);
+    }
   }
   if (hudRushHour) hudRushHour.hidden = !rush;
   if (dashGoalCard) dashGoalCard.classList.toggle('rush', rush);
+  if (cafeStageBox) cafeStageBox.classList.toggle('rush', rush);
 
   if (hudStreak) {
     if (session.streak >= 6) {
@@ -1745,16 +1894,22 @@ function renderDashHUD() {
     }
   }
 
-  const [g1, g2, g3] = session.goals;
   const coins = session.coinsCollected;
-  if (hudCoinsCollected) hudCoinsCollected.textContent = `${coins} / ${g3}`;
-
-  const starsNow = coins >= g3 ? 3 : coins >= g2 ? 2 : coins >= g1 ? 1 : 0;
-  if (hudGoalStars) hudGoalStars.textContent = '⭐'.repeat(starsNow) + '☆'.repeat(3 - starsNow);
-  if (hudGoalFill) hudGoalFill.style.width = `${Math.min(100, Math.round((coins / g3) * 100))}%`;
-  if (goalMark1) goalMark1.classList.toggle('reached', coins >= g1);
-  if (goalMark2) goalMark2.classList.toggle('reached', coins >= g2);
-  if (goalMark3) goalMark3.classList.toggle('reached', coins >= g3);
+  if (isEndless) {
+    const inWave = session.servedOrders % ENDLESS_WAVE_SIZE;
+    if (hudCoinsCollected) hudCoinsCollected.textContent = `${coins} (เสิร์ฟ ${session.servedOrders} จาน)`;
+    if (hudGoalStars) hudGoalStars.textContent = `Wave ${session.wave} (${inWave}/${ENDLESS_WAVE_SIZE})`;
+    if (hudGoalFill) hudGoalFill.style.width = `${Math.round((inWave / ENDLESS_WAVE_SIZE) * 100)}%`;
+  } else {
+    const [g1, g2, g3] = session.goals;
+    if (hudCoinsCollected) hudCoinsCollected.textContent = `${coins} / ${g3}`;
+    const starsNow = coins >= g3 ? 3 : coins >= g2 ? 2 : coins >= g1 ? 1 : 0;
+    if (hudGoalStars) hudGoalStars.textContent = '⭐'.repeat(starsNow) + '☆'.repeat(3 - starsNow);
+    if (hudGoalFill) hudGoalFill.style.width = `${Math.min(100, Math.round((coins / g3) * 100))}%`;
+    if (goalMark1) goalMark1.classList.toggle('reached', coins >= g1);
+    if (goalMark2) goalMark2.classList.toggle('reached', coins >= g2);
+    if (goalMark3) goalMark3.classList.toggle('reached', coins >= g3);
+  }
 }
 
 function renderServingDock(shouldSpeak = false) {
@@ -1806,11 +1961,12 @@ async function finishDayShift() {
   cleanupShift();
 
   const summary = getDashSummary(session);
+  const isEndless = summary.mode === 'endless';
   const sId = summary.seasonId;
-  const prevBestStars = cafeCampaign[sId]?.[summary.dayId] || 0;
-  const nextSeasonId = getNextSeasonId(sId);
+  const prevBestStars = isEndless ? 0 : cafeCampaign[sId]?.[summary.dayId] || 0;
+  const nextSeasonId = isEndless ? null : getNextSeasonId(sId);
   const wasNextSeasonUnlocked = nextSeasonId ? isSeasonUnlocked(nextSeasonId, cafeCampaign) : true;
-  const starBonus = calculateNewStarBonus(prevBestStars, summary.stars);
+  const starBonus = isEndless ? 0 : calculateNewStarBonus(prevBestStars, summary.stars);
   const streakRes = recordStreakActivity(currentStudent?.streak);
 
   const { state: nextCafeState, coinsGained, newlyUnlockedCustomers } = applyGameToCafeState(
@@ -1823,11 +1979,22 @@ async function finishDayShift() {
     coins: addCoinsCapped(nextCafeState.coins, totalBonusCoins),
   };
 
-  if (summary.stars > prevBestStars) {
+  if (!isEndless && summary.stars > prevBestStars) {
     cafeCampaign = {
       ...cafeCampaign,
       [sId]: { ...(cafeCampaign[sId] || {}), [summary.dayId]: summary.stars },
     };
+  }
+
+  let isNewEndlessRecord = false;
+  if (isEndless) {
+    try {
+      const prevBestDishes = parseInt(localStorage.getItem('pik_cafe_endless_best') || '0', 10) || 0;
+      if (summary.servedOrders > prevBestDishes) {
+        localStorage.setItem('pik_cafe_endless_best', String(summary.servedOrders));
+        isNewEndlessRecord = summary.servedOrders > 0;
+      }
+    } catch {}
   }
 
   const justUnlockedNextSeason = Boolean(
@@ -1841,14 +2008,20 @@ async function finishDayShift() {
   summaryScreen.hidden = false;
 
   if (receiptDayBadge) {
-    receiptDayBadge.textContent = `🧾 ใบเสร็จปิดร้าน · ${sId} Day ${summary.day} (${summary.dayTitle})`;
+    receiptDayBadge.textContent = isEndless
+      ? `♾️ ใบเสร็จโหมดต่อเนื่อง · ${sId} (ถึง Wave ${summary.wave})`
+      : `🧾 ใบเสร็จปิดร้าน · ${sId} Day ${summary.day} (${summary.dayTitle})`;
   }
 
   if (summary.passed) {
     playSoundIfUnmuted(playStageClearSound);
-    if (summary.stars >= 2 || justUnlockedNextSeason) launchCafeConfetti();
-    summaryIcon.textContent = justUnlockedNextSeason || summary.stars === 3 ? '👑' : '🎉';
-    if (justUnlockedNextSeason) {
+    if (summary.stars >= 2 || justUnlockedNextSeason || isNewEndlessRecord) launchCafeConfetti();
+    summaryIcon.textContent = justUnlockedNextSeason || summary.stars === 3 || isNewEndlessRecord ? '👑' : '🎉';
+    if (isEndless) {
+      summaryTitle.textContent = isNewEndlessRecord
+        ? `🏆 สถิติใหม่โหมดต่อเนื่อง! เสิร์ฟไป ${summary.servedOrders} จาน!`
+        : `ปิดร้านรับทรัพย์! เสิร์ฟไปทั้งหมด ${summary.servedOrders} จาน!`;
+    } else if (justUnlockedNextSeason) {
       summaryTitle.textContent = `🎊 ผ่านด่านสุดท้าย ${sId}! ปลดล็อกรอบคำศัพท์ ${nextSeasonId} แล้ว!`;
     } else if (summary.stars === 3) {
       summaryTitle.textContent = 'สุดยอดเซียนคาเฟ่! คว้า 3 ดาวเต็ม!';
@@ -1860,10 +2033,14 @@ async function finishDayShift() {
   } else {
     playSoundIfUnmuted(playStageFailedSound);
     summaryIcon.textContent = '🥺';
-    summaryTitle.textContent = `ยอดขายยังไม่ถึงเป้า ${summary.goals[0]} 🪙 — ลองเปิดร้านใหม่นะ!`;
+    summaryTitle.textContent = isEndless
+      ? 'ลองเปิดร้านต่อเนื่องใหม่อีกครั้งนะ สู้ๆ!'
+      : `ยอดขายยังไม่ถึงเป้า ${summary.goals[0]} 🪙 — ลองเปิดร้านใหม่นะ!`;
   }
 
-  summaryStars.textContent = '⭐'.repeat(summary.stars) + '☆'.repeat(3 - summary.stars);
+  summaryStars.textContent = isEndless
+    ? `🌊 Wave ${summary.wave} · 🍽️ ${summary.servedOrders} จาน`
+    : '⭐'.repeat(summary.stars) + '☆'.repeat(3 - summary.stars);
   if (sumCoinsGained) sumCoinsGained.textContent = `+${coinsGained + totalBonusCoins}`;
   if (sumCoinsTotal) sumCoinsTotal.textContent = cafeState.coins.toLocaleString();
   if (sumStarBonus) {
@@ -1885,17 +2062,20 @@ async function finishDayShift() {
 
   nextSummaryTarget = null;
   if (btnNextDay) {
-    if (summary.day < DAYS_PER_SEASON && isDayUnlocked(summary.day + 1, cafeCampaign, sId)) {
+    if (!isEndless && summary.day < DAYS_PER_SEASON && isDayUnlocked(summary.day + 1, cafeCampaign, sId)) {
       nextSummaryTarget = { seasonId: sId, day: summary.day + 1 };
       btnNextDay.hidden = false;
       btnNextDay.textContent = `➡️ เปิดร้าน ${sId} · Day ${summary.day + 1}`;
-    } else if (nextSeasonId && isSeasonUnlocked(nextSeasonId, cafeCampaign)) {
+    } else if (!isEndless && nextSeasonId && isSeasonUnlocked(nextSeasonId, cafeCampaign)) {
       nextSummaryTarget = { seasonId: nextSeasonId, day: 1 };
       btnNextDay.hidden = false;
       btnNextDay.textContent = `🌟 ลุยรอบใหม่ ${nextSeasonId} · Day 1!`;
     } else {
       btnNextDay.hidden = true;
     }
+  }
+  if (btnReplay) {
+    btnReplay.textContent = isEndless ? '♾️ เล่นต่อเนื่องอีกครั้ง' : '🔁 เล่นวันนี้ซ้ำ';
   }
 
   if (summaryUnlockBox) {

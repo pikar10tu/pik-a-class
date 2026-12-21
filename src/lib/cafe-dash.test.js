@@ -15,6 +15,7 @@ import {
   buyUpgrade,
   createDashSession,
   setPaused,
+  finishEndlessShift,
   serveSelectedTable,
   tickDashSession,
   getDashSummary,
@@ -142,5 +143,44 @@ describe('cafe-dash v3 gameplay loop', () => {
     const summary = getDashSummary(session);
     expect(summary.seasonId).toBe('A2');
     expect(summary.coinsEarned).toBe(18);
+  });
+
+  it('maintains doorway queue of 3 customers and shifts them onto tables', () => {
+    const session = createDashSession({
+      dayNumber: 3, // 2 tables
+      seasonId: 'A1',
+      wordPool: MOCK_WORDS,
+      random: () => 0.9,
+    });
+    expect(session.queue).toHaveLength(3);
+    const nextInLine = session.queue[0].customer.id;
+    tickDashSession(session, session.spawnCooldownMs + 50);
+    expect(session.tables[1].status).toBe('waiting');
+    expect(session.tables[1].customer.id).toBe(nextInLine);
+    expect(session.queue).toHaveLength(3);
+  });
+
+  it('supports endless mode with 3 lives, wave scaling, and cash-out anytime', () => {
+    const session = createDashSession({
+      mode: 'endless',
+      seasonId: 'A1',
+      wordPool: MOCK_WORDS,
+      random: () => 0.9,
+    });
+    expect(session.mode).toBe('endless');
+    expect(session.lives).toBe(3);
+    expect(session.wave).toBe(1);
+    expect(session.tables).toHaveLength(3);
+
+    const res = serveSelectedTable(session, session.tables[0].word.thai);
+    expect(res.ok).toBe(true);
+    expect(session.coinsCollected).toBeGreaterThan(0);
+
+    // Cash out anytime
+    expect(finishEndlessShift(session)).toBe(true);
+    const summary = getDashSummary(session);
+    expect(summary.mode).toBe('endless');
+    expect(summary.passed).toBe(true);
+    expect(summary.servedOrders).toBe(1);
   });
 });

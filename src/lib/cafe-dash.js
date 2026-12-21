@@ -11,6 +11,9 @@ export const SPEEDY_CLEAN_BONUS = 1;
 export const NEW_STAR_BONUS_COINS = 15;
 export const DAYS_PER_SEASON = 20;
 export const MAX_STARS_PER_SEASON = DAYS_PER_SEASON * 3; // 60 stars per season, 240 total!
+export const QUEUE_PREVIEW_SIZE = 3;
+export const ENDLESS_WAVE_SIZE = 10;
+export const ENDLESS_MAX_LIVES = 3;
 
 export const CAFE_SEASONS = [
   {
@@ -288,9 +291,10 @@ function requeueMissedWord(session, word) {
 }
 
 function pickCustomer(session) {
-  const activeCustomerIds = new Set(
-    session.tables.filter((t) => t.customer).map((t) => t.customer.id),
-  );
+  const activeCustomerIds = new Set([
+    ...session.tables.filter((t) => t.customer).map((t) => t.customer.id),
+    ...(session.queue || []).filter((q) => q.customer).map((q) => q.customer.id),
+  ]);
   const vipProb = Math.min(0.75, session.vipChance + session.bonuses.extraVipChance);
   const pool = session.random() < vipProb ? VIP_CUSTOMERS : REGULAR_CUSTOMERS;
   const available = pool.filter((c) => !activeCustomerIds.has(c.id));
@@ -304,7 +308,20 @@ function pickMenuIcon(session) {
   return MENU_ICONS[idx];
 }
 
+function fillDoorwayQueue(session) {
+  if (!Array.isArray(session.queue)) session.queue = [];
+  while (session.queue.length < QUEUE_PREVIEW_SIZE) {
+    session.queueSeq = (session.queueSeq || 0) + 1;
+    session.queue.push({
+      uid: session.queueSeq,
+      customer: pickCustomer(session),
+      menuIcon: pickMenuIcon(session),
+    });
+  }
+}
+
 export function createDashSession({
+  mode = 'campaign',
   dayNumber = 1,
   seasonId = 'A1',
   difficultyId = 'medium',
@@ -316,12 +333,28 @@ export function createDashSession({
     throw new Error('ต้องมีคำศัพท์อย่างน้อย 1 คำเพื่อเปิดร้าน');
   }
 
-  const dayConfig = getDayConfig(dayNumber);
+  const isEndless = mode === 'endless';
+  const dayConfig = isEndless
+    ? {
+        day: 0,
+        id: 'endless',
+        chapter: 0,
+        title: 'โหมดเปิดร้านต่อเนื่อง',
+        storySpeaker: '🐰 น้องหยก',
+        storyText: 'เสิร์ฟต่อเนื่องไม่จำกัดเวลา เก็บเหรียญและทำสถิติสูงสุด!',
+        tables: 3,
+        durationSec: 0,
+        basePatienceSec: 17.5,
+        spawnIntervalSec: 4.6,
+        vipChance: 0.22,
+        goals: [50, 120, 220],
+      }
+    : getDayConfig(dayNumber);
   const season = getSeasonConfig(seasonId);
   const diff = DIFFICULTIES[difficultyId] ?? DIFFICULTIES.medium;
   const bonuses = computeUpgradeBonuses(upgrades);
   const goals = getScaledGoals(dayConfig, season.id);
-  const maxPatienceMs = Math.max(
+  const baseMaxPatienceMs = Math.max(
     7000,
     Math.round((dayConfig.basePatienceSec + season.patienceOffsetSec + diff.patienceBonusSec + bonuses.extraPatienceSec) * 1000),
   );
@@ -340,7 +373,7 @@ export function createDashSession({
     wrongChoices: [],
     hadWrongAttempt: false,
     patienceMs: 0,
-    maxPatienceMs,
+    maxPatienceMs: baseMaxPatienceMs,
     tipAmount: 0,
     tipAgeMs: 0,
     leaveReason: null, // 'happy' | 'angry'
@@ -350,6 +383,7 @@ export function createDashSession({
   }));
 
   const session = {
+    mode: isEndless ? 'endless' : 'campaign',
     dayConfig,
     season,
     difficulty: diff,
@@ -360,10 +394,16 @@ export function createDashSession({
     wordCursor: 0,
     random,
     tables,
+    queue: [],
+    queueSeq: 0,
     selectedTable: -1,
-    durationMs: dayConfig.durationSec * 1000,
-    remainingMs: dayConfig.durationSec * 1000,
-    maxPatienceMs,
+    durationMs: isEndless ? 0 : dayConfig.durationSec * 1000,
+    remainingMs: isEndless ? Number.POSITIVE_INFINITY : dayConfig.durationSec * 1000,
+    lives: ENDLESS_MAX_LIVES,
+    maxLives: ENDLESS_MAX_LIVES,
+    wave: 1,
+    baseMaxPatienceMs,
+    maxPatienceMs: baseMaxPatienceMs,
     spawnIntervalMs,
     spawnCooldownMs: Math.round(spawnIntervalMs * 0.85),
     vipChance: dayConfig.vipChance,
@@ -381,6 +421,7 @@ export function createDashSession({
     state: 'playing', // 'playing' | 'finished'
   };
 
+  fillDoorwayQueue(session);
   spawnCustomerAtTable(session, 0);
   session.selectedTable = 0;
 
@@ -392,7 +433,15 @@ export function setPaused(session, paused) {
   session.paused = Boolean(paused);
 }
 
+export function finishEndlessShift(session) {
+  if (!session || session.mode !== 'endless') return false;
+  session.paused = false;
+  session.state = 'finished';
+  return true;
+}
+
 export function isRushHour(session) {
+  if (session.mode === 'endless') return false;
   return session.remainingMs <= 15000 && session.remainingMs > 0;
 }
 
@@ -400,10 +449,13 @@ export function spawnCustomerAtTable(session, tableIndex) {
   const table = session.tables[tableIndex];
   if (!table || table.status !== 'empty') return false;
   const word = nextWordFromPool(session);
-  const customer = pickCustomer(session);
+  const queued = Array.isArray(session.queue) && session.queue.length > 0 ? session.queue.shift() : null;
+  const customer = queued?.customer ?? pickCustomer(session);
+  const menuIcon = queued?.menuIcon ?? pickMenuIcon(session);
+  fillDoorwayQueue(session);
   table.status = 'waiting';
   table.customer = customer;
-  table.menuIcon = pickMenuIcon(session);
+  table.menuIcon = menuIcon;
   table.word = word;
   table.choices = buildChoices(word);
   table.wrongChoices = [];
@@ -460,8 +512,22 @@ export function serveSelectedTable(session, selectedAnswer) {
     session.maxStreak = Math.max(session.maxStreak, session.streak);
     session.servedOrders += 1;
 
+    const prevWave = session.wave || 1;
+    let waveUp = false;
+    if (session.mode === 'endless') {
+      const nextWave = Math.floor(session.servedOrders / ENDLESS_WAVE_SIZE) + 1;
+      if (nextWave > prevWave) {
+        session.wave = nextWave;
+        waveUp = true;
+        session.spawnIntervalMs = Math.max(2100, 4600 - (nextWave - 1) * 320);
+        session.maxPatienceMs = Math.max(10500, session.baseMaxPatienceMs - (nextWave - 1) * 650);
+        session.vipChance = Math.min(0.48, 0.22 + (nextWave - 1) * 0.04);
+      }
+    }
+
     const comboBonus = calculateComboTipBonus(session.streak);
-    const baseTip = 5 + session.bonuses.extraTipPerDish + comboBonus;
+    const waveBonus = session.mode === 'endless' ? Math.min(5, (session.wave || 1) - 1) : 0;
+    const baseTip = 5 + session.bonuses.extraTipPerDish + comboBonus + waveBonus;
     const vipMult = customer.isVip ? 3 : 1;
     const rushMult = rush ? 2 : 1;
     const tipAmount = Math.round(baseTip * vipMult * rushMult * session.season.tipMultiplier);
@@ -513,6 +579,8 @@ export function serveSelectedTable(session, selectedAnswer) {
       isVip: Boolean(customer?.isVip),
       isRushHour: rush,
       streak: session.streak,
+      wave: session.wave || 1,
+      waveUp,
       correctAnswer: word.thai,
     };
   }
@@ -576,7 +644,9 @@ export function tickDashSession(session, deltaMs) {
   const leftTables = [];
   const spawnedTables = [];
 
-  session.remainingMs = Math.max(0, session.remainingMs - deltaMs);
+  if (session.mode !== 'endless') {
+    session.remainingMs = Math.max(0, session.remainingMs - deltaMs);
+  }
 
   for (const t of session.tables) {
     if (t.angryFlashMs > 0) t.angryFlashMs = Math.max(0, t.angryFlashMs - deltaMs);
@@ -598,6 +668,9 @@ export function tickDashSession(session, deltaMs) {
     if (t.patienceMs <= 0) {
       session.missedCustomers += 1;
       session.streak = 0;
+      if (session.mode === 'endless') {
+        session.lives = Math.max(0, session.lives - 1);
+      }
       t.status = 'leaving';
       t.leaveReason = 'angry';
       t.leaveTimerMs = 550;
@@ -612,9 +685,14 @@ export function tickDashSession(session, deltaMs) {
     }
   }
 
+  if (session.mode === 'endless' && session.lives <= 0) {
+    session.state = 'finished';
+    return { finished: true, leftTables, spawnedTables };
+  }
+
   const rushFactor = isRushHour(session) ? 0.7 : 1;
   session.spawnCooldownMs -= deltaMs;
-  if (session.spawnCooldownMs <= 0 && session.remainingMs > 2000) {
+  if (session.spawnCooldownMs <= 0 && (session.mode === 'endless' || session.remainingMs > 2000)) {
     const emptyTables = session.tables.filter((t) => t.status === 'empty');
     if (emptyTables.length > 0) {
       const target = emptyTables[Math.floor(session.random() * emptyTables.length) % emptyTables.length];
@@ -625,7 +703,7 @@ export function tickDashSession(session, deltaMs) {
     session.spawnCooldownMs = Math.round(session.spawnIntervalMs * rushFactor);
   }
 
-  if (session.remainingMs <= 0) {
+  if (session.mode !== 'endless' && session.remainingMs <= 0) {
     session.state = 'finished';
     return { finished: true, leftTables, spawnedTables };
   }
@@ -642,11 +720,21 @@ export function getDashSummary(session) {
   const [g1, g2, g3] = session.goals;
   const coinsEarned = session.coinsCollected;
   let stars = 0;
-  if (coinsEarned >= g3) stars = 3;
-  else if (coinsEarned >= g2) stars = 2;
-  else if (coinsEarned >= g1) stars = 1;
+  if (session.mode === 'endless') {
+    stars = session.servedOrders >= 20 ? 3 : session.servedOrders >= 10 ? 2 : session.servedOrders >= 1 ? 1 : 0;
+  } else if (coinsEarned >= g3) {
+    stars = 3;
+  } else if (coinsEarned >= g2) {
+    stars = 2;
+  } else if (coinsEarned >= g1) {
+    stars = 1;
+  }
 
   return {
+    mode: session.mode,
+    wave: session.wave || 1,
+    lives: session.lives,
+    maxLives: session.maxLives,
     seasonId: session.season.id,
     day: session.dayConfig.day,
     dayId: session.dayConfig.id,
@@ -655,7 +743,7 @@ export function getDashSummary(session) {
     score: session.score,
     coinsEarned,
     stars,
-    passed: stars >= 1,
+    passed: session.mode === 'endless' ? session.servedOrders > 0 : stars >= 1,
     servedOrders: session.servedOrders,
     missedCustomers: session.missedCustomers,
     accuracy,

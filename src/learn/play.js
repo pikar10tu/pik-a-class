@@ -392,6 +392,32 @@ function shuffleWords(items) {
   return copy;
 }
 
+function setPlayMascot(mood, speechText) {
+  const bar = document.getElementById('play-mascot-bar');
+  const img = document.getElementById('play-mascot-img');
+  const speech = document.getElementById('play-mascot-speech');
+  const streakPill = document.getElementById('play-streak-pill');
+  if (!bar || !img || !speech) return;
+
+  bar.classList.toggle('is-correct', mood === 'correct');
+  bar.classList.toggle('is-wrong', mood === 'wrong');
+  img.onerror = () => {
+    img.onerror = null;
+    img.src = mascotSrc(mood, base, 'png');
+  };
+  img.src = mascotSrc(mood, base, 'webp');
+  speech.textContent = speechText;
+
+  if (streakPill) {
+    if (correctStreak >= 2) {
+      streakPill.textContent = `🔥 ${correctStreak} ข้อติด!`;
+      streakPill.hidden = false;
+    } else {
+      streakPill.hidden = true;
+    }
+  }
+}
+
 function updateVerdictDisplay(correct, acceptedAnswer) {
   const verdictEl = document.getElementById('verdict');
   const verdictTextEl = document.getElementById('verdict-text');
@@ -404,9 +430,16 @@ function updateVerdictDisplay(correct, acceptedAnswer) {
       correctStreak >= 3
         ? `🔥 เก่งมาก! ถูกต้องต่อเนื่อง ${correctStreak} ข้อติด!`
         : '✨ เก่งมาก! ถูกต้องเลย';
+    setPlayMascot(
+      'correct',
+      correctStreak >= 3
+        ? `สุดยอดเลย! ตอบถูก ${correctStreak} ข้อติดแล้ว!`
+        : 'เย้! ตอบถูกเป๊ะเลย เก่งมากครับ!',
+    );
   } else {
     correctStreak = 0;
     verdictTextEl.textContent = `💡 ยังไม่ถูก — คำตอบที่ถูกคือ "${acceptedAnswer}"`;
+    setPlayMascot('wrong', 'ไม่เป็นไรนะ ดูเฉลยด้านล่างแล้วลองข้อต่อไปกัน 💪');
   }
   verdictEl.hidden = false;
 }
@@ -536,6 +569,14 @@ function renderQuestion() {
   document.getElementById('progress-fill').style.width = `${(session.index / exercises.length) * 100}%`;
   document.getElementById('question-label').textContent = TYPE_LABELS[exercise.type] ?? '';
   document.getElementById('question-prompt').textContent = exercise.prompt;
+  setPlayMascot(
+    'normal',
+    session.index === 0
+      ? 'ค่อยๆ อ่านโจทย์แล้วเลือกคำตอบได้เลยนะ!'
+      : correctStreak >= 2
+        ? 'กำลังมาแรงเลย! ลุยข้อนี้ต่อกันเถอะ!'
+        : `ข้อที่ ${session.index + 1} แล้ว สู้ๆ นะครับ!`,
+  );
 
   const verdictEl = document.getElementById('verdict');
   verdictEl.hidden = true;

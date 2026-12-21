@@ -2604,3 +2604,202 @@ body.dash-playing .dash-page {
   0% { transform: translateY(0); }
   100% { transform: translateY(-6px); }
 }
+
+/* ==========================================================================
+   Endless Mode CTA + Doorway Queue + Illustrated Cafe Floor & Speech Bubbles
+   ========================================================================== */
+
+.cafe-quick-play-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.btn-endless-hero {
+  width: 100%;
+  min-height: 54px;
+  padding: 10px 16px;
+  border-radius: 18px;
+  border: 2px solid #8b5cf6;
+  border-bottom: 4px solid #6d28d9;
+  background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+  color: #4c1d95;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  transition: transform 0.1s ease, filter 0.15s ease;
+  touch-action: manipulation;
+}
+
+.btn-endless-hero:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.endless-btn-main {
+  font-size: 0.9375rem;
+  font-weight: 800;
+}
+
+.endless-best-pill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #6d28d9;
+}
+
+/* Illustrated Warm Cafe Floor */
+.dash-floor {
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(255, 251, 235, 0.85) 0%, transparent 55%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(180, 83, 9, 0.035) 0px,
+      rgba(180, 83, 9, 0.035) 36px,
+      transparent 36px,
+      transparent 72px
+    );
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.dash-floor.rush {
+  border-color: #f59e0b !important;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25), 0 12px 28px rgba(234, 88, 12, 0.16);
+}
+
+/* Doorway Waiting Queue Strip */
+.dash-queue-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1.5px solid rgba(180, 83, 9, 0.2);
+  border-radius: 14px;
+  padding: 5px 10px;
+  margin-bottom: 8px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.dash-queue-door {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #92400e;
+  white-space: nowrap;
+}
+
+.dash-queue-slots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+}
+
+.queue-slot {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: #fffbeb;
+  border: 1.5px solid #fde68a;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  animation: queueIdleBob 1.8s ease-in-out infinite alternate;
+}
+
+.queue-slot:nth-child(2) {
+  opacity: 0.88;
+  animation-delay: 0.3s;
+}
+
+.queue-slot:nth-child(3) {
+  opacity: 0.72;
+  animation-delay: 0.6s;
+}
+
+.queue-slot.vip {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde047 100%);
+  border-color: #f59e0b;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.28);
+}
+
+.queue-slot-tag {
+  font-size: 0.625rem;
+  font-weight: 800;
+  color: #92400e;
+}
+
+.queue-slot.queue-pop {
+  animation: queueSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes queueIdleBob {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-2px); }
+}
+
+@keyframes queueSlideIn {
+  0% { opacity: 0; transform: translateX(14px) scale(0.88); }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+/* Cartoon Speech Bubble for Table Order Word + Cafe Wooden Rim */
+.dash-table-card {
+  border-radius: 20px;
+  border-bottom-width: 5px;
+}
+
+.dash-table-card:not(.empty):not(.leaving-happy):not(.leaving-angry) {
+  background: linear-gradient(180deg, #ffffff 0%, #fffdf9 100%);
+}
+
+.table-order-word {
+  position: relative;
+  background: #ffffff;
+  border: 2px solid #fed7aa;
+  border-radius: 14px;
+  padding: 4px 10px;
+  box-shadow: 0 2px 6px rgba(234, 88, 12, 0.08);
+}
+
+.dash-table-card.selected .table-order-word {
+  border-color: #f97316;
+  background: #fff7ed;
+}
+
+.dash-table-card.vip .table-order-word {
+  border-color: #f59e0b;
+  background: #fffbeb;
+}
+
+.dash-table-card.selected .table-order-word::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-bottom: 6px solid #f97316;
+}
+
+.serve-heart-burst {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 1260;
+  font-size: 1.5rem;
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .queue-slot,
+  .queue-slot.queue-pop {
+    animation: none !important;
+  }
+}

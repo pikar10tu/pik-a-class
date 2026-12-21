@@ -46,10 +46,14 @@
         </div>
       </div>
 
-      <!-- 1-Tap Quick Resume Day CTA -->
+      <!-- 1-Tap Quick Resume Day + Endless Mode CTAs -->
       <div class="cafe-quick-play-wrap">
         <button type="button" id="btn-quick-play-day" class="btn-cafe-hero cafe-quick-play-btn">
           🚀 เปิดร้านด่านถัดไป (Day 1)
+        </button>
+        <button type="button" id="btn-endless-shift" class="btn-endless-hero">
+          <span class="endless-btn-main">♾️ โหมดเปิดร้านต่อเนื่อง (ไม่จำกัดเวลา)</span>
+          <span id="endless-best-pill" class="endless-best-pill">❤️❤️❤️ เสิร์ฟเพลินๆ เก็บเหรียญได้ตลอด</span>
         </button>
       </div>
 
@@ -139,6 +143,10 @@
       <!-- Cafe Floor (1, 2 or 3 Tables) -->
       <div id="cafe-stage-box" class="cafe-stage dash-floor">
         <div class="cafe-awning" aria-hidden="true"></div>
+        <div id="dash-queue-strip" class="dash-queue-strip" aria-label="ลูกค้าที่กำลังต่อคิวหน้าร้าน">
+          <span class="dash-queue-door">🚪 คิวหน้าร้าน</span>
+          <div id="dash-queue-slots" class="dash-queue-slots"></div>
+        </div>
         <div id="coin-pop" class="coin-pop" aria-live="polite" hidden>+5 🪙</div>
 
         <!-- Pause / Quit Confirmation Overlay (hides words while paused) -->
