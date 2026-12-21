@@ -358,6 +358,49 @@ export function claimDailyOrder(state, questId, now = new Date()) {
   };
 }
 
+export const ALBUM_MILESTONES = [
+  { id: 'milestone:album_5', target: 5, reward: 50, icon: '🥉', title: 'ครบ 5 ตัว' },
+  { id: 'milestone:album_10', target: 10, reward: 100, icon: '🥈', title: 'ครบ 10 ตัว' },
+  { id: 'milestone:album_15', target: 15, reward: 150, icon: '🥇', title: 'ครบ 15 ตัว' },
+  { id: 'milestone:album_20', target: 20, reward: 300, icon: '👑', title: 'ครบ 20 ตัว!' },
+];
+
+export function getAlbumMilestonesStatus(state) {
+  const album = state?.album || {};
+  const owned = Array.isArray(state?.owned) ? state.owned : [];
+  const unlockedCount = ALL_CUSTOMERS.filter((c) => (album[c.id] || 0) > 0).length;
+  return ALBUM_MILESTONES.map((m) => {
+    const claimed = owned.includes(m.id);
+    const completed = unlockedCount >= m.target;
+    return {
+      ...m,
+      unlockedCount,
+      completed,
+      claimed,
+      canClaim: completed && !claimed,
+    };
+  });
+}
+
+export function claimAlbumMilestone(state, milestoneId) {
+  const statuses = getAlbumMilestonesStatus(state);
+  const target = statuses.find((m) => m.id === milestoneId);
+  if (!target) return { ok: false, reason: 'ไม่พบรางวัลนี้' };
+  if (target.claimed) return { ok: false, reason: 'รับรางวัลนี้ไปแล้ว' };
+  if (!target.completed) return { ok: false, reason: `ต้องสะสมลูกค้าให้ครบ ${target.target} ตัวก่อนนะ` };
+
+  const nextOwned = state.owned.includes(target.id) ? [...state.owned] : [...state.owned, target.id];
+  return {
+    ok: true,
+    reward: target.reward,
+    state: {
+      ...state,
+      coins: Math.min((state.coins || 0) + target.reward, MAX_CAFE_COINS),
+      owned: nextOwned,
+    },
+  };
+}
+
 export function toFirestoreCafePatch(state) {
   return {
     cafeCoins: state.coins,

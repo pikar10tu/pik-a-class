@@ -220,4 +220,14 @@ describe('cafe-dash v3 gameplay loop', () => {
     const lostRatio = (beforePatience - session.tables[0].patienceMs) / session.tables[0].maxPatienceMs;
     expect(lostRatio).toBeLessThanOrEqual(0.09);
   });
+
+  it('deduplicates repeated English words across categories when creating a shift', () => {
+    const dupPool = [
+      { id: 'v1', word: 'room', level: 'A1', thai: 'ห้องพัก', alternatives: ['บ้าน', 'ถนน', 'สวน'] },
+      { id: 'v2', word: 'Room', level: 'A1', thai: 'ห้องเรียน', alternatives: ['บ้าน', 'ถนน', 'สวน'] },
+      { id: 'v3', word: 'bag', level: 'A1', thai: 'กระเป๋า', alternatives: ['รองเท้า', 'หมวก', 'เสื้อ'] },
+    ];
+    const session = createDashSession({ dayNumber: 1, seasonId: 'A1', wordPool: dupPool });
+    expect(session.wordPool).toHaveLength(2);
+  });
 });

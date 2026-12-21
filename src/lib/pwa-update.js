@@ -68,8 +68,14 @@ export function initPwaUpdate() {
     }
   });
 
-  // 3. ตรวจจับ Service Worker เมื่อโหลดเสร็จ
+  // 3. ตรวจจับ Service Worker เมื่อโหลดเสร็จ + บังคับเช็กเวอร์ชันใหม่ทันทีเมื่อเปิดเว็บ
   navigator.serviceWorker.ready.then((reg) => {
+    if (reg.waiting && navigator.serviceWorker.controller) {
+      showUpdateToast();
+    }
+    if (typeof reg.update === 'function') {
+      reg.update().catch(() => {});
+    }
     reg.addEventListener('updatefound', () => {
       const newWorker = reg.installing;
       if (!newWorker) return;

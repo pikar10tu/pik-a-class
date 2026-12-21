@@ -14,6 +14,8 @@ import {
   equipShopItem,
   getDailyOrdersStatus,
   claimDailyOrder,
+  getAlbumMilestonesStatus,
+  claimAlbumMilestone,
 } from './cafe-meta.js';
 import { createCafeSession, getCurrentOrder, submitAnswer, getCafeSummary } from './cafe-engine.js';
 
@@ -137,6 +139,22 @@ describe('cafe-meta', () => {
 
     const duplicate = claimDailyOrder(claimed.state, 'serve_10', now);
     expect(duplicate.ok).toBe(false);
+  });
+
+  it('awards customer album milestone coins once at 5/10/15/20 animals', () => {
+    const state = normalizeCafeState({
+      cafeCoins: 10,
+      cafeAlbum: { cat: 1, bear: 2, rabbit: 1, owl: 1, dog: 3 },
+    });
+    const list = getAlbumMilestonesStatus(state);
+    expect(list.find((m) => m.target === 5)?.canClaim).toBe(true);
+    expect(list.find((m) => m.target === 10)?.canClaim).toBe(false);
+
+    const claimed = claimAlbumMilestone(state, 'milestone:album_5');
+    expect(claimed.ok).toBe(true);
+    expect(claimed.reward).toBe(50);
+    expect(claimed.state.coins).toBe(60);
+    expect(claimAlbumMilestone(claimed.state, 'milestone:album_5').ok).toBe(false);
   });
 
   it('tracks VIP appearances and coins inside cafe-engine session', () => {

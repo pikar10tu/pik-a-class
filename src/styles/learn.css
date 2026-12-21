@@ -2169,3 +2169,57 @@ body::after {
     transform: none !important;
   }
 }
+
+/* Result Missed-Questions Review Box */
+.result-missed-box {
+  width: 100%;
+  text-align: left;
+  background: #fffbeb;
+  border: 1.5px solid #fcd34d;
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin: var(--space-3) 0;
+}
+
+.result-missed-title {
+  margin: 0 0 8px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #92400e;
+}
+
+.result-missed-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.result-missed-item {
+  background: #ffffff;
+  border: 1px solid #fde68a;
+  border-radius: 12px;
+  padding: 9px 12px;
+  font-size: 0.875rem;
+}
+
+.result-missed-prompt {
+  margin: 0 0 4px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.result-missed-answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.8125rem;
+}
+
+.result-missed-wrong {
+  color: #b91c1c;
+}
+
+.result-missed-correct {
+  color: #047857;
+  font-weight: 700;
+}

@@ -729,6 +729,44 @@ async function finish() {
   document.getElementById('result-score').textContent =
     `ตอบถูก ${summary.correctCount} จาก ${summary.total} ข้อ (${Math.round(summary.score * 100)}%)`;
 
+  const missedBox = document.getElementById('result-missed-box');
+  const missedList = document.getElementById('result-missed-list');
+  if (missedBox && missedList) {
+    missedList.replaceChildren();
+    const missedEntries = (session?.results || [])
+      .map((r, i) => ({ result: r, exercise: exercises[i] }))
+      .filter((entry) => entry.result && !entry.result.correct && entry.exercise);
+    if (missedEntries.length > 0) {
+      for (const { result, exercise } of missedEntries) {
+        const item = document.createElement('div');
+        item.className = 'result-missed-item';
+
+        const promptEl = document.createElement('p');
+        promptEl.className = 'result-missed-prompt';
+        promptEl.textContent = exercise.prompt || '';
+
+        const ansRow = document.createElement('div');
+        ansRow.className = 'result-missed-answers';
+
+        const wrongSpan = document.createElement('span');
+        wrongSpan.className = 'result-missed-wrong';
+        wrongSpan.textContent = `✕ ตอบ: ${result.answer ?? '-'}`;
+
+        const correctSpan = document.createElement('span');
+        correctSpan.className = 'result-missed-correct';
+        const expected = Array.isArray(exercise.answerKey) ? exercise.answerKey[0] : '';
+        correctSpan.textContent = `✓ เฉลย: ${expected}`;
+
+        ansRow.append(wrongSpan, correctSpan);
+        item.append(promptEl, ansRow);
+        missedList.appendChild(item);
+      }
+      missedBox.hidden = false;
+    } else {
+      missedBox.hidden = true;
+    }
+  }
+
   const retryBtn = document.getElementById('retry');
   const backBtn = document.getElementById('back-to-path');
 

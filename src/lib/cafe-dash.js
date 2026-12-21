@@ -274,9 +274,24 @@ function buildChoices(word) {
   return shuffleArray([cleanCorrect, ...cleanAlts]);
 }
 
+function deduplicateWordPool(pool) {
+  if (!Array.isArray(pool)) return [];
+  const seenWords = new Set();
+  const out = [];
+  for (const w of pool) {
+    const key = String(w?.word || '').trim().toLowerCase();
+    if (!key || seenWords.has(key)) continue;
+    seenWords.add(key);
+    out.push(w);
+  }
+  return out;
+}
+
 function nextWordFromPool(session) {
-  const activeWordIds = new Set(
-    session.tables.filter((t) => t.status === 'waiting' && t.word).map((t) => t.word.id),
+  const activeWords = new Set(
+    session.tables
+      .filter((t) => t.status === 'waiting' && t.word)
+      .map((t) => String(t.word.word || '').toLowerCase()),
   );
 
   for (let tries = 0; tries < 6; tries++) {
@@ -285,7 +300,8 @@ function nextWordFromPool(session) {
       session.wordCursor = 0;
     }
     const candidate = session.wordQueue[session.wordCursor++];
-    if (!activeWordIds.has(candidate.id) || session.wordPool.length <= activeWordIds.size) {
+    const key = String(candidate?.word || '').toLowerCase();
+    if (!activeWords.has(key) || session.wordPool.length <= activeWords.size) {
       return candidate;
     }
   }
@@ -296,8 +312,10 @@ function nextVipWordFromPool(session) {
   if (!Array.isArray(session.vipWordPool) || session.vipWordPool.length === 0) {
     return nextWordFromPool(session);
   }
-  const activeIds = new Set(
-    session.tables.filter((t) => t.status === 'waiting' && t.word).map((t) => t.word.id),
+  const activeWords = new Set(
+    session.tables
+      .filter((t) => t.status === 'waiting' && t.word)
+      .map((t) => String(t.word.word || '').toLowerCase()),
   );
   for (let tries = 0; tries < session.vipWordPool.length + 2; tries++) {
     if (session.vipWordCursor >= session.vipWordQueue.length) {
@@ -305,7 +323,8 @@ function nextVipWordFromPool(session) {
       session.vipWordCursor = 0;
     }
     const candidate = session.vipWordQueue[session.vipWordCursor++];
-    if (!activeIds.has(candidate.id) || session.vipWordPool.length <= activeIds.size) {
+    const key = String(candidate?.word || '').toLowerCase();
+    if (!activeWords.has(key) || session.vipWordPool.length <= activeWords.size) {
       return candidate;
     }
   }
@@ -411,6 +430,12 @@ export function createDashSession({
     angryFlashMs: 0,
   }));
 
+  const cleanWordPool = deduplicateWordPool(wordPool);
+  const cleanVipWordPool = deduplicateWordPool(vipWordPool);
+  if (cleanWordPool.length === 0) {
+    throw new Error('ต้องมีคำศัพท์อย่างน้อย 1 คำเพื่อเปิดร้าน');
+  }
+
   const session = {
     mode: isEndless ? 'endless' : 'campaign',
     dayConfig,
@@ -418,11 +443,11 @@ export function createDashSession({
     difficulty: diff,
     bonuses,
     goals,
-    wordPool: [...wordPool],
-    wordQueue: shuffleArray([...wordPool]),
+    wordPool: cleanWordPool,
+    wordQueue: shuffleArray([...cleanWordPool]),
     wordCursor: 0,
-    vipWordPool: Array.isArray(vipWordPool) ? [...vipWordPool] : [],
-    vipWordQueue: Array.isArray(vipWordPool) && vipWordPool.length > 0 ? shuffleArray([...vipWordPool]) : [],
+    vipWordPool: cleanVipWordPool,
+    vipWordQueue: cleanVipWordPool.length > 0 ? shuffleArray([...cleanVipWordPool]) : [],
     vipWordCursor: 0,
     random,
     tables,

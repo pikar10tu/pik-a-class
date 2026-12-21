@@ -47,6 +47,8 @@ import {
   equipShopItem,
   getDailyOrdersStatus,
   claimDailyOrder,
+  getAlbumMilestonesStatus,
+  claimAlbumMilestone,
   toFirestoreCafePatch,
 } from '../lib/cafe-meta.js';
 import { playAnswerSound, playStarSound, playStageClearSound, playStageFailedSound } from '../lib/answer-audio.js';
@@ -195,6 +197,8 @@ const shopFeedback = document.getElementById('shop-feedback');
 
 const albumDialog = document.getElementById('cafe-album-dialog');
 const btnCloseAlbum = document.getElementById('btn-close-album');
+const albumMilestonesBar = document.getElementById('album-milestones-bar');
+const albumClaimableBadge = document.getElementById('album-claimable-badge');
 const albumGrid = document.getElementById('album-grid');
 
 // State
@@ -362,12 +366,18 @@ async function persistCafePatch(extraFields = {}) {
   }
 }
 
+function getEndlessBestDishes() {
+  let localBest = 0;
+  try {
+    localBest = parseInt(localStorage.getItem('pik_cafe_endless_best') || '0', 10) || 0;
+  } catch {}
+  const cloudBest = Number(currentStudent?.speedCafeStats?.endlessBestDishes) || 0;
+  return Math.max(localBest, cloudBest);
+}
+
 function renderEndlessPill() {
   if (!endlessBestPill) return;
-  let bestDishes = 0;
-  try {
-    bestDishes = parseInt(localStorage.getItem('pik_cafe_endless_best') || '0', 10) || 0;
-  } catch {}
+  const bestDishes = getEndlessBestDishes();
   endlessBestPill.textContent =
     bestDishes > 0
       ? `🏆 สถิติสูงสุด ${bestDishes} จาน · ❤️❤️❤️ ใช้ศัพท์รอบ ${selectedSeasonId}`
@@ -465,6 +475,10 @@ function renderCafeMetaUI() {
 
   const unlockedCount = ALL_CUSTOMERS.filter((c) => (cafeState.album[c.id] || 0) > 0).length;
   if (lobbyAlbumCount) lobbyAlbumCount.textContent = `${unlockedCount}/${ALL_CUSTOMERS.length}`;
+  if (albumClaimableBadge) {
+    const hasAlbumClaim = getAlbumMilestonesStatus(cafeState).some((m) => m.canClaim);
+    albumClaimableBadge.hidden = !hasAlbumClaim;
+  }
 
   renderSeasonSelector();
   renderEndlessPill();
@@ -926,7 +940,62 @@ function renderShopItems() {
   }
 }
 
+function renderAlbumMilestones() {
+  if (!albumMilestonesBar) return;
+  albumMilestonesBar.replaceChildren();
+  const statuses = getAlbumMilestonesStatus(cafeState);
+
+  for (const m of statuses) {
+    const card = document.createElement('div');
+    card.className = `album-milestone-card${m.claimed ? ' claimed' : m.canClaim ? ' ready' : ''}`;
+
+    const title = document.createElement('div');
+    title.className = 'album-milestone-title';
+    title.textContent = `${m.icon} ${m.title}`;
+    card.appendChild(title);
+
+    if (m.claimed) {
+      const pill = document.createElement('span');
+      pill.className = 'album-milestone-pill';
+      pill.textContent = '✓ รับแล้ว';
+      card.appendChild(pill);
+    } else if (m.canClaim) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'album-milestone-btn';
+      btn.textContent = `รับ +${m.reward} 🪙`;
+      btn.addEventListener('click', async () => {
+        if (metaActionBusy) return;
+        const prevState = cafeState;
+        const res = claimAlbumMilestone(cafeState, m.id);
+        if (!res.ok) return;
+        metaActionBusy = true;
+        btn.disabled = true;
+        cafeState = res.state;
+        const ok = await persistCafePatch();
+        if (ok) {
+          playSoundIfUnmuted(playStageClearSound);
+        } else {
+          cafeState = prevState;
+        }
+        metaActionBusy = false;
+        renderCafeMetaUI();
+        renderAlbum();
+      });
+      card.appendChild(btn);
+    } else {
+      const pill = document.createElement('span');
+      pill.className = 'album-milestone-pill';
+      pill.textContent = `+${m.reward} 🪙`;
+      card.appendChild(pill);
+    }
+
+    albumMilestonesBar.appendChild(card);
+  }
+}
+
 function renderAlbum() {
+  renderAlbumMilestones();
   if (!albumGrid) return;
   albumGrid.replaceChildren();
 
@@ -2151,13 +2220,16 @@ async function finishDayShift() {
   }
 
   let isNewEndlessRecord = false;
+  const prevBestDishes = getEndlessBestDishes();
+  const nextEndlessBestDishes = isEndless
+    ? Math.max(prevBestDishes, summary.servedOrders)
+    : prevBestDishes;
   if (isEndless) {
+    if (summary.servedOrders > prevBestDishes) {
+      isNewEndlessRecord = summary.servedOrders > 0;
+    }
     try {
-      const prevBestDishes = parseInt(localStorage.getItem('pik_cafe_endless_best') || '0', 10) || 0;
-      if (summary.servedOrders > prevBestDishes) {
-        localStorage.setItem('pik_cafe_endless_best', String(summary.servedOrders));
-        isNewEndlessRecord = summary.servedOrders > 0;
-      }
+      localStorage.setItem('pik_cafe_endless_best', String(nextEndlessBestDishes));
     } catch {}
   }
 
@@ -2286,6 +2358,7 @@ async function finishDayShift() {
     speedCafeStats: {
       highScore: Math.max(summary.score, prevHighScore),
       maxCombo: Math.max(summary.maxStreak, prevMaxCombo),
+      endlessBestDishes: nextEndlessBestDishes,
       lastPlayedAt: new Date().toISOString(),
     },
     ...(streakRes.changed ? { streak: streakRes.streak } : {}),

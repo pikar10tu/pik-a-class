@@ -64,6 +64,7 @@
         </button>
         <button type="button" id="btn-open-album" class="btn-chunky btn-album-open">
           📖 สมุดลูกค้า (<span id="lobby-album-count">0/20</span>)
+          <span id="album-claimable-badge" class="daily-ready-badge" hidden>รับรางวัล! 🎁</span>
         </button>
       </div>
 
@@ -327,10 +328,11 @@
       <div class="cafe-sheet-header">
         <div>
           <h2 id="album-dialog-title" class="cafe-sheet-title">📖 สมุดสะสมลูกค้า</h2>
-          <p class="cafe-sheet-sub">อัปเกรดกระดิ่งเรียก VIP และตะลุยด่านให้ไกลขึ้นเพื่อสะสมลูกค้าให้ครบ 10 ตัว!</p>
+          <p class="cafe-sheet-sub">สะสมลูกค้าให้ครบ 20 ตัวเพื่อรับเหรียญโบนัสสุดคุ้ม!</p>
         </div>
         <button type="button" id="btn-close-album" class="btn-close-circle" aria-label="ปิดสมุดสะสม">✕</button>
       </div>
+      <div id="album-milestones-bar" class="album-milestones-bar" aria-label="รางวัลสะสมลูกค้า"></div>
       <div id="album-grid" class="album-grid"></div>
     </div>
   </dialog>

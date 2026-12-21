@@ -2944,3 +2944,68 @@ body.dash-playing .dash-page {
 .chapter-tab-btn.active .chapter-tab-stars {
   color: inherit;
 }
+
+/* Customer Album Milestone Rewards Bar */
+.album-milestones-bar {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+@media (min-width: 520px) {
+  .album-milestones-bar {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.album-milestone-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 6px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  text-align: center;
+}
+
+.album-milestone-card.ready {
+  background: #fffbeb;
+  border-color: #f59e0b;
+  box-shadow: 0 4px 10px rgba(245, 158, 11, 0.18);
+}
+
+.album-milestone-card.claimed {
+  background: #ecfdf5;
+  border-color: #86efac;
+}
+
+.album-milestone-title {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #1e293b;
+}
+
+.album-milestone-btn {
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: none;
+  background: #f59e0b;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.album-milestone-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.album-milestone-card.claimed .album-milestone-pill {
+  color: #15803d;
+}
