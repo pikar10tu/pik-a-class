@@ -1465,6 +1465,13 @@ body.dash-playing .dash-page {
   }
 }
 
+.dish-btn:focus:not(:focus-visible) {
+  outline: none;
+  border-color: #e2e8f0;
+  background: #ffffff;
+  box-shadow: var(--shadow-xs);
+}
+
 .dish-btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;

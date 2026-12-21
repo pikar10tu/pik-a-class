@@ -532,13 +532,13 @@ main {
 }
 
 .app-header-inner {
-  max-width: 1220px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: var(--space-2) clamp(10px, 1.8vw, 24px);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: clamp(6px, 1vw, 14px);
+  gap: clamp(6px, 1vw, 12px);
 }
 
 .app-brand {
@@ -652,9 +652,15 @@ main {
 
 @media (min-width: 768px) and (max-width: 1280px) {
   .app-nav-link {
-    padding: 0.42rem 0.65rem;
-    font-size: 0.8125rem;
-    gap: 4px;
+    padding: 0.36rem 0.52rem;
+    font-size: 0.78rem;
+    gap: 3px;
+  }
+
+  .app-header .btn-nav-back,
+  .app-header .admin-switch-pill {
+    padding: 6px 11px;
+    font-size: 0.78rem;
   }
 }
 

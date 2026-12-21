@@ -1445,6 +1445,7 @@ function handleDishInteract(btn) {
 
   const res = serveSelectedTable(session, choice);
   if (!res.ok) return;
+  btn.blur();
 
   if (res.correct) {
     if (currentStudent?.uid) {
