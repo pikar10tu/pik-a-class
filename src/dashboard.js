@@ -276,10 +276,10 @@ function renderDailyGoalAndCta({ uid, userDoc, submissions = [], stages = [], st
   if (guidedStep2Link) guidedStep2Link.href = `${base}vocab/cafe.html`;
   if (guidedStep3Link) guidedStep3Link.href = `${base}vocab/index.html`;
   if (guidedStep1Link) {
-    if (nextStage) {
-      guidedStep1Link.href = `${base}learn/play.html?stage=${encodeURIComponent(nextStage.stage.id)}`;
+    if (nextStage && nextStage.id) {
+      guidedStep1Link.href = `${base}learn/play.html?stage=${encodeURIComponent(nextStage.id)}`;
       if (guidedStep1Desc) {
-        guidedStep1Desc.textContent = `ต่อด่าน ${nextStage.stage.title || nextStage.level} (${nextStage.level}) ได้เลย`;
+        guidedStep1Desc.textContent = `ต่อด่าน ${nextStage.order || ''} (${nextStage.level}) ได้เลย`;
       }
     } else {
       guidedStep1Link.href = `${base}learn/index.html`;

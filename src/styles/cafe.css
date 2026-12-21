@@ -2856,3 +2856,84 @@ body.dash-playing .dash-page {
   border-radius: 16px;
   box-shadow: 0 0 0 6px rgba(59, 130, 246, 0.22);
 }
+
+/* Option A: Compact 4-Chapter Selector Bar (Zero Long Scrolling) */
+.chapter-selector-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.chapter-tab-btn {
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-bottom: 4px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 7px 4px;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 52px;
+  transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease;
+  touch-action: manipulation;
+}
+
+.chapter-tab-btn:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.chapter-tab-btn.active[data-color="emerald"] {
+  background: #ecfdf5;
+  border-color: #22c55e;
+  border-bottom-color: #15803d;
+  color: #166534;
+}
+
+.chapter-tab-btn.active[data-color="amber"] {
+  background: #fffbeb;
+  border-color: #f59e0b;
+  border-bottom-color: #b45309;
+  color: #92400e;
+}
+
+.chapter-tab-btn.active[data-color="pink"] {
+  background: #fdf2f8;
+  border-color: #ec4899;
+  border-bottom-color: #be185d;
+  color: #9d174d;
+}
+
+.chapter-tab-btn.active[data-color="violet"] {
+  background: #f5f3ff;
+  border-color: #8b5cf6;
+  border-bottom-color: #6d28d9;
+  color: #5b21b6;
+}
+
+.chapter-tab-btn.locked {
+  background: #f8fafc;
+  color: #94a3b8;
+  opacity: 0.78;
+}
+
+.chapter-tab-title {
+  font-size: 0.8125rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.chapter-tab-stars {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.chapter-tab-btn.active .chapter-tab-stars {
+  color: inherit;
+}

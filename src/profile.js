@@ -28,7 +28,7 @@ import {
 import { readCache, writeCache, isSameData } from './lib/local-cache.js';
 import { patchSessionUserDoc } from './lib/cache-writes.js';
 import { attachUiSounds } from './lib/ui-sound.js';
-import { loadTextSize, saveTextSize, applyTextSize } from './lib/text-size.js';
+import { loadTextSize, saveTextSize, applyTextSize, getTextSizeLabel } from './lib/text-size.js';
 import { showPageError } from './lib/page-error.js';
 import {
   getFavoriteIds,
@@ -45,6 +45,7 @@ if (backLink) backLink.href = `${base}dashboard.html`;
 attachUiSounds();
 
 const textSizeButtons = document.querySelectorAll('[data-text-size-opt]');
+const textSizeStatusEl = document.getElementById('text-size-status');
 function renderTextSizeOptions(activeSize) {
   textSizeButtons.forEach((btn) => {
     const isActive = btn.dataset.textSizeOpt === activeSize;
@@ -64,6 +65,10 @@ if (textSizeButtons.length > 0) {
       saveTextSize(storage, next);
       applyTextSize(next);
       renderTextSizeOptions(next);
+      if (textSizeStatusEl) {
+        textSizeStatusEl.textContent = `✓ เปลี่ยนเป็น "${getTextSizeLabel(next).full}" แล้ว มีผลทุกหน้าทันที`;
+        textSizeStatusEl.hidden = false;
+      }
     });
   });
 }

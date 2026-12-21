@@ -34,7 +34,7 @@ export const CAFE_SEASONS = [
     icon: '☕',
     title: 'รอบที่ 2: คาเฟ่ยอดนิยม',
     badge: 'คำศัพท์ A2',
-    desc: 'ผ่าน Day 20 ของ A1 เพื่อปลดล็อกคลังศัพท์ A2 และทิป ×1.2!',
+    desc: 'ปลดล็อกเมื่อผ่านเกาะ A1 ในโหมดตะลุยด่านไวยากรณ์ · ทิป ×1.2!',
     tipMultiplier: 1.2,
     goalMultiplier: 1.15,
     patienceOffsetSec: -0.5,
@@ -46,7 +46,7 @@ export const CAFE_SEASONS = [
     icon: '🌸',
     title: 'รอบที่ 3: คาเฟ่มาสเตอร์',
     badge: 'คำศัพท์ B1',
-    desc: 'ผ่าน Day 20 ของ A2 เพื่อปลดล็อกคลังศัพท์ B1 และทิป ×1.4!',
+    desc: 'ปลดล็อกเมื่อเปิดระดับ B1 ในโหมดตะลุยด่านไวยากรณ์ · ทิป ×1.4!',
     tipMultiplier: 1.4,
     goalMultiplier: 1.3,
     patienceOffsetSec: -1.0,
@@ -58,7 +58,7 @@ export const CAFE_SEASONS = [
     icon: '👑',
     title: 'รอบที่ 4: ตำนานจักรพรรดิ',
     badge: 'คำศัพท์ B2',
-    desc: 'ผ่าน Day 20 ของ B1 เพื่อปลดล็อกคลังศัพท์ B2 และทิป ×1.6!',
+    desc: 'ปลดล็อกเมื่อเปิดระดับ B2 ในโหมดตะลุยด่านไวยากรณ์ · ทิป ×1.6!',
     tipMultiplier: 1.6,
     goalMultiplier: 1.45,
     patienceOffsetSec: -1.5,
@@ -176,17 +176,20 @@ export function normalizeCampaign(raw = {}) {
   return out;
 }
 
-export function isSeasonUnlocked(seasonId, campaign = {}) {
-  const norm = normalizeCampaign(campaign);
+export function isSeasonUnlocked(seasonId, campaign = {}, unlockedLevels = null) {
   if (seasonId === 'A1') return true;
+  if (Array.isArray(unlockedLevels)) {
+    return unlockedLevels.includes(seasonId);
+  }
+  const norm = normalizeCampaign(campaign);
   if (seasonId === 'A2') return (norm.A1.d20 || 0) >= 1;
   if (seasonId === 'B1') return (norm.A2.d20 || 0) >= 1;
   if (seasonId === 'B2') return (norm.B1.d20 || 0) >= 1;
   return false;
 }
 
-export function getUnlockedSeasons(campaign = {}) {
-  return SEASON_IDS.filter((id) => isSeasonUnlocked(id, campaign));
+export function getUnlockedSeasons(campaign = {}, unlockedLevels = null) {
+  return SEASON_IDS.filter((id) => isSeasonUnlocked(id, campaign, unlockedLevels));
 }
 
 export function getNextSeasonId(seasonId) {
@@ -195,8 +198,8 @@ export function getNextSeasonId(seasonId) {
   return SEASON_IDS[idx + 1];
 }
 
-export function isDayUnlocked(dayNumber, campaign = {}, seasonId = 'A1') {
-  if (!isSeasonUnlocked(seasonId, campaign)) return false;
+export function isDayUnlocked(dayNumber, campaign = {}, seasonId = 'A1', unlockedLevels = null) {
+  if (!isSeasonUnlocked(seasonId, campaign, unlockedLevels)) return false;
   if (dayNumber <= 1) return true;
   const norm = normalizeCampaign(campaign);
   const prevId = `d${dayNumber - 1}`;

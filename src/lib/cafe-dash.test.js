@@ -54,6 +54,11 @@ describe('cafe-dash v3 4-season (80 stages) campaign', () => {
     expect(isDayUnlocked(1, clearedA1, 'A2')).toBe(true);
     expect(isDayUnlocked(2, clearedA1, 'A2')).toBe(false);
     expect(isSeasonUnlocked('B1', clearedA1)).toBe(false);
+
+    // Grammar-linked unlockedLevels overrides d20 gating
+    expect(isSeasonUnlocked('A2', {}, ['A1', 'A2'])).toBe(true);
+    expect(isSeasonUnlocked('B1', {}, ['A1', 'A2'])).toBe(false);
+    expect(isDayUnlocked(1, {}, 'A2', ['A1', 'A2'])).toBe(true);
   });
 
   it('migrates legacy flat campaign stars into Season A1 automatically', () => {
