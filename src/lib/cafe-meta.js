@@ -98,6 +98,8 @@ export const CAFE_THEMES = [
   { id: 'theme:sakura', key: 'sakura', name: 'คาเฟ่ซากุระ', icon: '🌸', cost: 60, desc: 'ชมพูพาสเทลสดใส กลีบดอกไม้โปรยปราย' },
   { id: 'theme:bakery', key: 'bakery', name: 'คาเฟ่ขนมหวาน', icon: '🧁', cost: 90, desc: 'โทนครีมวานิลลาและสตรอว์เบอร์รีหวานละมุน' },
   { id: 'theme:starry', key: 'starry', name: 'คาเฟ่ใต้แสงดาว', icon: '🌌', cost: 120, desc: 'บรรยากาศค่ำคืนสุดโรแมนติกพร้อมดาวระยิบ' },
+  { id: 'theme:galaxy', key: 'galaxy', name: 'คาเฟ่จักรวาลกาแล็กซี', icon: '🪐', cost: 450, desc: 'หรูหราล้ำยุค ธีมอวกาศนีออนม่วงครามสุดเท่!' },
+  { id: 'theme:royal', key: 'royal', name: 'คฤหาสน์ทองคำจักรพรรดิ', icon: '🏰', cost: 1200, desc: 'ระดับตำนาน! ทองคำหรูหราสำหรับมหาเศรษฐีคาเฟ่' },
 ];
 
 export const AVATAR_FRAMES = [
@@ -107,6 +109,8 @@ export const AVATAR_FRAMES = [
   { id: 'frame:gold', key: 'gold', name: 'กรอบมงกุฎทอง', icon: '👑', cost: 100, desc: 'ทองเปล่งประกายระดับแชมเปี้ยน' },
   { id: 'frame:rainbow', key: 'rainbow', name: 'กรอบสายรุ้ง', icon: '🌈', cost: 120, desc: 'สีรุ้งสดใสสะดุดตาทุกหน้าจอ' },
   { id: 'frame:starry', key: 'starry', name: 'กรอบดาวระยิบ', icon: '✨', cost: 140, desc: 'ออร่าม่วง-ทองแห่งค่ำคืนใต้แสงดาว' },
+  { id: 'frame:diamond', key: 'diamond', name: 'กรอบเพชรระยิบ', icon: '💎', cost: 500, desc: 'เปล่งประกายคริสตัลฟ้า-เงินระดับวีไอพี!' },
+  { id: 'frame:phoenix', key: 'phoenix', name: 'กรอบมังกรเพลิงตำนาน', icon: '🔥', cost: 1500, desc: 'ของแรร์สุดยอด! ออร่าเพลิงทองคำลุกโชนไม่เหมือนใคร' },
 ];
 
 export const CAFE_TITLES = [
@@ -115,6 +119,8 @@ export const CAFE_TITLES = [
   { id: 'title:sweet', key: 'sweet', name: 'เชฟขนมหวาน', icon: '🧁', cost: 60, label: '🧁 เชฟขนมหวาน' },
   { id: 'title:speed', key: 'speed', name: 'มือเสิร์ฟความเร็วแสง', icon: '⚡', cost: 90, label: '⚡ มือเสิร์ฟความเร็วแสง' },
   { id: 'title:legend', key: 'legend', name: 'ตำนาน Animal Cafe', icon: '👑', cost: 150, label: '👑 ตำนาน Animal Cafe' },
+  { id: 'title:tycoon', key: 'tycoon', name: 'มหาเศรษฐีคาเฟ่', icon: '💎', cost: 600, label: '💎 มหาเศรษฐีคาเฟ่' },
+  { id: 'title:emperor', key: 'emperor', name: 'จักรพรรดิแห่งภาษา', icon: '🔥', cost: 2000, label: '🔥 จักรพรรดิแห่งภาษา' },
 ];
 
 export const SHOP_AVATARS = [

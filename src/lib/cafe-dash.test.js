@@ -32,9 +32,9 @@ const MOCK_WORDS = Array.from({ length: 12 }, (_, i) => ({
 }));
 
 describe('cafe-dash v3 4-season (80 stages) campaign', () => {
-  it('defines 4 CEFR seasons x 20 days = 80 total stages', () => {
+  it('defines 4 CEFR seasons x 50 days = 200 total stages', () => {
     expect(CAFE_SEASONS).toHaveLength(4);
-    expect(CAMPAIGN_DAYS).toHaveLength(20);
+    expect(CAMPAIGN_DAYS).toHaveLength(50);
     expect(CAMPAIGN_DAYS[0].tables).toBe(1);
     expect(CAMPAIGN_DAYS[2].tables).toBe(2);
     expect(CAMPAIGN_DAYS[8].tables).toBe(3);
@@ -89,17 +89,17 @@ describe('cafe-dash v3 4-season (80 stages) campaign', () => {
     expect(calculateNewStarBonus(3, 2)).toBe(0);
   });
 
-  it('buys shop upgrades and caps at level 3', () => {
-    let coins = 500;
+  it('buys shop upgrades and caps at level 5', () => {
+    let coins = 2000;
     let upgrades = normalizeUpgrades({});
-    for (let lvl = 1; lvl <= 3; lvl++) {
+    for (let lvl = 1; lvl <= 5; lvl++) {
       const res = buyUpgrade(coins, upgrades, 'coffee');
       expect(res.ok).toBe(true);
       expect(res.newLevel).toBe(lvl);
       coins = res.coins;
       upgrades = res.upgrades;
     }
-    expect(coins).toBe(500 - (60 + 110 + 160));
+    expect(coins).toBe(2000 - (60 + 110 + 180 + 380 + 750));
     expect(buyUpgrade(coins, upgrades, 'coffee').ok).toBe(false);
   });
 });

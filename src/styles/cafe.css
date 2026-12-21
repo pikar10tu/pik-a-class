@@ -3009,3 +3009,159 @@ body.dash-playing .dash-page {
 .album-milestone-card.claimed .album-milestone-pill {
   color: #15803d;
 }
+
+/* Chapter Carousel Bar (◀ / ▶ Arrows + 10 Chapter Dots) */
+.chapter-carousel-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.chapter-arrow-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 14px;
+  border: 2px solid #cbd5e1;
+  border-bottom-width: 4px;
+  background: #ffffff;
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.1s ease, background-color 0.15s ease;
+  touch-action: manipulation;
+}
+
+.chapter-arrow-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.chapter-arrow-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.chapter-carousel-center {
+  flex: 1;
+  text-align: center;
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 6px 10px;
+}
+
+.chapter-carousel-label {
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.chapter-carousel-stars {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #b45309;
+}
+
+.chapter-dots-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.chapter-dot-btn {
+  min-width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #475569;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chapter-dot-btn.active {
+  background: #f97316;
+  border-color: #c2410c;
+  color: #ffffff;
+  transform: scale(1.08);
+}
+
+.chapter-dot-btn.locked {
+  background: #f1f5f9;
+  color: #94a3b8;
+  opacity: 0.7;
+}
+
+.map-chapter-zone[data-color="sky"] {
+  background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
+  border-color: #7dd3fc;
+}
+
+/* Luxury Shop Themes (Galaxy & Royal Gold) */
+[data-cafe-theme="galaxy"] .cafe-lobby-hero,
+[data-cafe-theme="galaxy"] .dash-floor {
+  background: linear-gradient(155deg, #1e1b4b 0%, #312e81 60%, #4c1d95 100%);
+  color: #f8fafc;
+  border-color: #818cf8;
+}
+
+[data-cafe-theme="galaxy"] .cafe-lobby-name,
+[data-cafe-theme="galaxy"] .cafe-lobby-sub {
+  color: #e0e7ff;
+}
+
+[data-cafe-theme="royal"] .cafe-lobby-hero,
+[data-cafe-theme="royal"] .dash-floor {
+  background: linear-gradient(155deg, #fffbeb 0%, #fef3c7 55%, #fde68a 100%);
+  border-color: #d97706;
+  box-shadow: 0 10px 28px rgba(217, 119, 6, 0.22);
+}
+
+/* Adaptive Level-Down Advice Card */
+.summary-level-advice {
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  border: 2px solid #60a5fa;
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin-bottom: var(--space-3);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.summary-level-advice-text {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #1e3a8a;
+  line-height: 1.45;
+}
+
+.btn-step-down-season {
+  min-height: 40px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 2px solid #2563eb;
+  border-bottom-width: 4px;
+  background: #3b82f6;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}

@@ -178,6 +178,9 @@ const sumCoinsGained = document.getElementById('sum-coins-gained');
 const sumCoinsTotal = document.getElementById('sum-coins-total');
 const sumStarBonus = document.getElementById('sum-star-bonus');
 const summaryUnlockBox = document.getElementById('summary-unlock-box');
+const summaryLevelAdvice = document.getElementById('summary-level-advice');
+const summaryLevelAdviceText = document.getElementById('summary-level-advice-text');
+const btnStepDownSeason = document.getElementById('btn-step-down-season');
 const sumServed = document.getElementById('sum-served');
 const sumAccuracy = document.getElementById('sum-accuracy');
 const sumCombo = document.getElementById('sum-combo');
@@ -217,6 +220,7 @@ let lastPlayedSeasonId = 'A1';
 let lastPlayedDay = 1;
 let lastPlayedMode = 'campaign';
 let nextSummaryTarget = null;
+let recommendedLowerSeason = null;
 let seasonNoticeText = '';
 let lastQueueKey = '';
 let coachStep = 0;
@@ -500,42 +504,78 @@ function getNextPlayableDayInSeason(seasonId) {
 function renderChapterSelector(activeChapterId) {
   if (!chapterSelectorBar) return;
   chapterSelectorBar.replaceChildren();
+  chapterSelectorBar.className = 'chapter-carousel-wrap';
 
-  for (const chapter of CAMPAIGN_CHAPTERS) {
-    const firstDay = chapter.days[0];
-    const unlocked = isDayUnlocked(firstDay, cafeCampaign, selectedSeasonId, grammarUnlockedLevels);
-    const stars = chapter.days.reduce(
-      (sum, dNum) => sum + (cafeCampaign[selectedSeasonId]?.[`d${dNum}`] || 0),
-      0,
-    );
-    const active = chapter.id === activeChapterId;
+  const currentIdx = Math.max(
+    0,
+    CAMPAIGN_CHAPTERS.findIndex((c) => c.id === activeChapterId),
+  );
+  const currentCh = CAMPAIGN_CHAPTERS[currentIdx] ?? CAMPAIGN_CHAPTERS[0];
+  const currentStars = currentCh.days.reduce(
+    (sum, dNum) => sum + (cafeCampaign[selectedSeasonId]?.[`d${dNum}`] || 0),
+    0,
+  );
 
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = `chapter-tab-btn${active ? ' active' : ''}${unlocked ? '' : ' locked'}`;
-    btn.dataset.color = chapter.color;
-    btn.setAttribute('role', 'tab');
-    btn.setAttribute('aria-selected', String(active));
-    btn.setAttribute(
-      'aria-label',
-      `บทที่ ${chapter.id} ${chapter.title} (${stars} จาก 15 ดาว)`,
-    );
+  const navRow = document.createElement('div');
+  navRow.className = 'chapter-carousel-nav';
 
-    const title = document.createElement('span');
-    title.className = 'chapter-tab-title';
-    title.textContent = unlocked ? `${chapter.icon} บท ${chapter.id}` : `🔒 บท ${chapter.id}`;
+  const prevBtn = document.createElement('button');
+  prevBtn.type = 'button';
+  prevBtn.className = 'chapter-arrow-btn';
+  prevBtn.textContent = '◀ บทก่อน';
+  prevBtn.disabled = currentIdx <= 0;
+  prevBtn.addEventListener('click', () => {
+    if (currentIdx > 0) {
+      selectedChapterId = CAMPAIGN_CHAPTERS[currentIdx - 1].id;
+      renderCampaignMap();
+    }
+  });
 
-    const starEl = document.createElement('span');
-    starEl.className = 'chapter-tab-stars';
-    starEl.textContent = unlocked ? `⭐ ${stars}/15` : `Day ${firstDay}-${chapter.days[chapter.days.length - 1]}`;
+  const centerBox = document.createElement('div');
+  centerBox.className = 'chapter-carousel-center';
+  const lbl = document.createElement('div');
+  lbl.className = 'chapter-carousel-label';
+  lbl.textContent = `${currentCh.icon} บทที่ ${currentCh.id} / ${CAMPAIGN_CHAPTERS.length}`;
+  const starEl = document.createElement('div');
+  starEl.className = 'chapter-carousel-stars';
+  starEl.textContent = `⭐ ${currentStars}/15 ดาว · Day ${currentCh.days[0]}–${currentCh.days[currentCh.days.length - 1]}`;
+  centerBox.append(lbl, starEl);
 
-    btn.append(title, starEl);
-    btn.addEventListener('click', () => {
-      selectedChapterId = chapter.id;
+  const nextBtn = document.createElement('button');
+  nextBtn.type = 'button';
+  nextBtn.className = 'chapter-arrow-btn';
+  nextBtn.textContent = 'บทถัดไป ▶';
+  nextBtn.disabled = currentIdx >= CAMPAIGN_CHAPTERS.length - 1;
+  nextBtn.addEventListener('click', () => {
+    if (currentIdx < CAMPAIGN_CHAPTERS.length - 1) {
+      selectedChapterId = CAMPAIGN_CHAPTERS[currentIdx + 1].id;
+      renderCampaignMap();
+    }
+  });
+
+  navRow.append(prevBtn, centerBox, nextBtn);
+
+  const dotsRow = document.createElement('div');
+  dotsRow.className = 'chapter-dots-row';
+  dotsRow.setAttribute('role', 'tablist');
+  for (const ch of CAMPAIGN_CHAPTERS) {
+    const unlocked = isDayUnlocked(ch.days[0], cafeCampaign, selectedSeasonId, grammarUnlockedLevels);
+    const active = ch.id === currentCh.id;
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = `chapter-dot-btn${active ? ' active' : ''}${unlocked ? '' : ' locked'}`;
+    dot.setAttribute('role', 'tab');
+    dot.setAttribute('aria-selected', String(active));
+    dot.setAttribute('aria-label', `บทที่ ${ch.id}: ${ch.title}`);
+    dot.textContent = unlocked ? String(ch.id) : '🔒';
+    dot.addEventListener('click', () => {
+      selectedChapterId = ch.id;
       renderCampaignMap();
     });
-    chapterSelectorBar.appendChild(btn);
+    dotsRow.appendChild(dot);
   }
+
+  chapterSelectorBar.append(navRow, dotsRow);
 }
 
 function renderCampaignMap() {
@@ -1816,6 +1856,17 @@ function setupEvents() {
     renderCafeMetaUI();
   });
 
+  btnStepDownSeason?.addEventListener('click', () => {
+    if (!recommendedLowerSeason) return;
+    saveSelectedSeason(recommendedLowerSeason);
+    selectedChapterId = null;
+    summaryScreen.hidden = true;
+    gameStageScreen.hidden = true;
+    lobbyScreen.hidden = false;
+    selectLobbyTab('map');
+    renderCafeMetaUI();
+  });
+
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && session?.state === 'playing') {
       e.preventDefault();
@@ -2339,6 +2390,30 @@ async function finishDayShift() {
       summaryUnlockBox.hidden = false;
     } else {
       summaryUnlockBox.hidden = true;
+    }
+  }
+
+  // Adaptive level-down suggestion when accuracy is low on A2/B1/B2
+  recommendedLowerSeason = null;
+  if (summaryLevelAdvice) {
+    const seasonIdx = SEASON_IDS.indexOf(sId);
+    const totalAttempts = summary.history.length;
+    const struggled =
+      seasonIdx > 0 &&
+      ((totalAttempts >= 4 && summary.accuracy < 60) ||
+        (!summary.passed && summary.missedWords.length >= 3));
+    if (struggled) {
+      const lowerId = SEASON_IDS[seasonIdx - 1];
+      recommendedLowerSeason = lowerId;
+      if (summaryLevelAdviceText) {
+        summaryLevelAdviceText.textContent = `💡 คำศัพท์ระดับ ${sId} รอบนี้อาจจะยากไปนิดนึงนะ (แม่นยำ ${summary.accuracy}%) ลองสลับไปทบทวนรอบ ${lowerId} ก่อนเพื่อปูพื้นฐานให้แม่นขึ้น แล้วค่อยกลับมาลุย ${sId} ใหม่จะสนุกขึ้นเยอะเลยครับ!`;
+      }
+      if (btnStepDownSeason) {
+        btnStepDownSeason.textContent = `⬇️ สลับไปทบทวนรอบ ${lowerId} กันเลย`;
+      }
+      summaryLevelAdvice.hidden = false;
+    } else {
+      summaryLevelAdvice.hidden = true;
     }
   }
 

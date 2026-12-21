@@ -2600,6 +2600,17 @@ dialog::backdrop {
   color: #1d4ed8;
 }
 
+/* Luxury Prestige Avatar Frames (Diamond & Phoenix) */
+.avatar-frame-diamond {
+  background: linear-gradient(135deg, #e0f2fe 0%, #38bdf8 45%, #818cf8 75%, #f0f9ff 100%);
+  box-shadow: 0 0 0 3px #ffffff, 0 0 18px rgba(56, 189, 248, 0.55);
+}
+
+.avatar-frame-phoenix {
+  background: linear-gradient(135deg, #fde047 0%, #f97316 45%, #dc2626 80%, #fbbf24 100%);
+  box-shadow: 0 0 0 3px #fef3c7, 0 0 22px rgba(234, 88, 12, 0.65);
+}
+
 /* Keep dish buttons & answer cards comfortably padded when text grows */
 :root[data-text-size="large"] .dish-btn,
 :root[data-text-size="xlarge"] .dish-btn,

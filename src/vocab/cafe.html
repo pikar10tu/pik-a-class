@@ -41,7 +41,7 @@
           <h1 class="summary-title cafe-lobby-title">Animal Cafe Dash 🐾☕</h1>
           <div class="cafe-lobby-pills">
             <p id="lobby-theme-label" class="cafe-theme-pill">☕ คาเฟ่ไม้ญี่ปุ่น</p>
-            <span class="cafe-star-total-pill">⭐ <strong id="lobby-stars-total">0</strong> / 240</span>
+            <span class="cafe-star-total-pill">⭐ <strong id="lobby-stars-total">0</strong> / 600</span>
           </div>
         </div>
       </div>
@@ -71,7 +71,7 @@
       <!-- Segmented Lobby Tabs (Mobile + Desktop clean separation) -->
       <div class="lobby-tabs" role="tablist" aria-label="เมนูร้านคาเฟ่">
         <button type="button" id="tab-btn-map" class="lobby-tab active" data-lobby-tab="map" role="tab" aria-selected="true" aria-controls="panel-lobby-map">
-          🗺️ แผนที่ด่าน (80 ด่าน)
+          🗺️ แผนที่ด่าน (200 ด่าน)
         </button>
         <button type="button" id="tab-btn-missions" class="lobby-tab" data-lobby-tab="missions" role="tab" aria-selected="false" aria-controls="panel-lobby-missions">
           📋 ภารกิจประจำวัน
@@ -226,6 +226,12 @@
 
       <!-- Newly Unlocked Customers Banner -->
       <div id="summary-unlock-box" class="summary-unlock-box" hidden></div>
+
+      <!-- Adaptive Level-Down Advice Banner (when accuracy is low on A2/B1/B2) -->
+      <div id="summary-level-advice" class="summary-level-advice" hidden>
+        <p id="summary-level-advice-text" class="summary-level-advice-text"></p>
+        <button type="button" id="btn-step-down-season" class="btn-step-down-season">⬇️ ลองลดระดับลง 1 ขั้น</button>
+      </div>
 
       <div class="summary-stats-box">
         <div class="summary-stat-item">

@@ -9,8 +9,8 @@ export const MENU_ICONS = ['☕', '🥐', '🧁', '🍓', '🍵', '🍰', '🧋'
 export const SPEEDY_CLEAN_MS = 2500;
 export const SPEEDY_CLEAN_BONUS = 1;
 export const NEW_STAR_BONUS_COINS = 15;
-export const DAYS_PER_SEASON = 20;
-export const MAX_STARS_PER_SEASON = DAYS_PER_SEASON * 3; // 60 stars per season, 240 total!
+export const DAYS_PER_SEASON = 50;
+export const MAX_STARS_PER_SEASON = DAYS_PER_SEASON * 3; // 150 stars per season, 600 total!
 export const QUEUE_PREVIEW_SIZE = 3;
 export const ENDLESS_WAVE_SIZE = 10;
 export const ENDLESS_MAX_LIVES = 3;
@@ -80,33 +80,96 @@ export const CAFE_UPGRADES = [
     id: 'coffee',
     name: 'เครื่องชงกาแฟพรีเมียม',
     icon: '☕',
-    maxLevel: 3,
-    costs: [60, 110, 160],
-    descPerLevel: ['ทิป +2 🪙 ทุกจาน', 'ทิป +4 🪙 ทุกจาน', 'ทิป +6 🪙 ทุกจาน'],
+    maxLevel: 5,
+    costs: [60, 110, 180, 380, 750],
+    descPerLevel: [
+      'ทิป +2 🪙 ทุกจาน',
+      'ทิป +4 🪙 ทุกจาน',
+      'ทิป +6 🪙 ทุกจาน',
+      'ทิป +9 🪙 ทุกจาน (ระดับมาสเตอร์)',
+      'ทิป +12 🪙 ทุกจาน (ระดับตำนาน!)',
+    ],
   },
   {
     id: 'chair',
     name: 'เก้าอี้นุ่มสบาย',
     icon: '🛋️',
-    maxLevel: 3,
-    costs: [50, 100, 150],
-    descPerLevel: ['ลูกค้ารอนานขึ้น +2 วิ', 'ลูกค้ารอนานขึ้น +4 วิ', 'ลูกค้ารอนานขึ้น +6 วิ'],
+    maxLevel: 5,
+    costs: [50, 100, 160, 340, 680],
+    descPerLevel: [
+      'ลูกค้ารอนานขึ้น +2 วิ',
+      'ลูกค้ารอนานขึ้น +4 วิ',
+      'ลูกค้ารอนานขึ้น +6 วิ',
+      'ลูกค้ารอนานขึ้น +8 วิ (โซฟาหรู)',
+      'ลูกค้ารอนานขึ้น +10 วิ (เก้าอี้จักรพรรดิ!)',
+    ],
   },
   {
     id: 'bell',
     name: 'กระดิ่งเรียก VIP',
     icon: '🛎️',
-    maxLevel: 3,
-    costs: [70, 130, 180],
-    descPerLevel: ['โอกาสเจอ VIP +10%', 'โอกาสเจอ VIP +20%', 'โอกาสเจอ VIP +30%'],
+    maxLevel: 5,
+    costs: [70, 130, 220, 420, 850],
+    descPerLevel: [
+      'โอกาสเจอ VIP +10%',
+      'โอกาสเจอ VIP +20%',
+      'โอกาสเจอ VIP +30%',
+      'โอกาสเจอ VIP +38% (กระดิ่งทอง)',
+      'โอกาสเจอ VIP +45% (กระดิ่งเพชร!)',
+    ],
   },
 ];
 
 export const CAMPAIGN_CHAPTERS = [
   { id: 1, title: 'บทที่ 1: คาเฟ่เปิดใหม่ในสวน', icon: '🌱', color: 'emerald', days: [1, 2, 3, 4, 5] },
   { id: 2, title: 'บทที่ 2: คาเฟ่ยอดฮิตประจำเมือง', icon: '☕', color: 'amber', days: [6, 7, 8, 9, 10] },
-  { id: 3, title: 'บทที่ 3: เทศกาลขนมหวาน & VIP', icon: '🌸', color: 'pink', days: [11, 12, 13, 14, 15] },
-  { id: 4, title: 'บทที่ 4: ตำนานอาณาจักรสัตว์', icon: '👑', color: 'violet', days: [16, 17, 18, 19, 20] },
+  { id: 3, title: 'บทที่ 3: เทศกาลซากุระ & ขนมหวาน', icon: '🌸', color: 'pink', days: [11, 12, 13, 14, 15] },
+  { id: 4, title: 'บทที่ 4: คาเฟ่ริมทะเลฤดูร้อน', icon: '🏖️', color: 'sky', days: [16, 17, 18, 19, 20] },
+  { id: 5, title: 'บทที่ 5: ฤดูใบไม้ร่วง & โกโก้อุ่น', icon: '🍂', color: 'amber', days: [21, 22, 23, 24, 25] },
+  { id: 6, title: 'บทที่ 6: ปาร์ตี้หิมะขั้วโลก', icon: '❄️', color: 'sky', days: [26, 27, 28, 29, 30] },
+  { id: 7, title: 'บทที่ 7: งานวัดแสงไฟคาร์นิวัล', icon: '🎪', color: 'pink', days: [31, 32, 33, 34, 35] },
+  { id: 8, title: 'บทที่ 8: คาเฟ่ลอยฟ้าใต้แสงดาว', icon: '🌌', color: 'violet', days: [36, 37, 38, 39, 40] },
+  { id: 9, title: 'บทที่ 9: ปราสาทขนมหวานในฝัน', icon: '🏰', color: 'emerald', days: [41, 42, 43, 44, 45] },
+  { id: 10, title: 'บทที่ 10: ตำนานจักรพรรดิคาเฟ่', icon: '👑', color: 'violet', days: [46, 47, 48, 49, 50] },
+];
+
+const EXTRA_CHAPTER_STORIES = [
+  // Ch 5 (Days 21-25)
+  ['ใบไม้เปลี่ยนสีหน้าร้าน', '🐨 น้องโคอาล่า มัทฉะ', 'ลมหนาวมาแล้ว ขอชาเขียวอุ่นๆ กับคำศัพท์สนุกๆ หน่อยนะ!'],
+  ['โกโก้มาร์ชเมลโลว์ร้อน', '🐹 น้องแฮมสเตอร์ โมจิ', 'จี๊ดๆ! คุกกี้อุ่นๆ กับโกโก้เข้ากันสุดๆ เลยครับ!'],
+  ['ฝนตกพรำกับเพลงเบาๆ', '🐸 น้องกบ เคโระ', 'อ๊บๆ! วันฝนตกแบบนี้ลูกค้าเข้ามาหลบฝนเต็มร้านเลย!'],
+  ['เทศกาลฟักทองและพาย', '🦝 น้องแรคคูน ร็อกกี้', 'กลิ่นพายฟักทองหอมมาก รีบเสิร์ฟก่อนลูกค้าหิวนะ!'],
+  ['บอส: ชิมขนมเชฟนากน้อย 🦦', '🦦 เชฟนากน้อย โคโค่', 'บอสบทที่ 5! ผมมาท้าชิมฝีมือบาริสต้า ทายศัพท์ VIP ถูกทิป ×3!'],
+  // Ch 6 (Days 26-30)
+  ['หิมะแรกที่หน้าต่างร้าน', '🐧 กัปตันเพนกวิน โมจิ', 'เย็นฉ่ำ! ฤดูหนาวมาถึงแล้ว มาเสิร์ฟกาแฟร้อนให้ลูกค้ากัน!'],
+  ['ตุ๊กตาหิมะหน้าร้าน', '🐻 คุณหมี โบโบ้', 'ลูกค้ามาถ่ายรูปกับตุ๊กตาหิมะแล้วแวะเข้ามาสั่งเพียบเลย!'],
+  ['ช็อกโกแลตร้อนสูตรลับ', '🐰 น้องกระต่าย ปุ๊กปิ๊ก', 'สูตรลับช็อกโกแลตเข้มข้น เสิร์ฟติดกันรับโบนัสคอมโบ!'],
+  ['คืนคริสต์มาสแสนอบอุ่น', '🐶 น้องหมา ช็อกโก้', 'โฮ่งๆ! คืนนี้แขก VIP แวะมาแจกของขวัญและทิปเพียบ!'],
+  ['บอส: พายุหิมะกัปตันโมจิ ❄️', '🐧 กัปตันเพนกวิน โมจิ', 'บอสบทที่ 6! ขบวนเพื่อนจากขั้วโลกมาเยี่ยมร้านแล้ว ลุยเลย!'],
+  // Ch 7 (Days 31-35)
+  ['เปิดไฟคาร์นิวัลสุดคึกคัก', '🦆 คุณเป็ด ปุยฝ้าย', 'ก้าบๆ! งานวัดเริ่มแล้ว ลูกค้ามาต่อคิวหน้าร้านยาวเหยียดเลย!'],
+  ['ป๊อปคอร์นคาราเมลหอมกรุ่น', '🐱 น้องแมว ส้มจี๊ด', 'เมี๊ยว~ กลิ่นคาราเมลลอยไปทั่วงานเลย เสิร์ฟให้ไวเลยนะ!'],
+  ['ขบวนพาเหรดดนตรีสด', '🦥 คุณสลอธ ชิลชิล', 'แม้ผมจะเดินช้า แต่ลูกค้าคนอื่นหิวไวมากนะ สู้ๆ!'],
+  ['พลุไฟยามค่ำคืน', '🦉 ดร.ฮูก', 'ช่วง 15 วินาทีสุดท้ายคือ Rush Hour ทิปคูณสอง อย่าพลาดนะ!'],
+  ['บอส: แฟชั่นโชว์ฟลามิงโก้ 🦩', '🦩 คุณนายฟลามิงโก้ โรส', 'บอสบทที่ 7! เสิร์ฟให้เป๊ะสมระดับรันเวย์ รับทิป ×3 ไปเลยค่ะ!'],
+  // Ch 8 (Days 36-40)
+  ['บอลลูนคาเฟ่ขึ้นสู่ท้องฟ้า', '🐰 น้องหยก', 'ว้าว! ร้านเราลอยขึ้นฟ้ามาเปิดสาขากลางหมู่ดาวแล้ว!'],
+  ['กาแฟละอองดาว', '🦄 ยูนิคอร์น ลูน่า', 'วิ้งๆ! เมนูละอองดาวขายดีมาก แขก VIP แวะมาเพียบเลย!'],
+  ['ฝนดาวตกคืนนี้', '🐼 น้องแพนด้า เปาเปา', 'อธิษฐานขอให้ได้ 3 ดาวเต็มกันเถอะ~'],
+  ['นักบินอวกาศแวะพัก', '🦊 คุณชายจิ้งจอก อาร์เธอร์', 'คืนนี้ลูกค้าคึกคักเป็นพิเศษ รักษาคอมโบไว้ให้ดีนะครับ!'],
+  ['บอส: ราชาสิงโตแห่งหมู่ดาว 🦁', '🦁 ราชาสิงโต ลีโอ', 'บอสบทที่ 8! โฮก! เจ้าป่ามาทดสอบความไวของบาริสต้ามือหนึ่ง!'],
+  // Ch 9 (Days 41-45)
+  ['ประตูสู่ปราสาทขนมหวาน', '🐰 น้องหยก', 'เข้าสู่บทที่ 9 แล้ว! ปราสาทขนมหวานรอต้อนรับลูกค้าทั่วอาณาจักร!'],
+  ['น้ำพุช็อกโกแลตยักษ์', '🐹 น้องแฮมสเตอร์ โมจิ', 'ลูกค้าหลั่งไหลมาไม่หยุด เก็บเหรียญไปซื้อของแรร์ในร้านค้ากัน!'],
+  ['งานเต้นรำมาการอง', '🦩 คุณนายฟลามิงโก้ โรส', 'จังหวะเร็วขึ้นอีกนิดนะ เสิร์ฟให้คล่องมือเลยค่ะ!'],
+  ['เชฟใหญ่จากทั่วโลก', '🦉 ดร.ฮูก', 'วันนี้แขกนักชิมระดับปรมาจารย์มารวมตัวกันเต็มร้านเลย!'],
+  ['บอส: คู่หูยูนิคอร์น & มังกร 🐉', '🐉 มังกรน้อย พัพฟ์', 'บอสบทที่ 9! ฟู่~ ผมมากับลูน่า แจกทิป ×3 ไม่อั้น ลุยเลย!'],
+  // Ch 10 (Days 46-50)
+  ['อุ่นเครื่องสู่ตำนาน', '🐰 น้องหยก', 'บทสุดท้ายแล้ว! อีกแค่ 5 ด่านจะพิชิตตำนานจักรพรรดิคาเฟ่!'],
+  ['ขบวนราชรถขนมหวาน', '🦁 ราชาสิงโต ลีโอ', 'แขกพิเศษมากันแน่นร้าน อย่าลืมอัปเกรดอุปกรณ์ให้เต็มนะ!'],
+  ['มหกรรมกาแฟระดับโลก', '🦊 คุณชายจิ้งจอก อาร์เธอร์', 'ความไวระดับมาสเตอร์! โชว์ฝีมือคำศัพท์ให้ทุกคนทึ่งไปเลย!'],
+  ['คืนก่อนวันงานเลี้ยงใหญ่', '🐳 วาฬน้อย บลูเบล', 'พรุ่งนี้คือด่านสุดท้ายแล้ว ซ้อมใหญ่ให้เต็มที่เลยนะ!'],
+  ['บอสใหญ่: ตำนานจักรพรรดิคาเฟ่! 👑', '🐰 น้องหยก', 'ด่านที่ 50 สุดท้ายแล้ว! พิชิตด่านนี้เพื่อคว้าตำแหน่งจักรพรรดิคาเฟ่ตัวจริง!'],
 ];
 
 export const CAMPAIGN_DAYS = [
@@ -135,8 +198,32 @@ export const CAMPAIGN_DAYS = [
   { day: 16, id: 'd16', chapter: 4, title: 'เปิดสาขากลางแสงดาว', storySpeaker: '🐰 น้องหยก', storyText: 'เข้าสู่บทสุดท้ายของรอบนี้แล้ว! อัปเกรดร้านให้พร้อมแล้วลุยกันเลย!', tables: 3, durationSec: 85, basePatienceSec: 11.8, spawnIntervalSec: 2.8, vipChance: 0.35, goals: [150, 225, 300] },
   { day: 17, id: 'd17', chapter: 4, title: 'ขบวนพาเหรดนักท่องเที่ยว', storySpeaker: '🐶 น้องหมา ช็อกโก้', storyText: 'นักท่องเที่ยวสัตว์แวะมาร้านเราไม่ขาดสาย อย่าลืมเก็บคอมโบช่วง Rush Hour นะ!', tables: 3, durationSec: 85, basePatienceSec: 11.5, spawnIntervalSec: 2.7, vipChance: 0.36, goals: [155, 230, 310] },
   { day: 18, id: 'd18', chapter: 4, title: 'พายุหิมะกัปตันเพนกวิน', storySpeaker: '🐧 กัปตันเพนกวิน โมจิ', storyText: 'เย็นฉ่ำ! กัปตันโมจิพาเพื่อนจากขั้วโลกมาชิมกาแฟร้อน เสิร์ฟให้ไวเลยบาริสต้า!', tables: 3, durationSec: 85, basePatienceSec: 11.2, spawnIntervalSec: 2.6, vipChance: 0.38, goals: [160, 240, 320] },
-  { day: 19, id: 'd19', chapter: 4, title: 'ซ้อมใหญ่ก่อนงานเลี้ยง', storySpeaker: '🦊 คุณชายจิ้งจอก อาร์เธอร์', storyText: 'พรุ่งนี้จะถึงวันงานเลี้ยงจักรพรรดิแล้ว มาอุ่นเครื่องกันให้เต็มที่เลยครับ!', tables: 3, durationSec: 90, basePatienceSec: 11.0, spawnIntervalSec: 2.5, vipChance: 0.4, goals: [165, 245, 330] },
-  { day: 20, id: 'd20', chapter: 4, isBoss: true, title: 'บอสใหญ่: งานเลี้ยงจักรพรรดิ! 👑', storySpeaker: '🐰 น้องหยก', storyText: 'ด่านสุดท้ายของรอบนี้แล้ว! ผ่านด่านนี้เพื่อปลดล็อกรอบถัดไปพร้อมคำศัพท์ระดับที่สูงขึ้น!', tables: 3, durationSec: 90, basePatienceSec: 10.8, spawnIntervalSec: 2.4, vipChance: 0.45, goals: [175, 260, 350] },
+  { day: 19, id: 'd19', chapter: 4, title: 'ซ้อมใหญ่ริมชายหาด', storySpeaker: '🦊 คุณชายจิ้งจอก อาร์เธอร์', storyText: 'พรุ่งนี้จะมีแขกพิเศษจากท้องทะเลแวะมา มาอุ่นเครื่องกันให้เต็มที่เลยครับ!', tables: 3, durationSec: 85, basePatienceSec: 11.4, spawnIntervalSec: 2.6, vipChance: 0.36, goals: [160, 240, 320] },
+  { day: 20, id: 'd20', chapter: 4, isBoss: true, title: 'บอส: วาฬน้อยบุกชายหาด! 🐳', storySpeaker: '🐳 วาฬน้อย บลูเบล', storyText: 'บอสบทที่ 4! ซ่า~ ว่ายน้ำมาไกลเพื่อชิมเมนูเด็ดร้านนี้เลย เสิร์ฟให้ทันรับทิป ×3!', tables: 3, durationSec: 85, basePatienceSec: 11.2, spawnIntervalSec: 2.5, vipChance: 0.4, goals: [170, 250, 335] },
+  ...EXTRA_CHAPTER_STORIES.map(([title, storySpeaker, storyText], idx) => {
+    const day = 21 + idx;
+    const chapter = Math.ceil(day / 5);
+    const isBoss = day % 5 === 0;
+    const tier = day - 20; // 1..30
+    const g1 = Math.round((175 + tier * 5 + (isBoss ? 15 : 0)) / 5) * 5;
+    const g2 = Math.round((g1 * 1.48) / 5) * 5;
+    const g3 = Math.round((g1 * 1.95) / 5) * 5;
+    return {
+      day,
+      id: `d${day}`,
+      chapter,
+      ...(isBoss ? { isBoss: true } : {}),
+      title,
+      storySpeaker,
+      storyText,
+      tables: 3,
+      durationSec: Math.min(95, 85 + Math.floor(tier / 10) * 5),
+      basePatienceSec: Number(Math.max(9.2, 11.2 - tier * 0.06).toFixed(1)),
+      spawnIntervalSec: Number(Math.max(1.9, 2.5 - tier * 0.02).toFixed(2)),
+      vipChance: Number(Math.min(0.55, 0.34 + tier * 0.006 + (isBoss ? 0.08 : 0)).toFixed(2)),
+      goals: [g1, g2, g3],
+    };
+  }),
 ];
 
 export function getSeasonConfig(seasonId) {
@@ -146,9 +233,9 @@ export function getSeasonConfig(seasonId) {
 export function normalizeUpgrades(raw = {}) {
   const src = raw && typeof raw === 'object' ? raw : {};
   return {
-    coffee: Math.min(3, Math.max(0, Math.floor(Number(src.coffee) || 0))),
-    chair: Math.min(3, Math.max(0, Math.floor(Number(src.chair) || 0))),
-    bell: Math.min(3, Math.max(0, Math.floor(Number(src.bell) || 0))),
+    coffee: Math.min(5, Math.max(0, Math.floor(Number(src.coffee) || 0))),
+    chair: Math.min(5, Math.max(0, Math.floor(Number(src.chair) || 0))),
+    bell: Math.min(5, Math.max(0, Math.floor(Number(src.bell) || 0))),
   };
 }
 
@@ -261,10 +348,12 @@ export function buyUpgrade(coins, upgrades, upgradeId) {
 
 export function computeUpgradeBonuses(upgrades) {
   const u = normalizeUpgrades(upgrades);
+  const coffeeTable = [0, 2, 4, 6, 9, 12];
+  const bellTable = [0, 0.1, 0.2, 0.3, 0.38, 0.45];
   return {
-    extraTipPerDish: u.coffee * 2,
+    extraTipPerDish: coffeeTable[u.coffee] ?? u.coffee * 2,
     extraPatienceSec: u.chair * 2,
-    extraVipChance: u.bell * 0.1,
+    extraVipChance: bellTable[u.bell] ?? u.bell * 0.1,
   };
 }
 
