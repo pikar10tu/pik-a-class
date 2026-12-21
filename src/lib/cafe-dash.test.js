@@ -6,6 +6,7 @@ import {
   normalizeCampaign,
   isSeasonUnlocked,
   getUnlockedSeasons,
+  getVipChallengeLevel,
   isDayUnlocked,
   getSeasonStars,
   getTotalCampaignStars,
@@ -187,5 +188,36 @@ describe('cafe-dash v3 gameplay loop', () => {
     expect(summary.mode).toBe('endless');
     expect(summary.passed).toBe(true);
     expect(summary.servedOrders).toBe(1);
+  });
+
+  it('gives VIP customers +1 CEFR challenge words with lighter wrong penalty & preserved streak', () => {
+    expect(getVipChallengeLevel('A1')).toBe('A2');
+    expect(getVipChallengeLevel('A2')).toBe('B1');
+    expect(getVipChallengeLevel('B1')).toBe('B2');
+    expect(getVipChallengeLevel('B2')).toBe('B2');
+
+    const VIP_A2_WORDS = [
+      { id: 'v_a2_1', word: 'airport', level: 'A2', thai: 'สนามบิน', alternatives: ['โรงเรียน', 'ตลาด', 'โรงแรม'] },
+    ];
+    const session = createDashSession({
+      dayNumber: 1,
+      seasonId: 'A1',
+      wordPool: MOCK_WORDS,
+      vipWordPool: VIP_A2_WORDS,
+      random: () => 0.0, // forces VIP customer
+    });
+
+    expect(session.tables[0].customer.isVip).toBe(true);
+    expect(session.tables[0].isVipChallenge).toBe(true);
+    expect(session.tables[0].word.level).toBe('A2');
+
+    session.streak = 4;
+    const beforePatience = session.tables[0].patienceMs;
+    const wrongRes = serveSelectedTable(session, 'โรงเรียน');
+    expect(wrongRes.correct).toBe(false);
+    expect(wrongRes.vipForgiven).toBe(true);
+    expect(session.streak).toBe(4);
+    const lostRatio = (beforePatience - session.tables[0].patienceMs) / session.tables[0].maxPatienceMs;
+    expect(lostRatio).toBeLessThanOrEqual(0.09);
   });
 });

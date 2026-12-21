@@ -14,6 +14,7 @@ export const MAX_STARS_PER_SEASON = DAYS_PER_SEASON * 3; // 60 stars per season,
 export const QUEUE_PREVIEW_SIZE = 3;
 export const ENDLESS_WAVE_SIZE = 10;
 export const ENDLESS_MAX_LIVES = 3;
+export const VIP_WRONG_PENALTY_RATIO = 0.08;
 
 export const CAFE_SEASONS = [
   {
@@ -198,6 +199,10 @@ export function getNextSeasonId(seasonId) {
   return SEASON_IDS[idx + 1];
 }
 
+export function getVipChallengeLevel(seasonId) {
+  return getNextSeasonId(seasonId) ?? seasonId;
+}
+
 export function isDayUnlocked(dayNumber, campaign = {}, seasonId = 'A1', unlockedLevels = null) {
   if (!isSeasonUnlocked(seasonId, campaign, unlockedLevels)) return false;
   if (dayNumber <= 1) return true;
@@ -287,6 +292,26 @@ function nextWordFromPool(session) {
   return session.wordPool[0];
 }
 
+function nextVipWordFromPool(session) {
+  if (!Array.isArray(session.vipWordPool) || session.vipWordPool.length === 0) {
+    return nextWordFromPool(session);
+  }
+  const activeIds = new Set(
+    session.tables.filter((t) => t.status === 'waiting' && t.word).map((t) => t.word.id),
+  );
+  for (let tries = 0; tries < session.vipWordPool.length + 2; tries++) {
+    if (session.vipWordCursor >= session.vipWordQueue.length) {
+      session.vipWordQueue = shuffleArray([...session.vipWordPool]);
+      session.vipWordCursor = 0;
+    }
+    const candidate = session.vipWordQueue[session.vipWordCursor++];
+    if (!activeIds.has(candidate.id) || session.vipWordPool.length <= activeIds.size) {
+      return candidate;
+    }
+  }
+  return session.vipWordPool[0];
+}
+
 function requeueMissedWord(session, word) {
   if (!word) return;
   const insertAt = Math.min(session.wordQueue.length, session.wordCursor + 3 + Math.floor(session.random() * 3));
@@ -329,6 +354,7 @@ export function createDashSession({
   seasonId = 'A1',
   difficultyId = 'medium',
   wordPool = [],
+  vipWordPool = [],
   upgrades = {},
   random = Math.random,
 } = {}) {
@@ -395,6 +421,9 @@ export function createDashSession({
     wordPool: [...wordPool],
     wordQueue: shuffleArray([...wordPool]),
     wordCursor: 0,
+    vipWordPool: Array.isArray(vipWordPool) ? [...vipWordPool] : [],
+    vipWordQueue: Array.isArray(vipWordPool) && vipWordPool.length > 0 ? shuffleArray([...vipWordPool]) : [],
+    vipWordCursor: 0,
     random,
     tables,
     queue: [],
@@ -451,13 +480,15 @@ export function isRushHour(session) {
 export function spawnCustomerAtTable(session, tableIndex) {
   const table = session.tables[tableIndex];
   if (!table || table.status !== 'empty') return false;
-  const word = nextWordFromPool(session);
   const queued = Array.isArray(session.queue) && session.queue.length > 0 ? session.queue.shift() : null;
   const customer = queued?.customer ?? pickCustomer(session);
   const menuIcon = queued?.menuIcon ?? pickMenuIcon(session);
+  const useVipWord = Boolean(customer?.isVip && session.vipWordPool?.length > 0);
+  const word = useVipWord ? nextVipWordFromPool(session) : nextWordFromPool(session);
   fillDoorwayQueue(session);
   table.status = 'waiting';
   table.customer = customer;
+  table.isVipChallenge = useVipWord;
   table.menuIcon = menuIcon;
   table.word = word;
   table.choices = buildChoices(word);
@@ -588,9 +619,13 @@ export function serveSelectedTable(session, selectedAnswer) {
     };
   }
 
-  session.streak = 0;
+  const isVip = Boolean(customer?.isVip);
+  if (!isVip) {
+    session.streak = 0;
+  }
   table.wrongChoices.push(selectedAnswer);
-  const penalty = Math.round(table.maxPatienceMs * session.difficulty.wrongPenaltyRatio);
+  const penaltyRatio = isVip ? VIP_WRONG_PENALTY_RATIO : session.difficulty.wrongPenaltyRatio;
+  const penalty = Math.round(table.maxPatienceMs * penaltyRatio);
   table.patienceMs = Math.max(800, table.patienceMs - penalty);
   table.angryFlashMs = 600;
 
@@ -604,9 +639,11 @@ export function serveSelectedTable(session, selectedAnswer) {
       pointsEarned: 0,
       coinsGained: 0,
       customerId: customer?.id ?? null,
-      isVip: Boolean(customer?.isVip),
+      isVip,
     });
-    requeueMissedWord(session, word);
+    if (!table.isVipChallenge) {
+      requeueMissedWord(session, word);
+    }
   }
 
   return {
@@ -615,9 +652,10 @@ export function serveSelectedTable(session, selectedAnswer) {
     tableIndex: table.index,
     tipAmount: 0,
     pointsEarned: 0,
-    isVip: Boolean(customer?.isVip),
+    isVip,
+    vipForgiven: isVip,
     isRushHour: rush,
-    streak: 0,
+    streak: session.streak,
     correctAnswer: word.thai,
   };
 }

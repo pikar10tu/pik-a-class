@@ -17,6 +17,7 @@ import {
   isSeasonUnlocked,
   getUnlockedSeasons,
   getNextSeasonId,
+  getVipChallengeLevel,
   isDayUnlocked,
   getSeasonStars,
   getTotalCampaignStars,
@@ -1471,7 +1472,7 @@ function handleDishInteract(btn) {
     playSoundIfUnmuted(playAnswerSound, 'wrong');
     btn.classList.add('wrong');
     btn.disabled = true;
-    showWrongHint();
+    showWrongHint(res.vipForgiven);
     renderDashHUD();
     patchDashTables();
   }
@@ -1774,14 +1775,16 @@ function triggerCoinPop(text) {
   }, 750);
 }
 
-function showWrongHint() {
+function showWrongHint(isVipForgiven = false) {
   if (!dashWrongHint) return;
   clearTimeout(wrongHintTimer);
-  dashWrongHint.textContent = 'เกือบถูกแล้ว! ลองดูตัวเลือกอื่นอีกทีนะ 💪';
+  dashWrongHint.textContent = isVipForgiven
+    ? '🌟 ศัพท์ท้าทายจาก VIP! ลองทายใหม่ได้นะ ไม่เสียคอมโบและหักเวลาแค่นิดเดียว 💪'
+    : 'เกือบถูกแล้ว! ลองดูตัวเลือกอื่นอีกทีนะ 💪';
   dashWrongHint.hidden = false;
   wrongHintTimer = setTimeout(() => {
     dashWrongHint.hidden = true;
-  }, 1100);
+  }, isVipForgiven ? 1600 : 1100);
 }
 
 function bounceBarista() {
@@ -1969,6 +1972,7 @@ function startDayShift(dayNumber, seasonId = selectedSeasonId) {
 
   const wordPool = buildSmartWordPool(seasonId);
   if (wordPool.length === 0) return;
+  const vipWordPool = buildSmartWordPool(getVipChallengeLevel(seasonId));
 
   cleanupShift();
   saveSelectedSeason(seasonId);
@@ -1981,6 +1985,7 @@ function startDayShift(dayNumber, seasonId = selectedSeasonId) {
       dayNumber,
       seasonId,
       wordPool,
+      vipWordPool,
       upgrades: cafeUpgrades,
     }),
   );
@@ -1990,6 +1995,7 @@ function startEndlessShift(seasonId = selectedSeasonId) {
   const safeSeason = isSeasonUnlocked(seasonId, cafeCampaign, grammarUnlockedLevels) ? seasonId : 'A1';
   const wordPool = buildSmartWordPool(safeSeason);
   if (wordPool.length === 0) return;
+  const vipWordPool = buildSmartWordPool(getVipChallengeLevel(safeSeason));
 
   cleanupShift();
   saveSelectedSeason(safeSeason);
@@ -2000,6 +2006,7 @@ function startEndlessShift(seasonId = selectedSeasonId) {
       mode: 'endless',
       seasonId: safeSeason,
       wordPool,
+      vipWordPool,
       upgrades: cafeUpgrades,
     }),
   );
@@ -2079,7 +2086,12 @@ function renderServingDock(shouldSpeak = false) {
       ? `${prefix} 🌟 ${table.customer.name}`
       : `${prefix} ${table.customer?.name || ''}`;
   }
-  if (orderLevelTag) orderLevelTag.textContent = table.word.level || 'A1';
+  if (orderLevelTag) {
+    orderLevelTag.textContent =
+      table.customer?.isVip && table.isVipChallenge
+        ? `🌟 VIP · ${table.word.level || 'A2'}`
+        : table.word.level || 'A1';
+  }
   if (orderWord) orderWord.textContent = table.word.word;
 
   const speakKey = `${table.index}:${table.word.id}`;
